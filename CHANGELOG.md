@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## Documentation, 2026-12-02 (no version change: docs are not part of the shipped bundle)
+- `docs/components.md` "Long lists: Show more": a list that can run past about 100 items draws a batch at a time with one button and one wording (`Show more (100 of 1,455 left)`), counts and exports every match, and writes a card's detail only when it is opened. Why: Marin Mentions drew 1,455 cards with a 75-option menu on each (168,000 elements) and could not be scored, Marin Jobs drew 28,000, and three apps had each written their own button.
+
 ## 1.45.0 — 2026-12-01
 - A card title can be an `h2` and look like the `h3` it replaces, in `.docs-grid`, `.directory-grid`, `.app-card--secondary` and `.home-search__group`. `docs/components.md` says the level follows the page. Why: Lighthouse found cards with an `h3` directly under the page's h1 in Marin Docs, Pulse and Budget, and apps had no way to fix the level without changing how the card looks.
 - `templates/app/index.html` hides the status line visually. Why: a visible one pushes the page down when an app writes a loading message to it.
