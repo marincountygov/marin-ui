@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 1.46.0 — 2026-12-02
+- Add the Lucide `smartphone` and `monitor` icons (ISC) to `vendor/icons/lucide/`. Why: the MarinOS Quality page's Phone and Desktop tabs are labeled with them, and the shell can only draw icons that are bundled here. `marin-app-shell` embeds them in its next release.
+
 ## Documentation, 2026-12-02 (no version change: docs are not part of the shipped bundle)
 - `docs/components.md` "Large data: the first items in the page" replaces "Large data: preview first". Why: a small preview file fetched before the full file still scored 67 to 69 on PageSpeed; the first items written into the page when it is built scored 99 to 100.
 
