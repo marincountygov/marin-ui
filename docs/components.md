@@ -555,14 +555,17 @@ A list that can run past about 100 items draws the first batch and a **Show more
 
 Marin Budget's Contracts page, Marin Mentions, Marin Jobs and Marin Reach are the working examples.
 
-## Large data: preview first
+## Large data: the first items in the page
 
-A list with thousands of items (Marin Mentions has about 4,000 mentions in a file of several megabytes) draws a small file first. The build writes it beside the full file (`build/recent.js` in Marin Mentions): the newest 100 items for the default view, with the monitors, sources and facets the page needs to draw itself, marked `"preview": true` with a `totalItems` count.
+A list with thousands of items (Marin Mentions has about 4,000 mentions in a file of several megabytes) puts its first items in the page itself. The build writes the newest 100 for the default view into the deployed HTML (`build/first-cards.js` in Marin Mentions, between `<!-- first-cards:start -->` and `<!-- first-cards:end -->`), so the first screen shows with the page and its styles, before any script or data has loaded, and without JavaScript. The page then fetches the full file and replaces them.
 
-- **Preview first, then the full file.** The page fetches the small file, draws it, and only then asks for the full one. Asked for together, the two share the connection, the preview arrives later, and PageSpeed (which estimates a slow phone) counts the first cards as waiting for the large file: Mentions scored 67 until the order was changed.
-- **Say so, and hold what needs everything.** While only the preview is there, the results line says "Showing the newest 100 mentions. Loading all 1,455…", and the filter column, tabs, Select all, Copy and charts are `inert` (dimmed after 0.4 seconds, so a fast connection does not flicker). Never filter, count or chart from the preview.
-- **Skip it when it cannot answer.** A link with filters, or one that opens another tab, goes straight to the full file. A preview that has not arrived in 4 seconds is given up on.
-- **The preview is never a second source of truth.** The full file replaces it, and the build writes both from the same list.
+- **Why not a small preview file.** A preview file fetched before the full file still scored 67 to 69 on PageSpeed: its estimate of a slow phone counted the first cards as waiting for the large file. Cards in the page measure 99 to 100, with the largest paint at 1.4 seconds.
+- **One function draws a card in both places.** `assets/card.js` runs in the browser and in the build (a small wrapper that works as a script and as `require`), takes what differs as options (the visitor's time zone or Pacific, photos or none) and has no access to the page. The build never rewrites the repository's `index.html`, only the copy it deploys.
+- **Say so, and hold what needs everything.** The results line says "Showing the newest 100 mentions. Loading all 1,455…", and the filter column, tabs, Select all, Copy and charts are `inert` (dimmed after 0.4 seconds, so a fast connection does not flicker) until the full file is in. Never filter, count or chart from the first items.
+- **Skip them when they cannot answer.** A link with filters, or one that opens another tab, clears the first items at once.
+- **No photos, and room kept for them.** The page as built does not know the screen, so its cards draw no photos (a phone does not load them); a card with one keeps the room it takes on a wide screen (`min-height`), so the cards below do not move.
+- **Times are Pacific in the built cards** and the visitor's own once the page draws them.
+- **Real content at first paint shows layout shifts that were hidden.** App Shell 2.12.4 reserves the Filters button's column on a phone, which had made the tab row wrap when the button was drawn.
 
 A page that is still large after this draws its list in batches (see "Long lists: Show more").
 
