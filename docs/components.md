@@ -555,6 +555,21 @@ A list that can run past about 100 items draws the first batch and a **Show more
 
 Marin Budget's Contracts page, Marin Mentions, Marin Jobs and Marin Reach are the working examples.
 
+## Large data: preview first
+
+A list with thousands of items (Marin Mentions has about 4,000 mentions in a file of several megabytes) draws a small file first. The build writes it beside the full file (`build/recent.js` in Marin Mentions): the newest 100 items for the default view, with the monitors, sources and facets the page needs to draw itself, marked `"preview": true` with a `totalItems` count.
+
+- **Preview first, then the full file.** The page fetches the small file, draws it, and only then asks for the full one. Asked for together, the two share the connection, the preview arrives later, and PageSpeed (which estimates a slow phone) counts the first cards as waiting for the large file: Mentions scored 67 until the order was changed.
+- **Say so, and hold what needs everything.** While only the preview is there, the results line says "Showing the newest 100 mentions. Loading all 1,455…", and the filter column, tabs, Select all, Copy and charts are `inert` (dimmed after 0.4 seconds, so a fast connection does not flicker). Never filter, count or chart from the preview.
+- **Skip it when it cannot answer.** A link with filters, or one that opens another tab, goes straight to the full file. A preview that has not arrived in 4 seconds is given up on.
+- **The preview is never a second source of truth.** The full file replaces it, and the build writes both from the same list.
+
+A page that is still large after this draws its list in batches (see "Long lists: Show more").
+
+## Libraries load when they are used
+
+A library that only one feature needs (a spreadsheet reader, a sample-data generator, a map, a zip tool) is fetched when the feature is used: when an Excel file is chosen, when the Map tab opens, when a Synthetic action is picked. Fetch it with a script element, once, and say plainly if it did not load. Marin Magic did this and went from 89 to 100 on a phone, and Anonymizer from 98 to 100. A library the first screen needs is `defer`red; a script in the head with no `defer` blocks the page, and `vendor/marinos/audit-a11y.py` (App Shell 2.12.3 and later) notes it.
+
 ## Record list
 
 A `[data-record-list]` element loads a JSON file and draws the records that match as the result cards the apps use (`ul.search-results-list` of `li.app-card.mm-card`). It lets one app's records appear on another app's page without a copy of that app's code. It loads the first time it becomes visible, using the same `hidden` check as the Updates feed, so it works inside a tab section. Key numbers and charts (below) load the same way, and a file used by several of them on one page is fetched once.
