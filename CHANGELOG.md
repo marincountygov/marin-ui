@@ -1,5 +1,10 @@
 # MarinOS brand bundle changelog
 
+## 1.45.0 — 2026-12-01
+- A card title can be an `h2` and look like the `h3` it replaces, in `.docs-grid`, `.directory-grid`, `.app-card--secondary` and `.home-search__group`. `docs/components.md` says the level follows the page. Why: Lighthouse found cards with an `h3` directly under the page's h1 in Marin Docs, Pulse and Budget, and apps had no way to fix the level without changing how the card looks.
+- `templates/app/index.html` hides the status line visually. Why: a visible one pushes the page down when an app writes a loading message to it.
+- Open Sans no longer carries its width axis (`wdth`), which nothing used. All characters and weights 300 to 800 stay, and the file goes from 280 KB to 160 KB. The file name is unchanged. Why: it was the largest file every app loads.
+
 ## 1.44.0 — 2026-11-26
 - The home page layout is shared. `.home-search` and its results (`.home-search__group`, `.results-line__*`, `.home-search__what`), `.directory-grid` (the same grid as `.docs-grid`, with no margin under a card), `.directory-card` and `.directory-card__badges` are in `shared/app-brand.css`, and `docs/components.md` "Home page" says a home page is `main.container.app-main`. `tests/fixtures/home.html` and `tests/browser_home.py` check the numbers in light and dark, wide and narrow, and with axe-core. Why: the MarinOS, Marin Docs and Marin Pulse home pages each had their own copy of the search styles, and Docs and Pulse used the document layout (`docs-main`: 40px above, 24px at the sides) where MarinOS used the app layout (32px above, 16px at the sides), so the search box and the cards jumped 8px when going from one to the other.
 
