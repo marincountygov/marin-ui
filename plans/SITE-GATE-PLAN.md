@@ -8,7 +8,7 @@ A client-side password screen that covers a site's content until the visitor
 enters a shared username/password, using `sessionStorage`/`localStorage` to
 remember the unlock. Confirmed with the requester: this is a **soft gate**,
 not real access control, and all sites share **one credential pair**
-(`marinadmin` / `sanpedrotest`).
+(not written here: never put a password in a repository).
 
 Because every MarinOS site is static and served from GitHub Pages with no
 backend, this gate cannot actually restrict access to content:
@@ -44,7 +44,7 @@ wires up the `.menu` component on every page without page-specific markup.
      Marin banner icon, "Sign in" heading, username field, password field,
      submit button, error message slot.
 2. On submit, hash the input (`crypto.subtle.digest("SHA-256", ...)`) and
-   compare against a hardcoded hash of `marinadmin:sanpedrotest`. Match →
+   compare against a hardcoded hash of `the shared username:the shared password`. Match →
    set `localStorage.marinGateUnlocked`, remove the overlay. No match → show
    inline error, don't clear the fields.
 3. Add a **Log out** entry to the existing `.marinos-menu__panel` banner
