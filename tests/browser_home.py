@@ -55,6 +55,8 @@ def run(page, base, scheme):
     # The grid: four columns, 1 rem apart, with no margin of their own under a card, the same for both grid classes.
     columns = style(page, "#directory-grid", "gridTemplateColumns", "columnGap", "rowGap")
     require(len(columns[0].split()) == 4 and columns[1:] == ["16px", "16px"], f"Four columns, 1rem apart: {columns}")
+    title = ("fontSize", "lineHeight", "color", "marginBottom", "fontWeight")
+    require(style(page, "#docs-grid .app-card:nth-child(2) h2", *title) == style(page, "#docs-grid .app-card:nth-child(1) h3", *title), "An h2 card title looks like an h3 card title")
     require(style(page, "#directory-grid", "gap", "display") == style(page, "#docs-grid", "gap", "display"), "directory-grid and docs-grid are the same grid")
     require(style(page, "#directory-grid .app-card", "marginBottom", "display", "flexDirection") == ["0px", "flex", "column"], "A card has no margin under it and stacks its parts")
     gap = box(page, "#directory-grid .app-card:nth-child(5)")[1] - (box(page, "#directory-grid .app-card:nth-child(1)")[1] + box(page, "#directory-grid .app-card:nth-child(1)")[3])

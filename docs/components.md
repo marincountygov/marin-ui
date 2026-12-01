@@ -74,7 +74,9 @@ A short list of cards on a Dashboard fills its rows: use `docs-grid docs-grid--3
 
 Use `app-card--secondary` on an `app-card` for a second-level list (departments inside an agency, help items): the same card with a smaller icon, title and description. Pages never define their own small card.
 
-Directory cards place a meaningful icon before their content and make the card's `h3` text the destination link. Do not add a second "Open …" link.
+Directory cards place a meaningful icon before their content and make the card's heading text the destination link. Do not add a second "Open …" link.
+
+**A card title's heading level follows the page, not the card.** Directly under the page's h1 it is an `h2`; under a section's `h2` it is an `h3`. In `.docs-grid`, `.directory-grid` and `.app-card--secondary` the two look the same, so never skip a level to get a size. The same holds for `.home-search__group`.
 
 Documentation pages add hover/focus anchor links to content headings and use `aria-current="location"` to highlight the section currently in view in the "On this page" navigation.
 
@@ -273,7 +275,7 @@ The home page of an app that holds a list of things (a directory of apps, the co
 ```
 
 - **The page is `main.container.app-main`** (32px above, 16px at the sides, 72px below, no wider than 1280px). Not `docs-main` or `page`: those are for a document and have 40px above and 24px at the sides, so a home page built on them sits 8px off from every other app's.
-- **The search box comes first** (`.home-search`, three quarters of the width, full width on a narrow screen), then the cards. The box is hidden until JavaScript runs (`hidden`), so without JavaScript the cards are all there is. Results are grouped by kind in `.home-search__group`, each result ruled off.
+- **The search box comes first** (`.home-search`, three quarters of the width, full width on a narrow screen), then the cards. The box is hidden until JavaScript runs (`hidden`), so without JavaScript the cards are all there is. Results are grouped by kind in `.home-search__group`, each with an `h2` naming the kind and each result ruled off. The card titles below are `h2` too.
 - **The cards are `.directory-grid`** (the same grid as `.docs-grid`: columns at least 18rem wide, 1rem apart, no margin under a card), each an `.app-card.directory-card`. A status badge, if there is one, goes in `.directory-card__badges` and sits at the bottom of the card.
 - **An app writes none of this CSS.** Marin OS, Marin Docs and Marin Pulse each carried a copy, and the copies had drifted. `tests/browser_home.py` checks the numbers above.
 
