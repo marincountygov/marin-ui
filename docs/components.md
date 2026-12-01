@@ -537,6 +537,24 @@ Chart.js draws its own text and grid and ignores page colors, so its default dar
 
 **A chart in a report or another dynamic preview is the same chart.** It is not drawn another way (no hand-made SVG, no second library). It is an `.app-card` with the `<h3>` title, a legend that names every series and every marker (a margin of error is a legend entry), the canvas with `role="img"` and an `aria-label` of the title and the result, a visually hidden table of the same numbers, as in Marin Mentions' Stats. Copying and downloading the charts are items of the page's Copy and Download menus (Charts, Charts (PNG)), never separate buttons: every copy function is in Copy and every download in Download, so one function is never in two places. Destroy the old `Chart` before a preview is drawn again. What Chart.js has no option for (an error bar, a label at the end of a bar) is a small Chart.js plugin. The chart's picture for Copy and Download takes the card's background and carries the title above the chart, so it explains itself when pasted. Marin Census' Reports is the working example (`assets/chart.js`, `assets/reports.js`).
 
+## Long lists: Show more
+
+A list that can run past about 100 items draws the first batch and a **Show more** button, never every item at once. A page of every item made 168,000 elements in Marin Mentions and 28,000 in Marin Jobs: the browser froze for seconds on a phone and PageSpeed could not score the page. Three apps had each written their own button, with different words.
+
+```html
+<ul class="search-results-list" id="results" aria-label="Contracts"></ul>
+<p id="more-row" hidden><button type="button" class="action-button" id="more-button" data-icon="chevron-down"><span id="more-label">Show more</span></button></p>
+```
+
+- **The words are one thing:** `Show more (100 of 1,455 left)`: the size of the next batch, then how many are left, with thousands separators. Write them into the `span`. The shell draws the arrow before the span (App Shell 2.12.1 and later keeps it even when an app writes the button's own text, but the span is still the right place).
+- **A batch is 100 cards**; use fewer only when each card is heavy (Marin Reach uses 50).
+- **The count above the list, Select all, Copy, Download, and any total are of every match,** drawn or not. A filter or a sort starts again at the first batch; clipping, selecting or refreshing keeps what is drawn.
+- **Add the next batch under what is there** (`insertAdjacentHTML("beforeend", ...)`), so nothing on screen moves or loses its place. When the last batch is drawn the button goes; move focus to the first new item, not back to the top of the page.
+- **Nothing hidden is written per item.** A menu with 75 options on every card was 110,000 of Mentions' 168,000 elements: write a card's detail (a menu, a table, a source record) when the card is opened or chosen.
+- **A card list under the page title has a heading above it** (a visually hidden `h2`), because the card titles are `h3`.
+
+Marin Budget's Contracts page, Marin Mentions, Marin Jobs and Marin Reach are the working examples.
+
 ## Record list
 
 A `[data-record-list]` element loads a JSON file and draws the records that match as the result cards the apps use (`ul.search-results-list` of `li.app-card.mm-card`). It lets one app's records appear on another app's page without a copy of that app's code. It loads the first time it becomes visible, using the same `hidden` check as the Updates feed, so it works inside a tab section. Key numbers and charts (below) load the same way, and a file used by several of them on one page is fetched once.
