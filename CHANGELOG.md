@@ -1,6 +1,9 @@
 # MarinOS brand bundle changelog
 
 ## Documentation, 2026-12-02 (no version change: docs are not part of the shipped bundle)
+- `docs/components.md` "Large data: the first items in the page" replaces "Large data: preview first". Why: a small preview file fetched before the full file still scored 67 to 69 on PageSpeed; the first items written into the page when it is built scored 99 to 100.
+
+## Documentation, 2026-12-02 (no version change: docs are not part of the shipped bundle)
 - `docs/components.md` "Large data: preview first" and "Libraries load when they are used". Why: Marin Mentions drew its first cards only after a several-megabyte file, then, with a preview, still scored 67 because both files were requested together; and five apps loaded libraries most visitors never used.
 
 ## Documentation, 2026-12-02 (no version change: docs are not part of the shipped bundle)
