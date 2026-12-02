@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## Docs, 2026-12-02 (no version change)
+- `docs/components.md` no longer describes a docs page's About and Updates links next to a breadcrumb in `.header-inner`; it says how a page below the home page reaches them (its own `marin-app-info`, or `app-url` on its footer), and that the app name links to `body[data-app-root]` below the home page. Why: that header was retired in 1.50.0.
+
 ## 1.50.0 — 2026-12-02
 - Remove the standalone Docs header: `.site-header`, `.header-inner`, `.docs-brand-icon`, `.breadcrumb-nav` and `.breadcrumb-nav a`. Also remove `.docs-breadcrumb`, `.docs-description` and `.app-logo`, which no page used. Why: every app draws the shared header (`marin-app-header`), including Marin Pulse's and Marin Brand's generated pages, which were the last to draw the old breadcrumb header. `scripts/check.sh` and the shell's `audit-header.py` keep it from returning. Nothing changes on screen. The demo's `vendor/marinos/` is App Shell 2.16.0 and `scripts/check.sh` runs `audit-header.py`.
 - `docs/app-shell.md` is rewritten around the App Shell tags (`marin-os-banner`, `marin-app-header`, `marin-app-footer`, `data-app-root`) and the document page layout, with no hand-built banner, header or footer and no breadcrumb. `docs/components.md` drops the removed classes from its list.
