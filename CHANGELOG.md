@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## Demo page, 2026-12-02 (no version change: the demo's shell copy is not part of the shipped bundle)
+- The demo page's `vendor/marinos/` is App Shell 2.15.2 (was 2.12.0), and `scripts/check.sh` runs `audit-footer.py`. Why: the copy still drew the retired floating Feedback button and the old footer, so the demo showed what apps no longer do.
+
 ## 1.48.0 — 2026-12-02
 - `.app-feedback` is a bordered box in the page flow (no `position: fixed`, no shadow, an icon beside the text), and the new `.app-footer__feedback` row holds it directly above the footer. `docs/app-shell.md` and `templates/*` show the new markup (the `message-square` icon, "Share your {app name} feedback", no `target="_blank"`). Why: the shared footer in `marin-app-shell` 2.14.0 draws the feedback link this way, and the old text-only floating button was still in the CSS, the docs and the templates. **Visible change:** a page that still uses the old fixed button markup loses its floating button; move it into the row above the footer. `marin-app-shell` takes this in its next release and drops its own override.
 
