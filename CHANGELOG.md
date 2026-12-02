@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 1.49.0 — 2026-12-02
+- Remove `.site-footer` and `.footer-inner`. The Docs shell's alternate header (`.site-header`) now has the same footer as every app: `.app-footer` with `.app-footer__inner`. `docs/app-shell.md` and `templates/docs/index.html` show it. Why: every app draws the shared footer (`marin-app-footer`), and this second, older footer was only still taught here. **Breaking for a page that still uses `.site-footer`:** change it to `.app-footer`/`.app-footer__inner`, or better, use `<marin-app-footer>` from App Shell. `marin-app-shell` takes this in its next release.
+
 ## Demo page, 2026-12-02 (no version change: the demo's shell copy is not part of the shipped bundle)
 - The demo page's `vendor/marinos/` is App Shell 2.15.2 (was 2.12.0), and `scripts/check.sh` runs `audit-footer.py`. Why: the copy still drew the retired floating Feedback button and the old footer, so the demo showed what apps no longer do.
 

@@ -48,7 +48,6 @@ copy-icon
 copy-check-icon
 site-header
 header-inner
-footer-inner
 docs-brand-icon
 breadcrumb-nav
 page
@@ -60,7 +59,6 @@ doc-action-status
 details
 topic-filters
 topic-links
-site-footer
 toc
 content
 section
