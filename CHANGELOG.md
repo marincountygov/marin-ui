@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## Docs, 2026-12-02 (no version change)
+- `docs/app-shell.md` says that an app running the App Shell writes `<marin-app-footer>` (generators too) and names `audit-footer.py`, including its check of generator scripts. Why: the page showed only the standalone hand-built footer, so a reader building an app or a generator copied it.
+
 ## 1.49.0 — 2026-12-02
 - Remove `.site-footer` and `.footer-inner`. The Docs shell's alternate header (`.site-header`) now has the same footer as every app: `.app-footer` with `.app-footer__inner`. `docs/app-shell.md` and `templates/docs/index.html` show it. Why: every app draws the shared footer (`marin-app-footer`), and this second, older footer was only still taught here. **Breaking for a page that still uses `.site-footer`:** change it to `.app-footer`/`.app-footer__inner`, or better, use `<marin-app-footer>` from App Shell. `marin-app-shell` takes this in its next release.
 

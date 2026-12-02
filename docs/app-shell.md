@@ -89,6 +89,10 @@ The MarinOS banner uses the shared MarinOS icon (the four-square mark shown abov
 
 The banner control is a click-to-open dropdown (the `.menu` component — see `components.md`), not a plain link. Clicking "MarinOS" opens a small panel listing every current MarinOS app and docs product with its icon, plus a "Browse all in MarinOS" link to the full directory. Keep this list in sync with `marinos/catalog.json` and `marinos/index.html` when a product is added or retired.
 
+## Footer in an app that runs the MarinOS App Shell
+
+The footer markup above is the standalone brand bundle's. An app that loads `marinos.js` does not write a footer or a feedback link by hand: it writes `<marin-app-footer app-name="APP_NAME"></marin-app-footer>` and the shell draws the MarinOS links, the app's links and the one feedback link. A page below the home page that has no `<marin-app-info>` sets `app-url="../"` (or `../../`) so the footer's About and Security links open the home page's sections, and an app with its own approved form sets `feedback-url` (a full `https://` address). A script that generates pages writes the same tag, never the markup above. `audit-footer.py` (shipped in `vendor/marinos/` since App Shell 2.15.0) lists a page with no shared footer, a hand-built footer or feedback link, and, since 2.15.4, a generator in `scripts/` that still writes a retired footer name.
+
 ## Docs shell
 
 A document or reference page (a documentation collection, a lookup/reference tool) uses a lighter header than the App shell above — a breadcrumb instead of an icon/title/subtitle identity block — plus a title/description/updated-date/actions area that the App shell doesn't need. Use `templates/docs/index.html` as the starting point:
