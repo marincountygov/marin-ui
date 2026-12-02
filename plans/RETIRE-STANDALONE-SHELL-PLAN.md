@@ -1,6 +1,6 @@
 # Plan: retire the standalone hand-built shell in Marin UI
 
-Status: steps 1 (inventory) and 2 (delete `templates/`) are done. Steps 3 to 6 are not, and step 4 changed (see the inventory). Delete this file when the work is done.
+Status: done in Marin UI 1.50.0 (templates, docs rewrite, unused header CSS, header audit). Left: the shell takes 1.50.0 and drops its compatibility styles for the removed classes, and the breadcrumb example in `marin-skills/web-design-standards` goes. Delete this file when both are merged. Delete this file when the work is done.
 
 ## Why
 
