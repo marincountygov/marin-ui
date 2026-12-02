@@ -9,7 +9,6 @@ skip-link
 app-header
 app-header__inner
 app-identity
-app-logo
 app-icon
 app-card__icon
 app-title
@@ -46,10 +45,6 @@ sort-button
 copy-button
 copy-icon
 copy-check-icon
-site-header
-header-inner
-docs-brand-icon
-breadcrumb-nav
 page
 doc-title
 doc-description
@@ -66,8 +61,6 @@ hero
 lede
 meta
 ```
-
-The last block (`site-header` through `meta`) is the alternate Docs shell header/footer pair — see "Docs shell" in `app-shell.md` for when to use it instead of the `app-header`-based Docs shell.
 
 A short list of cards on a Dashboard fills its rows: use `docs-grid docs-grid--3` (three to a row, one on a narrow screen) and show a whole number of rows (3 or 6 cards, never 5), with a link to the tab for the rest. For a record list use `data-columns` and a `data-limit` that is a multiple of it. Do not add ancillary text such as "25 more.", a count, or a tally of what is left out: the link to the tab is the way to the rest.
 
