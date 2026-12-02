@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 1.47.0 — 2026-12-02
+- Add the Lucide `message-square` icon (ISC) to `vendor/icons/lucide/`. Why: the feedback link in the shared footer is labeled with it, and the shell can only draw icons that are bundled here. `marin-app-shell` embeds it in its next release.
+
 ## Documentation, 2026-12-02 (no version change: docs are not part of the shipped bundle)
 - `docs/components.md` "Steps layout": a document set with ordered steps can use the layout as one generated page, with its pages as boxes. Why: the Engage Marin Playbook in Marin Docs moved its lifecycle onto the shared steps layout, and the rules for it (box ids, reference pages, forwarding old addresses) were not written down anywhere.
 
