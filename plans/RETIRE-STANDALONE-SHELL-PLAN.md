@@ -1,6 +1,6 @@
 # Plan: retire the standalone hand-built shell in Marin UI
 
-Status: step 2 (delete `templates/`) is done. Steps 1 and 3 to 6 are not. Delete this file when the work is done.
+Status: steps 1 (inventory) and 2 (delete `templates/`) are done. Steps 3 to 6 are not, and step 4 changed (see the inventory). Delete this file when the work is done.
 
 ## Why
 
@@ -32,3 +32,22 @@ Remove the standalone shell from Marin UI and make the docs describe the App She
 
 - A removed class may still be used by a generated page or a test. Step 1 exists to find that before deleting.
 - Marin UI's own demo page and `scripts/check.sh` may rely on the templates; run the check after step 2.
+
+## Inventory result (2026-12-02)
+
+Searched every repo's pages, generators, scripts, styles, tests and docs (not vendored copies, `dist/`, the demo or changelogs).
+
+**Still drawn by a generator, so the CSS stays until they move:**
+- `site-header`, `header-inner`, `docs-brand-icon`, `breadcrumb-nav`: Marin Pulse writes them on 334 generated pages (`scripts/build-organization.js`, the old header with a breadcrumb) and Marin Brand writes them on 5 brand pages (`scripts/build-brand.js`). Both use the shared footer already but still draw the old header by hand. This is the same kind of leftover the footer work removed. Moving them to `marin-app-header` is its own piece of work, with a check like `audit-footer.py` for the header.
+- `docs-brand-icon` is also named in the shell's icon-stroke rules and tests, and `breadcrumb-nav` in the shell's compatibility styles; both go when the two generators move.
+- `marin-skills/web-design-standards/SKILL.md` shows a `breadcrumb-nav` example, and Marin Docs' browser test and Marin Budget's generated-page test assert the old header is absent (keep those).
+
+**Drawn by the shell or used by apps, so they stay:** `app-header`, `app-header__inner`, `app-identity`, `app-title-row`, `app-title-copy`, `marinos-banner`, `marinos-banner__inner`, `marinos-banner__status`. `docs-layout` is used by Marin Docs and Marin Brand; `docs-toc` by Marin Docs, the skills, the standards and the shell.
+
+**Named only inside Marin UI (CSS and docs), so they can go now:** `docs-breadcrumb`, `docs-description`, `app-logo`. `docs-content` has one CSS rule and a selector in the heading-anchor code (`shared/app-shell.js`, shell `marinos.js`); it matches `.content` as well, so remove it only with that code.
+
+**Revised steps:** do step 3 (rewrite `docs/app-shell.md`) and remove `docs-breadcrumb`, `docs-description` and `app-logo` from the CSS and class list now. Keep `.site-header`, `.header-inner`, `.docs-brand-icon` and `.breadcrumb-nav` until Marin Pulse and Marin Brand draw `marin-app-header`.
+
+## Decision for the owner
+
+Move Marin Pulse's and Marin Brand's generators to `marin-app-header` first (recommended, as with the footer), or leave the old header in place and document it as supported.
