@@ -5,8 +5,8 @@ Describe the shared or product change.
 ## Brand bundle
 
 - [ ] `BRAND_VERSION` and `CHANGELOG.md` are updated when shared files change.
-- [ ] App and Docs templates still work from a static server.
-- [ ] No product-specific code was added to shared files or generic templates.
+- [ ] The demo page still works from a static server.
+- [ ] No product-specific code was added to shared files.
 - [ ] No external font, icon, or CSS CDN was introduced.
 
 ## Accessibility and behavior

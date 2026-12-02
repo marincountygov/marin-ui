@@ -1,6 +1,6 @@
 # Plan: retire the standalone hand-built shell in Marin UI
 
-Status: plan only, not built. Delete this file when the work is done.
+Status: step 2 (delete `templates/`) is done. Steps 1 and 3 to 6 are not. Delete this file when the work is done.
 
 ## Why
 

@@ -16,9 +16,6 @@ app.js
 security.json
 marin.yml
 CHANGELOG.md
-templates/
-  app/index.html
-  docs/index.html
 vendor/
   marinos/
     marinos.css
