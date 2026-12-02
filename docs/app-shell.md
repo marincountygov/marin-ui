@@ -10,7 +10,7 @@ main landmark
 text-only MarinOS footer
 visible focus styles
 color mode that follows the user's operating-system preference through `prefers-color-scheme`
-text-only Feedback button
+feedback link (a bordered box with the `message-square` icon, in the page flow above the footer, not fixed or sticky)
 ```
 
 Use this shell unless the user asks for something materially different:
@@ -71,11 +71,10 @@ Use this shell unless the user asks for something materially different:
     <!-- app content -->
   </main>
 
+  <div class="app-footer__feedback"><a class="app-feedback" href="APPROVED_FEEDBACK_URL"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><!-- Lucide message-square --></svg><span>Share your APP_NAME feedback</span></a></div>
   <footer class="app-footer" role="contentinfo">
     <div class="app-footer__inner"><a href="https://marincountygov.github.io/marin-os/">MarinOS</a></div>
   </footer>
-
-  <a class="app-feedback" href="APPROVED_FEEDBACK_URL" target="_blank" rel="noreferrer">Feedback</a>
 
   <script src="./shared/app-shell.js"></script>
   <script src="./app.js"></script>
@@ -119,6 +118,7 @@ A document or reference page (a documentation collection, a lookup/reference too
     <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#overview">Overview</a></li></ul></aside>
   </div>
 </main>
+<div class="app-footer__feedback"><a class="app-feedback" href="APPROVED_FEEDBACK_URL"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><!-- Lucide message-square --></svg><span>Share your APP_NAME feedback</span></a></div>
 <footer class="site-footer" role="contentinfo"><div class="footer-inner"><a href="https://marincountygov.github.io/marin-os/">MarinOS</a></div></footer>
 ```
 

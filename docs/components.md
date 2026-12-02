@@ -19,6 +19,7 @@ app-menu-toggle
 app-nav
 app-main
 app-footer
+app-footer__feedback
 app-feedback
 app-page-heading
 app-card
@@ -775,7 +776,7 @@ The list page of a set of documents (the regulations, the guides, the procedures
 
 A document that people print or attach to a case (a regulation, a procedure, a guide page) prints as the document and nothing else. Marin Docs is the reference (`marin-docs/doc-nav.css`, the `@media print` block, which guides, regulations and procedures all load).
 
-- **Left off the paper:** the navigation (header, left navigation, footer, Feedback, "On this page"), the search boxes, the copy/download buttons, the previous and next links and the section anchors. The shell already leaves off its own header, footer and Feedback button; the app leaves off the rest.
+- **Left off the paper:** the navigation (header, left navigation, footer, feedback link, "On this page"), the search boxes, the copy/download buttons, the previous and next links and the section anchors. The shell already leaves off its own header, footer and Feedback button; the app leaves off the rest.
 - **What is printed:** the title, the text, the lists and tables, in black on white, filling the page width with no box, border or shadow (`@page` margins of about 2 cm). Headings stay with the text after them (`break-after: avoid`) and paragraphs do not leave one or two lines alone on a page (`orphans: 3; widows: 3`).
 - **A link to another site shows its address** in brackets after its text (`a[href^="http"]::after`), because paper has no link. Links inside the app do not.
 - **Marked search words are not marked on paper** (`mark.search-hit` has no background).
@@ -904,7 +905,7 @@ Pin `America/Los_Angeles` explicitly (County of Marin is a Pacific-time organiza
 
 `shared/app-brand.css` is the executable source of truth. Do not copy a second CSS implementation into this specification. Consumers must vendor the complete versioned bundle and record the installed release in `BRAND_VERSION`.
 
-The shared CSS must include OS-controlled light and dark tokens, the MarinOS banner, icon/title treatment, gold title-copy border, cards, text-only feedback button, Docs heading anchors, active table-of-contents state, responsive behavior, print behavior, visible focus, and reduced-motion handling.
+The shared CSS must include OS-controlled light and dark tokens, the MarinOS banner, icon/title treatment, gold title-copy border, cards, the in-flow feedback link, Docs heading anchors, active table-of-contents state, responsive behavior, print behavior, visible focus, and reduced-motion handling.
 
 `--marin-gold` fails contrast as a foreground color (1.91:1 against white) — it's a background/decorative-border accent only (the title-copy border and `.callout`-style left-border stripes above are the sanctioned uses), never text, an icon fill, or a border implying meaning on its own. Use `--app-accent` for anything that needs to read as interactive or semantically meaningful. See `marin-digital-standards/brand/color.md`.
 
