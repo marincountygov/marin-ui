@@ -1,6 +1,9 @@
 # MarinOS brand bundle changelog
 
 ## Docs, 2026-12-02 (no version change)
+- Remove `templates/app` and `templates/docs`, the hand-built banner, header and footer pages. Nothing read them: apps start from `marin-app-template`, and the footer audit rejects a hand-built footer. The README, `docs/app-shell.md` and the pull request checklist no longer name them.
+
+## Docs, 2026-12-02 (no version change)
 - `docs/app-shell.md` says that an app running the App Shell writes `<marin-app-footer>` (generators too) and names `audit-footer.py`, including its check of generator scripts. Why: the page showed only the standalone hand-built footer, so a reader building an app or a generator copied it.
 
 ## 1.49.0 — 2026-12-02

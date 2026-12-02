@@ -95,7 +95,7 @@ The footer markup above is the standalone brand bundle's. An app that loads `mar
 
 ## Docs shell
 
-A document or reference page (a documentation collection, a lookup/reference tool) uses a lighter header than the App shell above — a breadcrumb instead of an icon/title/subtitle identity block — plus a title/description/updated-date/actions area that the App shell doesn't need. Use `templates/docs/index.html` as the starting point:
+A document or reference page (a documentation collection, a lookup/reference tool) uses a lighter header than the App shell above — a breadcrumb instead of an icon/title/subtitle identity block — plus a title/description/updated-date/actions area that the App shell doesn't need. Start from `marin-app-template` (it has the App Shell tags) and, for the document layout, from a page of an existing documentation app such as Marin Docs; the standalone markup of the header, for reference, is:
 
 ```html
 <header class="site-header">
