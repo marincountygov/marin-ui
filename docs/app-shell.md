@@ -119,12 +119,12 @@ A document or reference page (a documentation collection, a lookup/reference too
   </div>
 </main>
 <div class="app-footer__feedback"><a class="app-feedback" href="APPROVED_FEEDBACK_URL"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><!-- Lucide message-square --></svg><span>Share your APP_NAME feedback</span></a></div>
-<footer class="site-footer" role="contentinfo"><div class="footer-inner"><a href="https://marincountygov.github.io/marin-os/">MarinOS</a></div></footer>
+<footer class="app-footer" role="contentinfo"><div class="app-footer__inner"><a href="https://marincountygov.github.io/marin-os/">MarinOS</a></div></footer>
 ```
 
 `app-shell.js` wires the Share button (`[data-action="share"]`, copies the current URL, reports through the nearest `.doc-actions .doc-action-status`), the "On this page" active-section tracking (`.toc`, same behavior as `.docs-toc`), and heading anchors (`.content`, same as `.docs-content`) generically — no per-page JavaScript needed for any of that.
 
-This pair (`.site-header`/`.site-footer`/`.doc-title`/`.doc-description`/`.toc`) is a second, real-usage-validated Docs shell variant, kept alongside the original `.app-header`-based one (`.docs-breadcrumb`/`.docs-content`/`.docs-description`/`.docs-toc`) rather than replacing it — both are documented shared patterns; `.content`, `.section`, and `.details` are styled identically to their `docs-`-prefixed counterparts so either naming works. Prefer the `.site-header` pair for a new document/reference page — it's the one actual MarinOS documentation products use.
+This variant (`.site-header`/`.doc-title/`.doc-description`/`.toc`) is a second, real-usage-validated Docs shell variant, kept alongside the original `.app-header`-based one (`.docs-breadcrumb`/`.docs-content`/`.docs-description`/`.docs-toc`) rather than replacing it — both are documented shared patterns; `.content`, `.section`, and `.details` are styled identically to their `docs-`-prefixed counterparts so either naming works. Prefer the `.site-header` pair for a new document/reference page — it's the one actual MarinOS documentation products use.
 
 **Neither header is `position: sticky`, and none should be** — page-level navigation (`.app-header`, `.site-header`, the MarinOS banner) stays in normal document flow rather than pinning to the viewport while the page scrolls. `.toc`/`.docs-toc` (the "On this page" sidebar) is the one sticky exception — a side reference list that scrolls alongside the reader is a different, accepted pattern from a persistent top bar, not a contradiction of this rule.
 
