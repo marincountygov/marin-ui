@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## Unreleased
+- The demo page is named Marin UI and its browser tab title is "Marin UI | Marin County". Why: the shell's header check now asks every home page for that ending.
+
 ## 1.51.0 — 2026-12-02
 - Add `.app-out-link`, a link to another app: the feedback link's bordered box with the destination app's icon and "{subject} on {app name}". `docs/components.md` ("Link to another app") says where it goes. Why: Marin Pulse's tabs linked out to Marin Mentions and Marin Budget with plain text links that read like part of the data.
 - Add `schemas/home.schema.json`: the cards on an app's home page (id, label, address, description, Lucide icon, optional badge), in page order. `scripts/check-home.py` checks the examples in `tests/fixtures/home/` and, given a path, an app's own `home.json` (it also rejects an id or address used twice). `docs/components.md` ("Home page") says the cards come from `home.json` and the shell writes them. Why: Marin Pulse's and Marin Docs' cards were typed into each page, so their order, wording and icons could drift. Nothing changes on screen. `marin-app-shell` takes this in its next release.
