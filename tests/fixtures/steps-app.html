@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steps app fixture | Marin County</title>
+  <link rel="stylesheet" href="../../vendor/pico.min.css">
+  <link rel="stylesheet" href="../../shared/app-brand.css">
+  <script src="../../shared/app-shell.js" defer></script>
+</head>
+<body data-app-id="fixture-steps-app">
+  <main class="container">
+    <h1 class="visually-hidden">App-marked steps fixture</h1>
+    <section id="start">
+    <div class="search-layout">
+      <div class="search-side">
+        <button type="button" class="filter-toggle" data-filter-toggle="steps" data-filter-label="Steps" aria-controls="steps-panel" hidden></button>
+        <aside id="steps-panel" class="search-sidebar" data-filter-column-exempt="steps" aria-labelledby="steps-title">
+          <div class="search-panel-header">
+            <h2 class="search-panel-title" id="steps-title">Steps</h2>
+          </div>
+          <nav class="steps" data-steps data-steps-complete="app" aria-labelledby="steps-title">
+            <ol>
+              <li><a href="#upload">1. Upload</a></li>
+              <li><a href="#design">2. Design</a></li>
+              <li><a href="#preview">3. Preview</a></li>
+            </ol>
+          </nav>
+        </aside>
+      </div>
+      <div class="search-results">
+        <div class="steps-progress" hidden></div>
+        <div class="steps-body">
+          <div class="steps-toc-holder" data-steps-toc></div>
+          <div class="steps-main">
+            <section id="upload" class="step" aria-labelledby="upload-heading">
+              <h2 id="upload-heading">Upload</h2>
+              <div class="step-box"><h3>Choose a file</h3><button type="button" id="load">Load</button> <button type="button" id="clear">Clear</button></div>
+            </section>
+            <section id="design" class="step" aria-labelledby="design-heading" data-step-needs="upload">
+              <h2 id="design-heading">Design</h2>
+              <p class="step-empty app-empty"><a href="#upload">Upload a file first</a></p>
+              <p id="design-intro">Choose the fields.</p>
+              <div class="step-box"><h3>Heading</h3><p>Pick one.</p></div>
+              <div class="step-box"><h3>List items</h3><p>Pick some.</p></div>
+            </section>
+            <section id="preview" class="step" aria-labelledby="preview-heading" data-step-needs="upload design">
+              <h2 id="preview-heading">Preview</h2>
+              <p class="step-empty app-empty"><a href="#upload">Upload a file</a> and finish the design first</p>
+              <div class="step-box"><h3>Result</h3><p>Copy it.</p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const steps = marinSteps(document.querySelector("nav[data-steps]"));
+      window.fixtureEvents = [];
+      document.addEventListener("marin-step-complete", (event) => window.fixtureEvents.push(event.detail));
+      document.getElementById("load").addEventListener("click", () => steps.setComplete("upload"));
+      document.getElementById("clear").addEventListener("click", () => steps.setComplete("upload", false));
+    });
+  </script>
+</body>
+</html>
