@@ -32,6 +32,7 @@ python3 "$ROOT_DIR/vendor/marinos/audit-footer.py" "$ROOT_DIR" --fail
 # And the shared header (App Shell 2.16.0).
 python3 "$ROOT_DIR/vendor/marinos/audit-header.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/scripts/check-filters.py"
+python3 "$ROOT_DIR/scripts/check-home.py"
 if command -v node >/dev/null 2>&1; then
   node "$ROOT_DIR/scripts/check-contrast.js"
 fi

@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 1.51.0 — 2026-12-02
+- Add `schemas/home.schema.json`: the cards on an app's home page (id, label, address, description, Lucide icon, optional badge), in page order. `scripts/check-home.py` checks the examples in `tests/fixtures/home/` and, given a path, an app's own `home.json` (it also rejects an id or address used twice). `docs/components.md` ("Home page") says the cards come from `home.json` and the shell writes them. Why: Marin Pulse's and Marin Docs' cards were typed into each page, so their order, wording and icons could drift. Nothing changes on screen. `marin-app-shell` takes this in its next release.
+
 ## Docs, 2026-12-02 (no version change)
 - `docs/components.md` no longer describes a docs page's About and Updates links next to a breadcrumb in `.header-inner`; it says how a page below the home page reaches them (its own `marin-app-info`, or `app-url` on its footer), and that the app name links to `body[data-app-root]` below the home page. Why: that header was retired in 1.50.0.
 
