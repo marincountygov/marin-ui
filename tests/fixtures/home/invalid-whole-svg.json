@@ -5,7 +5,7 @@
       "id": "places",
       "label": "Places",
       "href": "./places/",
-      "description": "The places of the County.",
+      "description": "County places",
       "icon": {
         "lucide": "map-pin",
         "markup": "<svg viewBox=\"0 0 24 24\"></svg>"
@@ -15,7 +15,7 @@
       "id": "people",
       "label": "People",
       "href": "./people/",
-      "description": "The people of the County.",
+      "description": "County officials and staff",
       "badge": "Beta",
       "icon": {
         "lucide": "users",

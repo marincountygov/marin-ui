@@ -5,13 +5,13 @@
       "id": "places",
       "label": "Places",
       "href": "./places/",
-      "description": "The places of the County."
+      "description": "County places"
     },
     {
       "id": "people",
       "label": "People",
       "href": "./people/",
-      "description": "The people of the County.",
+      "description": "County officials and staff",
       "badge": "Beta",
       "icon": {
         "lucide": "users",
