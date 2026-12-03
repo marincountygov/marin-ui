@@ -1,6 +1,7 @@
 # MarinOS brand bundle changelog
 
 ## Unreleased
+- `scripts/check.sh --browser` and the filter panel workflow run `tests/browser_steps.py`, with axe-core in the workflow. Why: the steps tests, including the app-marked ones added in 1.52.0, only ran when someone ran them by hand.
 
 ## 1.52.0 — 2026-12-03
 - Steps layout: a tool app can say when a step is completed. With `data-steps-complete="app"` on the nav, a step reads "Completed" only after the app calls `marinSteps(nav).setComplete(id)` (and stops when it calls `setComplete(id, false)`); looking ahead completes nothing. A step lists the steps it needs in `data-step-needs` and holds a `.step-empty` block with the app's own message and a link to the step that gives the input; until those steps are completed the shell shows only the step's heading, that message, and Previous and Next. `marinSteps(nav)` returns `{ go, show, setComplete, isComplete }`, and the same object when called again on a started nav (it returned nothing before). The nav also dispatches `marin-step-complete`. `docs/components.md` ("Steps layout") describes it; `tests/fixtures/steps-app.html` and `tests/browser_steps.py` test it. Why: in Marin Magic and Marin Anonymizer a step needs a file, so "completed means earlier" would say Upload is done when nothing was uploaded. A nav without the attribute (Marin Spec) works as before.
