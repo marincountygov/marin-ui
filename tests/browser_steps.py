@@ -17,6 +17,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = "tests/fixtures/steps.html"
+APP_FIXTURE = "tests/fixtures/steps-app.html"
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -173,6 +174,69 @@ def run(page, base):
     page.emulate_media(media="screen")
 
 
+def shown(page, selector):
+    return page.is_visible(selector)
+
+
+def run_app_marked(page, base):
+    """data-steps-complete="app": a step is completed only when the app marks it, and a step that needs another
+    shows its empty state until then."""
+    page.goto(base + APP_FIXTURE)
+    page.wait_for_selector("nav.steps[data-steps-ready]", state="attached")
+    require(states(page) == ["current", "upcoming", "upcoming"], f"App mode starts: {states(page)}")
+    require(page.evaluate("marinSteps(document.querySelector('nav[data-steps]')) === marinSteps(document.querySelector('nav[data-steps]'))"), "marinSteps returns the same object for a started nav")
+
+    # Looking ahead does not complete the step before.
+    page.click("nav.steps a[href='#design']")
+    require(states(page) == ["upcoming", "current", "upcoming"], f"Skipping ahead completes nothing: {states(page)}")
+    require(words(page) == ["Up next", "Current", "Up next"], f"Words after skipping ahead: {words(page)}")
+    require(shown(page, "#design .step-empty") and not shown(page, "#design-intro") and not shown(page, "#design .step-box"), "A waiting step shows only its empty state")
+    require(shown(page, "#design-heading") and shown(page, "#design .steps-pager [data-next-step]"), "A waiting step keeps its heading and pager")
+    require(page.locator(".steps-toc").count() == 0, "A waiting step has no On this page list")
+    require(page.locator(".step:not([hidden]) [disabled]").count() == 0, "Nothing is disabled")
+
+    # The empty state's link goes to the step that gives the input.
+    page.click("#design .step-empty a")
+    page.wait_for_function("document.activeElement.id === 'upload-heading'", timeout=3000)
+    require(visible_steps(page) == ["upload"], "The empty state link opens the step it names")
+
+    # The app marks the step completed: the state, the waiting steps and the event follow, and the step stays put.
+    page.click("#load")
+    require(states(page) == ["current", "upcoming", "upcoming"] and visible_steps(page) == ["upload"], "The current step stays current after the app marks it")
+    require(page.evaluate("window.fixtureEvents") == [{"id": "upload", "complete": True}], f"Event: {page.evaluate('window.fixtureEvents')}")
+    page.click("[data-next-step=design]")
+    require(states(page) == ["complete", "current", "upcoming"], f"After Next: {states(page)}")
+    require(not shown(page, "#design .step-empty") and shown(page, "#design-intro"), "The design step shows once upload is completed")
+    toc = page.eval_on_selector_all(".steps-toc a", "els => els.map(e => e.textContent)")
+    require(toc == ["Heading (2. Design)", "List items (2. Design)"], f"On this page returns: {toc}")
+    page.click("nav.steps a[href='#preview']")
+    require(shown(page, "#preview .step-empty"), "A step that needs two steps waits for both")
+    page.evaluate("marinSteps(document.querySelector('nav[data-steps]')).setComplete('design')")
+    require(not shown(page, "#preview .step-empty") and shown(page, "#preview .step-box"), "Preview shows once both are completed")
+    require(states(page) == ["complete", "complete", "current"], f"Both marked: {states(page)}")
+
+    # A change of mind: the app clears the step, and the steps that need it wait again.
+    page.evaluate("marinSteps(document.querySelector('nav[data-steps]')).setComplete('upload', false)")
+    require(states(page) == ["upcoming", "complete", "current"], f"After clearing: {states(page)}")
+    require(shown(page, "#preview .step-empty"), "Preview waits again after the file is cleared")
+    require(page.evaluate("marinSteps(document.querySelector('nav[data-steps]')).isComplete('upload')") is False, "isComplete follows")
+    require(page.evaluate("window.fixtureEvents.length") == 3, "One event per change, none for a repeat")
+    page.evaluate("marinSteps(document.querySelector('nav[data-steps]')).setComplete('upload', false)")
+    require(page.evaluate("window.fixtureEvents.length") == 3, "Marking a step the same way twice sends no event")
+
+    # Print shows each step's own content, not its empty state.
+    page.emulate_media(media="print")
+    require(page.evaluate("getComputedStyle(document.querySelector('#preview .step-box')).display") != "none", "Print shows a waiting step's content")
+    require(page.evaluate("getComputedStyle(document.querySelector('#preview .step-empty')).display") == "none", "Print hides the empty state")
+    page.emulate_media(media="screen")
+
+    # A nav without the attribute keeps "completed means earlier", and setComplete does nothing there.
+    page.goto(base + FIXTURE)
+    page.wait_for_selector("nav.steps[data-steps-ready]", state="attached")
+    page.evaluate("marinSteps(document.querySelector('nav[data-steps]')).setComplete('answer')")
+    require(states(page) == ["current", "upcoming", "upcoming"], f"setComplete is ignored without app mode: {states(page)}")
+
+
 def run_without_script(browser, base):
     context = browser.new_context(java_script_enabled=False)
     page = context.new_page()
@@ -180,6 +244,8 @@ def run_without_script(browser, base):
     require(page.locator(".step:visible").count() == 3, "Without JavaScript every step shows")
     require(not page.is_visible(".filter-toggle"), "Without JavaScript the toggle stays hidden")
     require(page.locator("nav.steps a").count() == 3, "The step links are plain links")
+    page.goto(base + APP_FIXTURE)
+    require(page.locator(".step-empty:visible").count() == 0 and page.locator("#design-intro:visible").count() == 1, "Without JavaScript the empty states stay hidden and each step's content shows")
     context.close()
 
 
@@ -196,6 +262,7 @@ def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("console", lambda message: message.type == "error" and errors.append(message.text))
             run(page, base)
+            run_app_marked(page, base)
             require(not errors, f"Console errors ({scheme}): {errors}")
             context.close()
         run_without_script(browser, base)
