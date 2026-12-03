@@ -267,9 +267,18 @@ The home page of an app that holds a list of things (a directory of apps, the co
 ```
 
 - **The page is `main.container.app-main`** (32px above, 16px at the sides, 72px below, no wider than 1280px). Not `docs-main` or `page`: those are for a document and have 40px above and 24px at the sides, so a home page built on them sits 8px off from every other app's.
-- **The search box comes first** (`.home-search`, three quarters of the width, full width on a narrow screen), then the cards. The box is hidden until JavaScript runs (`hidden`), so without JavaScript the cards are all there is. Results are grouped by kind in `.home-search__group`, each with an `h2` naming the kind and each result ruled off. The card titles below are `h2` too.
+- **The search box comes first** (`.home-search`, three quarters of the width, full width on a narrow screen), then the cards. The box is hidden until JavaScript runs (`hidden`), so without JavaScript the cards are all there is. Results are grouped by kind in `.home-search__group`, each with an `h2` naming the kind and each result ruled off. A search over marin-data's list (`data/search-index.json`) takes the County's kinds, their order and the group headings from that file's `kinds` list (Person is headed People); an app keeps only its own kinds in code. The card titles below are `h2` too.
 - **The cards are `.directory-grid`** (the same grid as `.docs-grid`: columns at least 18rem wide, 1rem apart, no margin under a card), each an `.app-card.directory-card`. A status badge, if there is one, goes in `.directory-card__badges` and sits at the bottom of the card.
+- **The cards come from `home.json`, never typed into the page.** An app lists its cards in `home.json` (in page order: `id`, `label`, `href`, `description`, `icon` with the Lucide name and its shapes, and an optional `badge`), checked against `schemas/home.schema.json`. A description is a short plain phrase of at most 60 characters with no period and no link, no add-on clause after a comma, and Marin County or the County rather than County of Marin ("Descriptions" in `marin-digital-standards/content-design/interface-writing.md`); the schema checks the length, the period and the name. The lede of the page a card opens uses the card's words as plain text: never a link inside it (the shell's `sweep-apps.py` lists one). The shell's `build-home.py` writes them inside the grid between `<!-- BEGIN generated home -->` and `<!-- END generated home -->`, so the page stays static and the cards show with no script. Run `python3 vendor/marinos/build-home.py .` after changing `home.json`; the app's `scripts/check.sh` runs it with `--check`, which fails when the page does not match. A home page that lists records an app builds from its own data (Marin OS's apps from `catalog.json`, Marin Brand's brands) keeps its own generator.
 - **An app writes none of this CSS.** Marin OS, Marin Docs and Marin Pulse each carried a copy, and the copies had drifted. `tests/browser_home.py` checks the numbers above.
+
+## Link to another app
+
+A link that opens another MarinOS app on the same subject (an agency in Marin Budget, a monitor in Marin Mentions) is a bordered box like the feedback link, with the destination app's own icon (the `icon` of its `marin-os/catalog.json` entry) and the words "{subject} on {app name}": *Community Development Agency on Marin Budget*. It sits at the end of the tab or section that shows the app's data, never on a Dashboard (a Dashboard section links to its tab).
+
+```html
+<p><a class="app-out-link" href="https://marincountygov.github.io/marin-budget/…"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg><span>Community Development Agency on Marin Budget</span></a></p>
+```
 
 ## Cards
 
