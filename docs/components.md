@@ -182,7 +182,7 @@ Every Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app
 
 **Show only what works.** A button that has nothing to act on is left out, never greyed out. A group needs script, so without script it is empty; print leaves it off.
 
-**Words beside the icons** on the page and results groups at 768 pixels wide and more ("Copy", "Download", "Share"); every other group, and every group on a narrower screen, is icon-only. An icon-only button is named with `aria-label` and `title`, and a visible word is the start of the button's name.
+**Icons only.** Every action button is an icon with no visible word, in every group and at every width. It is named with `aria-label` and `title` ("Copy, choose a format", "Bookmark this page").
 
 **Spacing.** Every button stands on its own with its own border: at least 44 by 44 pixels, at least 8 pixels apart side to side and between rows when the group wraps, 16 pixels between groups, 6 pixels between an icon and its word. The focus ring sits 2 pixels outside the button and the gap leaves room for it. Menu items are 44 pixels high. The sizes are the shell's custom properties (`--action-size`, `--action-gap`, `--action-group-gap`) and an app does not change them.
 
