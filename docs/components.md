@@ -428,7 +428,40 @@ Any `button[data-action="share"]` copies `window.location.href` on click and rep
 
 ## Phone numbers
 
-A phone number shown on a page is a link a phone can dial: `<a href="tel:+14154736528">415-473-6528</a>`. The link text is the number as people read it. The `tel:` address is the international form, with `+1` and the ten digits and no spaces, dashes or brackets. An extension is not part of the link; write it after the link as text ("ext. 12"). A number the page cannot dial (a fax line) is plain text with its label.
+A phone number shown on a page is a link a phone can dial: `<a href="tel:+14154736528">415-473-6528</a>`. The shell adds the phone icon and the hidden word "(phone)" (see "Link context"). The link text is the number as people read it. The `tel:` address is the international form, with `+1` and the ten digits and no spaces, dashes or brackets. An extension is not part of the link; write it after the link as text ("ext. 12"). A number the page cannot dial (a fax line) is plain text with its label.
+
+## Link context: what a link does
+
+A link says what it does before anyone uses it: call, text, email, open a file (and which kind), open a map or feed, or leave the site. `app-shell.js` (`marinLinkContext`) and the App Shell do this for every link on the page with no per-page code. The shell also does it for links an app draws later. An app that draws links without the shell calls `marinLinkContext(container)` after drawing them. Running it twice changes nothing.
+
+| Kind | Found by | Lucide icon | Words |
+| --- | --- | --- | --- |
+| Phone | `tel:` | `phone`, before | hidden "(phone)" |
+| Text message | `sms:` | `message-square`, before | hidden "(text message)" |
+| Email | `mailto:` | `mail`, before | hidden "(email)" |
+| PDF, Word, text | `.pdf`, `.doc`, `.docx`, `.odt`, `.rtf`, `.txt` | `file-text`, before | visible "(PDF, 4 MB)", "(Word)", "(Text file)" |
+| Excel, CSV, TSV | `.xls`, `.xlsx`, `.ods`, `.csv`, `.tsv` | `file-spreadsheet`, before | visible "(Excel)", "(CSV)" |
+| PowerPoint | `.ppt`, `.pptx`, `.odp` | `presentation`, before | visible "(PowerPoint)" |
+| JSON, GeoJSON | `.json`, `.geojson` | `file-braces`, before | visible "(JSON)" |
+| XML, KML, Markdown | `.xml`, `.kml`, `.md` | `file-code`, before | visible "(XML)", "(Markdown)" |
+| ZIP | `.zip` | `file-archive`, before | visible "(ZIP)" |
+| Image | `.png`, `.jpg`, `.gif`, `.webp`, `.svg` | `file-image`, before | visible "(PNG image)" |
+| Calendar | `.ics`, `webcal:` | `calendar-plus`, before | visible "(Calendar file)" / hidden "(calendar)" |
+| Feed | `rss`/`atom` type, `.rss`, `/rss.xml`, `/feed` | `rss`, before | hidden "(RSS feed)" |
+| Map | Google, Apple, Bing maps, OpenStreetMap, `geo:` | `signpost`, before | hidden "(map)" |
+| Outside site | any other host | `external-link`, after | hidden "(external site)" |
+| New tab | `target="_blank"` | `external-link`, after | hidden "(opens in a new tab)" |
+
+- **This site** is the page's own host, `marincountygov.github.io` (every MarinOS app), `marincounty.gov` and its subdomains, and `localhost`. Links to them get no outside-site icon.
+- **Outside links open in the same tab.** The shell removes `target="_blank"` from them. Only feeds and maps keep a new tab, and they say so. A new tab gets `rel="noopener noreferrer"`; an outside link gets `rel="external"`.
+- **File type and size are visible link text,** so everyone sees them: "Adopted budget (PDF, 4.2 MB)". The type is left out when the link text already names it ("Download the CSV"). The size shows only when the data has it: put it on the link as `data-link-size`, in bytes (`4404019`) or as words (`4 MB`). Nothing measures files. A file link gets its MIME `type` when it has none.
+- **The icon is decoration:** `aria-hidden="true"`, `focusable="false"`, 1em, the link's own color (hover, dark mode, forced colors). It is kept on one line with the word beside it, and hidden in print.
+- **A link with `aria-label`** gets the same words added to its label, since the label replaces the link's content.
+- **When the address does not show the kind** (`download?id=4`), set `data-link-kind` to the file extension (`pdf`) or to `phone`, `sms`, `email`, `feed`, `map`, `calendar` or `external`.
+- **Left alone:** links in `header`, `footer`, `nav`, tabs, menus and `.doc-actions`; buttons and links styled as buttons (`role="button"`, `.action-button`, `.copy-button`, `.primary`, `.secondary`, `.app-link`, `.feedback-link`, the skip link); links that hold only an image or icon, or already draw their own icon; `#` links; and anything inside `data-link-context="off"`.
+- **Pages built ahead of time** (Pulse, Docs, budget books) get the same result when the shell loads; they do not write the icons themselves.
+
+The link icons are copied into `app-shell.js` exactly from `vendor/icons/lucide/`; `scripts/check-link-icons.py` keeps them equal. `tests/fixtures/link-context.html` and `tests/browser_link_context.py` test it.
 
 ## On this page (table of contents)
 
