@@ -458,7 +458,7 @@ A link says what it does before anyone uses it: call, text, email, open a file (
 - **The icon is decoration:** `aria-hidden="true"`, `focusable="false"`, 1em, the link's own color (hover, dark mode, forced colors). It is kept on one line with the word beside it, and hidden in print.
 - **A link with `aria-label`** gets the same words added to its label, since the label replaces the link's content.
 - **When the address does not show the kind** (`download?id=4`), set `data-link-kind` to the file extension (`pdf`) or to `phone`, `sms`, `email`, `feed`, `map`, `calendar` or `external`.
-- **Left alone:** links in `header`, `footer`, `nav`, tabs, menus, `.doc-actions` and cards; buttons and links styled as buttons (`role="button"`, `.action-button`, `.copy-button`, `.primary`, `.secondary`, `.app-link`, `.feedback-link`, the skip link); links that hold only an image or icon, or already draw their own icon; `#` links; and anything inside `data-link-context="off"`.
+- **Left alone:** links in `header`, `footer`, `nav`, tabs, menus and `.doc-actions`; buttons and links styled as buttons (`role="button"`, `.action-button`, `.copy-button`, `.primary`, `.secondary`, `.app-link`, `.feedback-link`, the skip link); links that hold only an image or icon, or already draw their own icon; `#` links; and anything inside `data-link-context="off"`.
 - **Pages built ahead of time** (Pulse, Docs, budget books) get the same result when the shell loads; they do not write the icons themselves.
 
 The link icons are copied into `app-shell.js` exactly from `vendor/icons/lucide/`; `scripts/check-link-icons.py` keeps them equal. `tests/fixtures/link-context.html` and `tests/browser_link_context.py` test it.

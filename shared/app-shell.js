@@ -1766,7 +1766,7 @@
                 : "");
             return (
               `<article class="app-card">` +
-              `<h3><a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(title)}</a></h3>` +
+              `<h3><a href="${escapeHtml(url)}">${escapeHtml(title)}</a></h3>` +
               `<p class="app-help-text">${escapeHtml(date)}</p>` +
               body +
               `<button type="button" class="copy-button" data-copy-value="${escapeHtml(copyText)}" data-copy-html="${escapeHtml(copyHtml)}" data-copy-announce="Update copied" aria-label="Copy this update">` +
@@ -1971,8 +1971,6 @@
         const report = document.createElement("p");
         const link = document.createElement("a");
         link.href = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(tested)}&form_factor=mobile`;
-        link.target = "_blank";
-        link.rel = "noreferrer";
         link.textContent = "Lighthouse results";
         report.append(link);
         content.append(report);
@@ -2194,8 +2192,6 @@
         if (isWebAddress(address)) {
           const anchor = document.createElement("a");
           anchor.href = address;
-          anchor.target = "_blank";
-          anchor.rel = "noreferrer";
           anchor.textContent = field(record, list.dataset.title);
           heading.append(anchor);
         } else {
@@ -2273,8 +2269,6 @@
             if (isWebAddress(address)) {
               const anchor = document.createElement("a");
               anchor.href = address;
-              anchor.target = "_blank";
-              anchor.rel = "noreferrer";
               anchor.textContent = entry.value;
               heading.append(anchor);
             } else {
@@ -2688,7 +2682,7 @@
     map: ["signpost", "map"],
     calendar: ["calendar-plus", "calendar"],
   });
-  const LINK_SKIP_INSIDE = "[data-link-context='off'], header, footer, nav, [role='tablist'], [role='menu'], .menu, .doc-actions, .app-card";
+  const LINK_SKIP_INSIDE = "[data-link-context='off'], header, footer, nav, [role='tablist'], [role='menu'], .menu, .doc-actions";
   const LINK_SKIP_SELF = "[role='button'], [role='tab'], [role='menuitem'], .action-button, .copy-button, .primary, .secondary, .skip-link, .feedback-link, .app-link";
 
   function linkIsOurHost(host) {
