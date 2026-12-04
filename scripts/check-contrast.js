@@ -134,6 +134,8 @@ function ratio(a, b) {
 // (the status badges do). options.advisory reports a miss without failing.
 const TEXT = 4.5;
 const GRAPHIC = 3;
+// Text on a tinted state (a focused menu item, a pressed button, the current step, a status badge) meets WCAG 2.2 AAA.
+const AAA_TEXT = 7;
 const TINT = (accent, pct, base) => `color-mix(in srgb, ${accent} ${pct}%, ${base})`;
 const PAIRS = [
   ["body text on page", "var(--app-text)", "var(--app-bg)", TEXT],
@@ -147,34 +149,31 @@ const PAIRS = [
   ["marked search word on its tint", "var(--app-text)", TINT("var(--app-accent)", 22, "var(--app-surface)"), TEXT],
   ["accent link on card", "var(--app-accent)", "var(--app-surface)", TEXT],
   ["accent link on soft page", "var(--app-accent)", "var(--app-bg-soft)", TEXT],
-  ["filter toggle icon on its hover tint", "var(--app-muted)", TINT("var(--app-accent)", 8, "var(--app-surface)"), GRAPHIC],
+  ["filter toggle icon on its hover tint", "var(--app-accent-on-tint)", "var(--app-tint-soft)", GRAPHIC],
   ["control border on page", "var(--app-control-border)", "var(--app-bg)", GRAPHIC],
   ["control border on soft page", "var(--app-control-border)", "var(--app-bg-soft)", GRAPHIC],
   ["control border on card", "var(--app-control-border)", "var(--app-surface)", GRAPHIC],
   ["focus ring on card", "var(--app-focus)", "var(--app-surface)", GRAPHIC, true],
   ["focus ring on soft page", "var(--app-focus)", "var(--app-bg-soft)", GRAPHIC, true],
-  ["accent-on-tint on 14% tint (card)", "var(--app-accent-on-tint)", TINT("var(--app-accent)", 14, "var(--app-surface)"), TEXT],
-  ["accent-on-tint on 14% tint (soft page)", "var(--app-accent-on-tint)", TINT("var(--app-accent)", 14, "var(--app-bg-soft)"), TEXT],
-  ["accent-on-tint on 8% tint (card)", "var(--app-accent-on-tint)", TINT("var(--app-accent)", 8, "var(--app-surface)"), TEXT],
+  // Every tinted state uses --app-tint (or --app-tint-soft on hover) behind --app-accent-on-tint: focused and hovered
+  // menu items, the current and hovered app tab, pressed action buttons and chips, the current topic, the current step.
+  ["accent-on-tint on the tint", "var(--app-accent-on-tint)", "var(--app-tint)", AAA_TEXT],
+  ["accent-on-tint on the soft tint (hover)", "var(--app-accent-on-tint)", "var(--app-tint-soft)", AAA_TEXT],
   ["danger text on card", "var(--app-danger-text)", "var(--app-surface)", TEXT],
   ["accent text on page (tab and chip hover)", "var(--app-accent)", "var(--app-bg)", TEXT],
   ["selected tab text on accent", { light: "#ffffff", dark: "#101418" }, "var(--app-accent)", TEXT],
-  // Accent text on a tint of itself needs --app-accent-on-tint; plain --app-accent is 3.8:1 on a 14% tint in light mode.
-  ["pressed chip or button text on 14% tint (page)", "var(--app-accent-on-tint)", TINT("var(--app-accent)", 14, "var(--app-bg)"), TEXT],
-  ["hovered grouped button text on 8% tint (page)", "var(--app-accent-on-tint)", TINT("var(--app-accent)", 8, "var(--app-bg)"), TEXT],
   ["quiet button text on card", "var(--app-muted)", "var(--app-surface)", TEXT],
   ["danger text on page (danger button hover)", "var(--app-danger-text)", "var(--app-bg)", TEXT],
   ["quiet button and chip border on page (decorative: the icon or text names the control)", "var(--app-border)", "var(--app-bg)", GRAPHIC, { advisory: true }],
   ["quiet button and chip border on card", "var(--app-border)", "var(--app-surface)", GRAPHIC, { advisory: true }],
-  ["status alpha", { light: "color-mix(in srgb, var(--app-warning) 45%, black)", dark: "var(--marin-black)" }, { light: TINT("var(--app-warning)", 20, "var(--app-surface)"), dark: "var(--app-warning)" }, TEXT],
-  ["status beta", { light: "color-mix(in srgb, var(--app-accent) 85%, black)", dark: "var(--app-accent)" }, TINT("var(--app-accent)", 14, "var(--app-surface)"), TEXT],
-  ["status live", "var(--app-success)", TINT("var(--app-success)", 18, "var(--app-surface)"), TEXT],
+  ["status alpha", { light: "color-mix(in srgb, var(--app-warning) 40%, black)", dark: "var(--marin-black)" }, { light: TINT("var(--app-warning)", 20, "var(--app-surface)"), dark: "var(--app-warning)" }, AAA_TEXT],
+  ["status beta", "var(--app-accent-on-tint)", "var(--app-tint)", AAA_TEXT],
+  ["status live", { light: "color-mix(in srgb, var(--app-success) 75%, black)", dark: "color-mix(in srgb, var(--app-success) 60%, white)" }, TINT("var(--app-success)", 18, "var(--app-surface)"), AAA_TEXT],
   ["step state word, completed, on card", "var(--app-success)", "var(--app-surface)", TEXT],
   ["step state word, completed, on soft page", "var(--app-success)", "var(--app-bg-soft)", TEXT],
   ["step bar, completed, on card", "var(--app-success)", "var(--app-surface)", GRAPHIC],
   ["step label, up next, on card", "var(--app-muted)", "var(--app-surface)", TEXT],
-  ["step label, current, on its tint", "var(--app-accent-on-tint)", TINT("var(--app-accent)", 14, "var(--app-surface)"), TEXT],
-  ["step bar, current, on its tint", "var(--app-accent)", TINT("var(--app-accent)", 14, "var(--app-surface)"), GRAPHIC],
+  ["step bar, current, on its tint", "var(--app-accent)", "var(--app-tint)", GRAPHIC],
   ["step bar, up next, on card", "var(--app-control-border)", "var(--app-surface)", GRAPHIC],
   ["step bar, up next, on soft page", "var(--app-control-border)", "var(--app-bg-soft)", GRAPHIC],
   ["score ring: good", "var(--app-score-good)", "var(--app-surface)", GRAPHIC, true],
@@ -203,6 +202,13 @@ for (const [themeName, theme] of [["light", light], ["dark", dark]]) {
     }
     console.log(`  ${line}`);
   }
+}
+
+// A tinted state uses --app-tint or --app-tint-soft, never its own mix of the accent, so the pairs above cover it.
+const ownTints = css.split("\n").filter((line) => /color-mix\(in srgb,\s*var\(--app-accent\)\s*(8|14)%/.test(line) && !/--app-tint(-soft)?:/.test(line));
+if (ownTints.length) {
+  failures += ownTints.length;
+  console.log(`\nA rule mixes its own accent tint; use var(--app-tint) or var(--app-tint-soft):\n${ownTints.map((l) => `  ${l.trim()}`).join("\n")}`);
 }
 
 if (advisories) console.log(`\n${advisories} advisory pair(s) below their minimum (reported, not failing).`);

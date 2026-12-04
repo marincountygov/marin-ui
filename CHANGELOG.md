@@ -1,5 +1,11 @@
 # MarinOS brand bundle changelog
 
+## 1.54.1 — 2026-12-04
+- Every tinted state meets WCAG 2.2 AAA contrast (7:1). Add `--app-tint` (the accent at 14% on the surface) and `--app-tint-soft` (8%, for hover), and use them behind every tinted state: focused and hovered menu items, the current and hovered app tab, the current topic, the current step, the Beta badge, the filter toggle and the Updates copy button on hover. `--app-accent-on-tint` is darker in light mode (7.59:1 on the tint, was 6.54:1) and lighter in dark mode (7.69:1, was 6.48:1). The Beta badge uses it (was 4.97:1 in light mode). The Alpha badge's text is darker (7.73:1, was 6.66:1) and the Live badge's is darker in light mode and lighter in dark mode (7.59:1 and 7.47:1, were 5.33:1 and 6.05:1). The filter toggle's text takes `--app-accent-on-tint` on hover (the muted text was 6.8:1). Menu items and app tabs now mix the tint with the surface instead of with transparent, so the tint is the same wherever they sit. Why: a WCAG 2.2 AAA review of the action buttons found menu items at 6.5:1.
+- `scripts/check-contrast.js` holds every tinted pair to 7:1 and fails a rule that mixes its own accent tint instead of using the tokens.
+- A `.menu` closes when focus leaves it (Tab past its last item, Shift+Tab before its toggle). Why: an open panel stayed over the page and could cover what got focus next (WCAG 2.4.12, Focus Not Obscured).
+- Add `tests/browser_menu.py` and `tests/fixtures/menu.html` (run by `scripts/check.sh --browser` and the filter panel workflow): a menu closes when focus leaves it, and every tinted state's text is at least 7:1 as the browser draws it, in light and dark mode.
+
 ## Docs, 2026-12-04 (no version change)
 - `docs/components.md` ("Action buttons") names Share's email item "Email a link to this page". Why: a link's words have to say what it does on their own (WCAG 2.4.9), and "Email" did not.
 

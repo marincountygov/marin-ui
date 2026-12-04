@@ -101,7 +101,7 @@ If `vendor/icons/lucide/` doesn't yet have the icon an app needs, add that one S
 </div>
 ```
 
-`app-shell.js` wires up every `.menu` on the page generically: click toggles the panel (and closes any other open menu), clicking a link/button inside the panel closes it, clicking outside closes it, and Escape closes it and returns focus to the toggle. No per-page JavaScript is needed beyond that shared behavior. Give the toggle a second class (`marinos-menu__toggle`, or `doc-action` for a pill-styled action button) to skin it for its context — `.menu-toggle` itself only supplies layout, not visual style.
+`app-shell.js` wires up every `.menu` on the page generically: click toggles the panel (and closes any other open menu), clicking a link/button inside the panel closes it, clicking outside closes it, focus leaving the menu (Tab past its last item, Shift+Tab before its toggle) closes it so the open panel never covers what gets focus next (WCAG 2.4.12), and Escape closes it and returns focus to the toggle. A focused or hovered item has `--app-tint` behind `--app-accent-on-tint` text (7:1 or more). No per-page JavaScript is needed beyond that shared behavior. Give the toggle a second class (`marinos-menu__toggle`, or `doc-action` for a pill-styled action button) to skin it for its context — `.menu-toggle` itself only supplies layout, not visual style.
 
 ## Sortable table columns
 
