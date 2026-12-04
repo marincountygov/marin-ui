@@ -1,5 +1,11 @@
 # MarinOS brand bundle changelog
 
+## 1.55.0 — 2026-12-04
+- Sort comes from the shell's new `<marin-sort>` (App Shell 2.22.0): `docs/components.md` ("Results header", "Sortable table columns") shows it in the toolbar and lists its choices, its icons, its words, the address it keeps and what it says to screen readers. Table headers sort the same way, say the new order and keep it in the address. Why: each app drew its Sort buttons by hand with inline icons, and only some kept the order in the address or said anything when it changed.
+- Vendor the Lucide icons `arrow-down-a-z`, `arrow-down-z-a`, `arrow-down-wide-narrow`, `arrow-up-narrow-wide`, `calendar-arrow-down`, `calendar-arrow-up` and `list-ordered`. Why: the shell can only draw icons that are bundled here.
+- `<marin-sort>` is left off the printed page, like the action buttons.
+- Every action button is an icon only: the page and list groups no longer show a word beside each icon on wide screens ("Action buttons" in `docs/components.md`). Why: one look for every group, as Sort, layout and table buttons already were; each button keeps its name in `aria-label` and `title`.
+
 ## 1.54.1 — 2026-12-04
 - Every tinted state meets WCAG 2.2 AAA contrast (7:1). Add `--app-tint` (the accent at 14% on the surface) and `--app-tint-soft` (8%, for hover), and use them behind every tinted state: focused and hovered menu items, the current and hovered app tab, the current topic, the current step, the Beta badge, the filter toggle and the Updates copy button on hover. `--app-accent-on-tint` is darker in light mode (7.59:1 on the tint, was 6.54:1) and lighter in dark mode (7.69:1, was 6.48:1). The Beta badge uses it (was 4.97:1 in light mode). The Alpha badge's text is darker (7.73:1, was 6.66:1) and the Live badge's is darker in light mode and lighter in dark mode (7.59:1 and 7.47:1, were 5.33:1 and 6.05:1). The filter toggle's text takes `--app-accent-on-tint` on hover (the muted text was 6.8:1). Menu items and app tabs now mix the tint with the surface instead of with transparent, so the tint is the same wherever they sit. Why: a WCAG 2.2 AAA review of the action buttons found menu items at 6.5:1.
 - `scripts/check-contrast.js` holds every tinted pair to 7:1 and fails a rule that mixes its own accent tint instead of using the tokens.

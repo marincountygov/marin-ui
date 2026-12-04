@@ -126,7 +126,7 @@ A large table that people copy from is selected as a spreadsheet is: letters abo
 Table headings are bold (`thead th { font-weight: 700 }`). A table with more than a few rows lets a reader sort by a column (the sort buttons below) and mark a place in it as a spreadsheet does: pressing a cell tints its row and its column and outlines the cell, and pressing it again clears it. Use `--table-mark` for the tint. Where a table draws only some of its rows at a time (a long list loaded as it scrolls), sort the data, not the rows on the page, and draw from the top again.
 
 
-Any `<table>` with a sort button in its header sorts generically — no per-page JavaScript needed. Give a `<th>` a `<button class="sort-button" data-sort-key="foo">`, and give each `<tbody>` row a matching `data-sort-foo="value"` attribute for every sortable column:
+Any `<table>` with a sort button in its header sorts with no code of the app's own. Give a `<th>` a `<button class="sort-button" data-sort-key="foo">`, and give each `<tbody>` row a matching `data-sort-foo="value"` attribute for every sortable column:
 
 ```html
 <table>
@@ -139,7 +139,7 @@ Any `<table>` with a sort button in its header sorts generically — no per-page
 </table>
 ```
 
-`app-shell.js` reads and re-sorts `data-sort-*` attributes directly — it has no knowledge of what the keys mean, so the same behavior works for any table. Clicking toggles ascending/descending and updates the `<th>`'s `aria-sort`; give every sortable `<th>` an initial `aria-sort="none"`.
+The shell (`marinSortTable`, App Shell 2.22.0) reads and sorts the `data-sort-*` values: numbers as numbers, other values A to Z. The first press sorts one way and the next the other, and the `<th>`'s `aria-sort` follows; give every sortable `<th>` an initial `aria-sort="none"`, or `ascending` on the column the rows start in. Screen readers hear "Sorted by status, A to Z." ("low to high" for numbers, "oldest first" for dates; `data-sort-type="number"` or `"date"` on the button says which when the rows carry no values). On a page with one sortable table and no `<marin-sort>` the address keeps the column (`?sort=name`, `?sort=name-desc`). A table that draws its rows from its data sorts them itself on the table's `marin-sort` event (`{ key, direction }`), and calls `marinSortTable(table)` after drawing a header. An app never sets `aria-sort` or wires `.sort-button` itself.
 
 ## Copy, download, file reading and upload
 
@@ -182,7 +182,7 @@ Every Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app
 
 **Show only what works.** A button that has nothing to act on is left out, never greyed out. A group needs script, so without script it is empty; print leaves it off.
 
-**Words beside the icons** on the page and results groups at 768 pixels wide and more ("Copy", "Download", "Share"); every other group, and every group on a narrower screen, is icon-only. An icon-only button is named with `aria-label` and `title`, and a visible word is the start of the button's name.
+**Icons only.** Every action button is an icon with no visible word, in every group and at every width. It is named with `aria-label` and `title` ("Copy, choose a format", "Bookmark this page").
 
 **Spacing.** Every button stands on its own with its own border: at least 44 by 44 pixels, at least 8 pixels apart side to side and between rows when the group wraps, 16 pixels between groups, 6 pixels between an icon and its word. The focus ring sits 2 pixels outside the button and the gap leaves room for it. Menu items are 44 pixels high. The sizes are the shell's custom properties (`--action-size`, `--action-gap`, `--action-group-gap`) and an app does not change them.
 
@@ -340,10 +340,7 @@ Above the results, every app and page with a filter column stacks the same three
   <div class="tab-list">…tabs…</div>
   <div class="mm-results-summary"><p class="app-help-text" id="active-filters" aria-live="polite">Showing: All dates · All projects · All agencies (18 engagements — Planned 10, Completed 8, Canceled 0)</p></div>
   <div class="action-toolbar">
-    <div class="action-group" role="group" aria-label="Sort" id="sort-group">
-      <button type="button" class="action-button" data-sort="high" aria-pressed="true" aria-label="Value, high to low" title="Value, high to low">…Lucide arrow-down-wide-narrow…</button>
-      <button type="button" class="action-button" data-sort="az" aria-pressed="false" aria-label="Name, A to Z" title="Name, A to Z">…Lucide arrow-down-a-z…</button>
-    </div>
+    <marin-sort for=".search-results-list" choices="high az" field="Value"></marin-sort>
     <marin-actions context="results" for=".search-results-list" file-name="engagements"></marin-actions>
   </div>
   <ul class="search-results-list">…</ul>
@@ -354,7 +351,7 @@ Above the results, every app and page with a filter column stacks the same three
 - **A search box outside a filter column is the filter column's own field.** Wrap the input in `.search-input-field` with a `<label>` above it (the shell draws the bold small label and the field with the panel's corner radius), so it looks as the search in Marin Mentions does. Do not use Pico's pill-shaped search input. Give the box a share of the page's width (75% down to a phone's width), not the whole line.
 - **A search that leads to another page leaves a trail.** Sending the box (Enter) goes to a page of results that lists every result with where it sits (`Office of the County Executive › County Management & Budget › …`), and the address holds the query (`search.html?q=…`). A result that opens a page with many things on it opens it on what was found, and that page says so in a `.mm-results-summary` line (`Showing: budget unit Management and Leg (10013112) — 101 of 2,921 accounts in …`) with a link back to the search results and a link to everything on the page.
 - **A search box that lists results (not a filter) uses the same line.** The count sits above the list in a `.mm-results-summary`: `149 results / matching “sheriff”`. The kinds are the headings of the groups below, not a breakdown in the line. No separate "N found." text. The list below it is left aligned with no bullets, one result to a line: its name as a link, then its code in brackets, then what kind it is.
-- **Sort is icon buttons in the toolbar's first group,** never a select in the filter column. Use `aria-pressed` for the active one and Lucide `arrow-down-wide-narrow` / `arrow-up-narrow-wide` (amount), `arrow-down-a-z` / `arrow-down-z-a` (name), and `calendar-arrow-down` / `calendar-arrow-up` (date). Hide the group on a view that has nothing to sort.
+- **Sort is the shell's `<marin-sort>`, the toolbar's first group,** never a select in the filter column and never buttons the app writes. `choices` lists the shell's set: `newest`, `oldest` (Lucide `calendar-arrow-down`, `calendar-arrow-up`), `high`, `low` (`arrow-down-wide-narrow`, `arrow-up-narrow-wide`, named "{field}, high to low") and `az`, `za` (`arrow-down-a-z`, `arrow-down-z-a`). An app's own choice comes from script: `marinSort(group, { choices: [{ key: "book", label: "Book order", icon: "list-ordered" }, "high", "az"] })`. The buttons show in the order given, icons only, the chosen one pressed; `default` names the one a page opens on (the first when left out). The shell keeps the choice in the address (`?sort=`, left out for the default), says "Sorted by name, A to Z." to screen readers, and sends `marin-sort` (`{ key, label }`); the app sorts on it, or the shell sorts the list named by `for` itself when its items carry `data-sort-name`, `data-sort-value`, `data-sort-date` (ISO) or, for an own choice, `data-sort-{key}`. `group.value` is the chosen key. Hide the group (`hidden`) on a view that has nothing to sort.
 - **The address holds the filters, sort and layout,** so Share's Copy link and a bookmark bring back what is on screen.
 - **Every choice in a filter is A to Z by label by default**, in the filter column and in any in-page filter (area types, places, topics). Only a choice with a natural order (years, time ranges) keeps it. An unchecked choice leaves what the filter feeds as well as the list: a built report does not keep an item whose type is unchecked.
 - **Service areas, departments and agencies run A to Z** in lists, tables, cards, charts and filter groups, and a list of them opens on "Name, A to Z". A chart titled as a ranking may order by amount; a page that reproduces a printed book keeps the book's order. Charts that keep an order pass it through (Marin Budget's `keepOrder`).
