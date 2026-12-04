@@ -576,7 +576,7 @@ A page that is still large after this draws its list in batches (see "Long lists
 
 ## Libraries load when they are used
 
-A library that only one feature needs (a spreadsheet reader, a sample-data generator, a map, a zip tool) is fetched when the feature is used: when an Excel file is chosen, when the Map tab opens, when a Synthetic action is picked. Fetch it with a script element, once, and say plainly if it did not load. Marin Magic did this and went from 89 to 100 on a phone, and Anonymizer from 98 to 100. A library the first screen needs is `defer`red; a script in the head with no `defer` blocks the page, and `vendor/marinos/audit-a11y.py` (App Shell 2.12.3 and later) notes it.
+A library that only one feature needs (a spreadsheet reader, a sample-data generator, a map, a zip tool) is fetched when the feature is used: when an Excel file is chosen, when the Map tab opens, when a Synthetic action is picked. Fetch it with a script element, once, and say plainly if it did not load. Marin Magic did this and went from 89 to 100 on a phone, and Anonymizer from 98 to 100. A library that only one tab or view uses (Chart.js on a Stats view, a report builder) is fetched when that view first opens, and files that need each other load in order. On a slow connection, every file fetched with the page delays the data file. Marin Mentions moved Chart.js and its three report files out of the page, 95 KB in all: the first card painted at 1.0 seconds instead of 1.65 on a slow phone, and the full list arrived half a second sooner. A library the first screen needs is `defer`red; a script in the head with no `defer` blocks the page, and `vendor/marinos/audit-a11y.py` (App Shell 2.12.3 and later) notes it.
 
 ## Record list
 
