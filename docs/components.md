@@ -460,6 +460,7 @@ A link says what it does before anyone uses it: call, text, email, open a file (
 - **When the address does not show the kind** (`download?id=4`), set `data-link-kind` to the file extension (`pdf`) or to `phone`, `sms`, `email`, `feed`, `map`, `calendar` or `external`.
 - **Left alone:** links in `header`, `footer`, `nav`, tabs, menus and `.doc-actions`; buttons and links styled as buttons (`role="button"`, `.action-button`, `.copy-button`, `.primary`, `.secondary`, `.app-link`, `.feedback-link`, the skip link); links that hold only an image or icon, or already draw their own icon; `#` links; and anything inside `data-link-context="off"`.
 - **Pages built ahead of time** (Pulse, Docs, budget books) get the same result when the shell loads; they do not write the icons themselves.
+- **Code that compares a link's text** (keeping cards already on the page, a test that finds a link by its words) leaves out what the shell adds: `.link-context-type` and `.visually-hidden[data-link-context-part]`. A test finds an outside link by its full name, such as "Story 200 (external site)".
 
 The link icons are copied into `app-shell.js` exactly from `vendor/icons/lucide/`; `scripts/check-link-icons.py` keeps them equal. `tests/fixtures/link-context.html` and `tests/browser_link_context.py` test it.
 
