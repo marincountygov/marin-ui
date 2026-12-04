@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu and tint fixture | Marin County</title>
+  <link rel="stylesheet" href="../../vendor/pico.min.css">
+  <link rel="stylesheet" href="../../shared/app-brand.css">
+  <script src="../../shared/app-shell.js" defer></script>
+</head>
+<body data-app-id="fixture-menu">
+  <main class="container">
+    <h1>Menu and tint fixture</h1>
+    <a id="before" href="#before">A link above the menu</a>
+    <div class="menu">
+      <button type="button" id="toggle" class="menu-toggle" aria-expanded="false" aria-controls="panel">Download</button>
+      <div id="panel" class="menu-panel" hidden>
+        <button type="button" id="first">CSV</button>
+        <button type="button" id="last">JSON</button>
+      </div>
+    </div>
+    <a id="after" href="#after">A link below the menu</a>
+    <nav class="app-nav"><a id="nav-current" href="#" aria-current="page">Home</a></nav>
+    <span id="beta" class="app-status" data-status="beta">Beta</span>
+    <span id="alpha" class="app-status" data-status="alpha">Alpha</span>
+    <span id="live" class="app-status" data-status="live">Live</span>
+  </main>
+</body>
+</html>

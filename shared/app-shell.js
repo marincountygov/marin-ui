@@ -84,6 +84,12 @@
       if (toggle.getAttribute("aria-expanded") === "true" && !menu.contains(event.target)) closeMenuPanel();
     });
 
+    // Focus leaving the menu (Tab past its last item, Shift+Tab before its button) closes it, so the open panel never
+    // covers what gets focus next (WCAG 2.4.12). A click on the page is handled above.
+    menu.addEventListener("focusout", (event) => {
+      if (toggle.getAttribute("aria-expanded") === "true" && event.relatedTarget && !menu.contains(event.relatedTarget)) closeMenuPanel();
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
         closeMenuPanel();
