@@ -160,7 +160,7 @@ Every Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app
 |---|---|---|
 | Copy | A menu (`copy` icon) | Copies in the formats for what it acts on: Text, HTML, Markdown for content; Text (tab-separated), HTML, Markdown for a table; Image for a chart or image. One format is a plain button. |
 | Download | A menu (`download` icon) | Saves a file: Text, HTML, Markdown for content; CSV, JSON for a table or list; PNG for a chart; the original file for an image. |
-| Share | A menu (`share-2` icon) | Copy link, Email, and on a phone that has one, the phone's own share sheet. It replaces the old lone Copy link button. |
+| Share | A menu (`share-2` icon) | Copy link, "Email a link to this page" (worded to make sense on its own), and on a phone that has one, the phone's own share sheet. It replaces the old lone Copy link button. |
 | Bookmark | A button (`bookmark` icon) | Tells the person how to add the page to their browser's bookmarks on the device they are using ("Press Command and D to bookmark this page."). No browser lets a page add a bookmark itself, and the app saves nothing. |
 | Print | A button (`printer` icon) | Print or save as PDF: opens the browser's print dialog. Its own button, never an item in the Download menu. See "Printing a document". |
 | RSS | A link (`rss` icon) | Opens the feed. Shown only when there is a feed; never shown greyed out. |
