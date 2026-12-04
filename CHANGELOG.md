@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## Unreleased
+- The demo page is on Marin App Shell 2.20.0 and `scripts/check.sh` runs `audit-links.py`. Why: the demo now shows link context as apps get it.
+
 ## 1.53.0 — 2026-12-03
 - Link context: every link says what it does. A phone, text, email, map or feed link gets a Lucide icon before its words and hidden words for screen readers ("(phone)"). A file link gets its type icon and its type and size as visible words ("Adopted budget (PDF, 4.2 MB)"), plus its MIME `type`. A link to another site gets the `external-link` icon after its words, hidden "(external site)" and `rel="external"`, and opens in the same tab; only feeds and maps keep a new tab, and say so, with `rel="noopener noreferrer"`. MarinOS apps and marincounty.gov count as this site. `app-shell.js` adds `marinLinkContext(container)` and runs it on the page; `app-brand.css` adds `.link-context-icon` and `.link-context-nowrap`. `docs/components.md` ("Link context") has the full list and what is left alone. Why: people could not tell a link that dials a phone, downloads a 4 MB spreadsheet or leaves the site from one that opens a page.
 - The Updates feed, record list and group cards, Lighthouse results and SBOM links that `app-shell.js` draws no longer set `target="_blank"`; they open in the same tab like every outside link.
