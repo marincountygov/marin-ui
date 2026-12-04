@@ -31,6 +31,7 @@ python3 "$ROOT_DIR/vendor/marinos/audit-a11y.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/vendor/marinos/audit-footer.py" "$ROOT_DIR" --fail
 # And the shared header (App Shell 2.16.0).
 python3 "$ROOT_DIR/vendor/marinos/audit-header.py" "$ROOT_DIR" --fail
+python3 "$ROOT_DIR/vendor/marinos/audit-links.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/scripts/check-filters.py"
 python3 "$ROOT_DIR/scripts/check-home.py"
 python3 "$ROOT_DIR/scripts/check-link-icons.py"
