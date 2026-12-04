@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## Docs, 2026-12-04 (no version change)
+- `docs/components.md` ("Action buttons") names Share's email item "Email a link to this page". Why: a link's words have to say what it does on their own (WCAG 2.4.9), and "Email" did not.
+
 ## 1.54.0 — 2026-12-04
 - `docs/components.md` has one "Action buttons" section for every Copy, Download, Share, Bookmark, Print, RSS and Expand button: the order (Copy, Download, Share, Bookmark, Print, RSS, Expand), where each group goes (below the H1 of every page, above results, at the bottom of a card, above a table, chart, image or map), which actions each place shows, the words beside the icons, the spacing (44 by 44 pixels, 8 pixels apart) and the messages. The buttons come from the shell's new `<marin-actions>` component (App Shell 2.21.0). It replaces the "Copy-to-clipboard buttons", "Copy link button" and older "Action buttons" sections, and the table, chart, results, print and citation rules now name Share, Print and Expand. Why: each app put these buttons together by hand, so their order, menus and messages drifted, and many pages had none.
 - Share replaces the lone Copy link button: a menu with Copy link, Email and, on a phone, the phone's own share sheet. Print is its own button, no longer the last item of the Download menu. Why: people asked to share by email, and Print was hidden in a menu about files.
