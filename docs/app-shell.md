@@ -56,13 +56,7 @@ A document or reference page (a guide, a regulation, a procedure) has the same s
       <h1 class="doc-title">Document title</h1>
       <p class="doc-description">One-sentence, plain-language description.</p>
       <p class="doc-updated">Updated August 13, 2026</p>
-      <div class="doc-actions">
-        <div class="menu">
-          <button type="button" class="doc-action menu-toggle" aria-expanded="false" aria-controls="share-menu-panel">Share<svg class="menu-toggle__caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div id="share-menu-panel" class="menu-panel" hidden><button type="button" data-action="share">Copy link</button></div>
-        </div>
-        <span class="doc-action-status" role="status" aria-live="polite"></span>
-      </div>
+      <marin-actions context="page" for="article.content" file-name="document-title"></marin-actions>
       <section class="section" id="overview"><h2>Overview</h2><p>...</p></section>
     </article>
     <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#overview">Overview</a></li></ul></aside>
@@ -70,6 +64,6 @@ A document or reference page (a guide, a regulation, a procedure) has the same s
 </main>
 ```
 
-`app-shell.js` wires the Share button (`[data-action="share"]`, copies the current URL, reports through the nearest `.doc-actions .doc-action-status`), the "On this page" active-section tracking (`.toc`, same behavior as `.docs-toc`), and heading anchors (`.content`, same as `.docs-content`) generically, with no per-page JavaScript.
+The shell draws the page's action buttons from `<marin-actions>` (Copy, Download, Share, Bookmark, Print and the rest; see "Action buttons" in `components.md`). `app-shell.js` wires the "On this page" active-section tracking (`.toc`, same behavior as `.docs-toc`) and heading anchors (`.content`, same as `.docs-content`) generically, with no per-page JavaScript.
 
 Keep the "Updated" date accurate to real edit history, not a value typed once: see Marin Docs' `scripts/stamp-updated-dates.js` for the mechanism. Marin UI does not own that script because it depends on each app's own content process.

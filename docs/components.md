@@ -109,13 +109,13 @@ If `vendor/icons/lucide/` doesn't yet have the icon an app needs, add that one S
 
 **A table holds one kind of thing, and sorts only where it can.** Group rows by making a table for each group, each with a visible heading and a visually hidden `caption`, not a heading row inside one table. Use `th scope="col"` for column headings and `th scope="row"` for each row's name. A column sorts only when its values are comparable down the column; rows in different units, and a column of unique labels, have no sort.
 
-The row of action buttons for a table is, in this order: the choice of layout (when there is one), Copy, Copy link, Download, Fullscreen. Copy link copies the address, so the address holds what is on screen, including the layout (`?layout=charts`), and a shared link opens on it. The heading of every page of the same kind is built the same way (the name, then its code in brackets as a link), whether the page is a whole department or a part of one.
+The row above a table is, in this order: the choice of layout (when there is one), then the table's `<marin-actions context="table">` (Copy, Download, Expand). Share's Copy link copies the address, so the address holds what is on screen, including the layout (`?layout=charts`), and a shared link opens on it. The heading of every page of the same kind is built the same way (the name, then its code in brackets as a link), whether the page is a whole department or a part of one.
 
-A page that builds a document from choices (Marin Budget's Reports) has Copy, Download and Fullscreen above its preview, left aligned under its heading in a toolbar like a tool's (the button that opens a saved file is an icon button in a toolbar at the top), and no Copy link, because the address cannot hold what was built; the report file (Download) is what is shared. On a Stats tab the buttons that copy and download all the charts keep the same order around Copy link: Copy charts, Copy link, Download all charts, Fullscreen. The buttons of a chart or a table are 1rem above it, the same as a tool's toolbar is above its list; a line of results is 0.5rem above its buttons. The title of a chart card is the title of every card (1.25rem, bold). A chart has the same four buttons in the same order (Copy as an image or text, Copy link, Download a PNG, Fullscreen, which opens the chart and its buttons together). The section headings of a Dashboard are the size of the section headings of the other pages.
+A page that builds a document from choices (Marin Budget's Reports) has Copy, Download and Expand above its preview, left aligned under its heading in a toolbar like a tool's (the button that opens a saved file is an icon button in a toolbar at the top), and no Share, because the address cannot hold what was built; the report file (Download) is what is shared. On a Stats tab the buttons that copy and download all the charts keep the standard order: Copy, Download, Share, Expand. The buttons of a chart or a table are 1rem above it, the same as a tool's toolbar is above its list; a line of results is 0.5rem above its buttons. The title of a chart card is the title of every card (1.25rem, bold). A chart has the same buttons in the same order (Copy as an image or text, Download a PNG, Expand, which opens the chart and its buttons together). The section headings of a Dashboard are the size of the section headings of the other pages.
 
-A table on a Stats tab is a table like any other: a block with the same buttons above it (Copy, Copy link, Download, Fullscreen). Its CSV is read from the table as it is, because it changes with the filters (a table with no list of rows kept for it: `data-download-csv="<id>"` and a block with that id). In a tool's toolbar, Fullscreen is the last button, after Copy link and Download.
+A table on a Stats tab is a table like any other: a block with the same buttons above it (Copy, Download, Expand). Its CSV is read from the table as it is, because it changes with the filters (a table with no list of rows kept for it: `data-download-csv="<id>"` and a block with that id). In a tool's toolbar, Expand is the last button.
 
-Every table has a **Fullscreen** button in its row of action buttons, last in the row, with the icon of the slides in Marin Learn (Lucide `maximize`, which becomes `minimize` and reads "Exit fullscreen" while open). Mark it `data-fullscreen-target="<selector>"` and name what opens: the table's own block (the buttons above the table and the table together, so Copy, Download and the choice of layout are still there), or for a tool, the results column. `shared/table-fullscreen.js` uses the browser's fullscreen where there is one and otherwise fixes the element over the page; Escape closes it. A table that scrolls fills the screen below the buttons. Do not add a separate expanded table with different buttons. It opens as a dialog (`role="dialog"`, `aria-modal`, an `aria-label` that names the table or page), Tab and Shift+Tab go round inside it, a polite live region says "Fullscreen. Press Escape to exit." and "Exited fullscreen.", and focus returns to the button that opened it. The button's label changes ("Fullscreen" and "Exit fullscreen"); it does not also carry `aria-pressed`.
+Every table has an **Expand** button, last in its row (Lucide `maximize`, which becomes `minimize` while open; named "Fullscreen" and "Exit fullscreen"). It opens the table's block (the buttons above the table and the table together, so Copy, Download and the choice of layout are still there), or for a tool, the results column. It uses the browser's fullscreen where there is one and otherwise covers the page; Escape closes it. A table that scrolls fills the screen below the buttons. Do not add a separate expanded table with different buttons. It opens as a dialog (`role="dialog"`, `aria-modal`, an `aria-label` that names the table or page), Tab and Shift+Tab go round inside it, it says "Fullscreen. Press Escape to exit." and "Exited fullscreen.", and focus returns to the button that opened it. The button's name changes; it does not also carry `aria-pressed`. The shell draws it (`expand` on `<marin-actions>`); Marin Budget's own `shared/table-fullscreen.js` goes when Budget moves to the component.
 
 A chart is selected as a table is (press a bar or slice; drag, Shift or Ctrl for several; the chart's title selects all; the rest fade) and copies as a table of names and amounts from the same Copy menu.
 
@@ -145,30 +145,54 @@ Any `<table>` with a sort button in its header sorts generically — no per-page
 
 These are not defined in this bundle. They live in `marin-app-shell` 1.21.0 and later (`src/marinos.js`, `src/shell.css`): `marinCopyRich`, `marinCopyText`, `marinDownload`, `marinReadText`, `marinDecodeText`, `marinCleanText` and `marinUpload`, with the `.upload-panel` and `.upload-drop-overlay` styles. Rich copy puts only clean HTML on the clipboard (never a copied, rendered element, which carries this page's fonts and bold weights into a CMS); a CSV download starts with a byte-order mark; a file that is not UTF-8 is read as Windows-1252; an upload is a Browse files button with drop anywhere on the page and one set of messages. Every Copy and Download is one `.menu` button that lists Text, HTML, then Markdown (App Shell 1.22.0 builds them: `marinContentFormats`, `marinFormatMenus`). See the shell's `docs/components.md` and `marin-digital-standards/product-design/text-characters-copy-and-upload.md`.
 
-## Copy-to-clipboard buttons
-
-Any `button[data-copy-value]` copies that value on click and shows brief feedback — no per-page JavaScript needed:
-
-```html
-<button type="button" class="copy-button" data-copy-value="411030" aria-label="Copy 411030">
-  <svg class="copy-icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-  <svg class="copy-check-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
-</button>
-```
-
-`app-shell.js` swaps `copy-icon` for `copy-check-icon` for 1.5s after a successful copy via the `is-copied` class. It announces the copy through `#app-status-message` if the page has one (the standard app-shell live region), or a page-supplied `[data-copy-status]` live region otherwise — a page using this outside the standard app shell needs one of the two present for screen-reader feedback. Set `data-copy-announce` on the button for custom announcement text; otherwise it announces `Copied <value>`.
-
 ## Action buttons
 
-Secondary buttons (Copy, Link, Download, Reset) and their groups are not defined in this bundle. They live in `marin-app-shell` 1.15.0 and later (`src/shell.css`): `.action-toolbar`, `.action-group` (add `.action-group--spaced` in 1.16.0 for pairs pressed often), `.action-button` and `.action-search` (the search field for a toolbar; the filter column's search is `.search-input-field`, see Filter column below). The buttons are an icon with or without a short label, named by `aria-label` and `title`; a lone button has a visible border, and buttons in a group share the group's border. Only a button that submits a form is the solid blue or dark one. See the shell's `docs/components.md` and `marin-digital-standards/product-design/interaction-design.md`. Apps that vendor the shell get these styles; this bundle's `.copy-button` and `.filter-toggle` remain the base the shell builds on.
+Every Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app is drawn by one component, `<marin-actions>`, from `marin-app-shell` 2.21.0 and later. An app says which actions it wants and what they act on; the shell draws the buttons, menus, words, messages, spacing and keyboard behavior. Do not write these buttons by hand. The markup, the attributes and the script interface are in the shell's `docs/components.md` ("Action buttons"); the rules are in `marin-digital-standards/product-design/interaction-design.md`.
 
-Action buttons for a table (Copy, Download, and the choice of layout) sit in one row **above** the table, never below it. A Download that offers more than one file type is a menu (`.menu`) with one item for each type (CSV, JSON), not one button for each. A choice between layouts of the same content (a summary or a table of everything) is a group of icon-only `.action-button`s with `aria-pressed`, each named for what it shows (`aria-label` and `title`), not a row of text tabs.
+```html
+<h1>Road maintenance</h1>
+<marin-actions context="page" for="article.content" file-name="road-maintenance"></marin-actions>
+```
 
-**Every copy and download function is an item in the Copy or Download menu, never a separate button.** A page, a table or a part of a page offers its copy and download functions through the standard group: Copy link, a Copy menu (`.menu`) and, where there is something to save, a Download menu, each a single icon button. A new function (Citation, Text, a JSON file, Print or save as PDF) is a new **item** in the menu it belongs to, worded for what it does ("Citation", "JSON (this regulation)", "Print or save as PDF"). Do not put a stand-alone "Copy citation" or "Copy text" button beside, below or instead of the menu, and do not add a second control for what a menu item already does. Where a function works on part of a page (a section), that part gets the same group, scoped to it (`data-formats-for` naming the part's element), with its own status line; it is the same component, drawn small, not a different set of buttons. See "Citing a document".
+**One order, everywhere:** Copy, Download, Share, Bookmark, Print, RSS, Expand. The shell sorts them, whatever order the app lists them in. Sort is its own group before them; Reset sits apart.
+
+| Action | What it is | What it does |
+|---|---|---|
+| Copy | A menu (`copy` icon) | Copies in the formats for what it acts on: Text, HTML, Markdown for content; Text (tab-separated), HTML, Markdown for a table; Image for a chart or image. One format is a plain button. |
+| Download | A menu (`download` icon) | Saves a file: Text, HTML, Markdown for content; CSV, JSON for a table or list; PNG for a chart; the original file for an image. |
+| Share | A menu (`share-2` icon) | Copy link, Email, and on a phone that has one, the phone's own share sheet. It replaces the old lone Copy link button. |
+| Bookmark | A button (`bookmark` icon) | Tells the person how to add the page to their browser's bookmarks on the device they are using ("Press Command and D to bookmark this page."). No browser lets a page add a bookmark itself, and the app saves nothing. |
+| Print | A button (`printer` icon) | Print or save as PDF: opens the browser's print dialog. Its own button, never an item in the Download menu. See "Printing a document". |
+| RSS | A link (`rss` icon) | Opens the feed. Shown only when there is a feed; never shown greyed out. |
+| Expand | A button (`maximize` icon, `minimize` while open) | Opens a table, chart, image, presentation, map, list or tool at the size of the screen, with its action buttons still above it. Named "Fullscreen" and "Exit fullscreen". |
+
+**Every page has actions,** in one row directly below its H1: at least Share, Bookmark and Print, plus Copy, Download, RSS and Expand where the page has something for them. When a page has no `<marin-actions context="page">`, the shell adds one with Share, Bookmark and Print, and the shell's `audit-actions.py` lists the page so the app places its own.
+
+**Smaller groups for parts of a page,** each acting only on its part:
+
+| Where | Location | Actions |
+|---|---|---|
+| Search results or list | In the results toolbar, after Sort, below the "Showing:" line | Copy, Download, Share, Bookmark, RSS, Expand |
+| Card | Bottom of the card, right-aligned, icon-only | Copy, Share |
+| Table | Directly above the table, never below; icon-only | Copy, Download, Expand |
+| Chart or image | Top right of the figure, on its caption's line; icon-only | Copy, Download, Expand |
+| Presentation | The slide toolbar | Copy, Download, Print, Expand |
+| Map | Above the map; icon-only | Copy, Download, Expand |
+| Section (opt-in) | Right of the section's H2 | Copy, Share |
+
+**Show only what works.** A button that has nothing to act on is left out, never greyed out. A group needs script, so without script it is empty; print leaves it off.
+
+**Words beside the icons** on the page and results groups at 768 pixels wide and more ("Copy", "Download", "Share"); every other group, and every group on a narrower screen, is icon-only. An icon-only button is named with `aria-label` and `title`, and a visible word is the start of the button's name.
+
+**Spacing.** Every button stands on its own with its own border: at least 44 by 44 pixels, at least 8 pixels apart side to side and between rows when the group wraps, 16 pixels between groups, 6 pixels between an icon and its word. The focus ring sits 2 pixels outside the button and the gap leaves room for it. Menu items are 44 pixels high. The sizes are the shell's custom properties (`--action-size`, `--action-gap`, `--action-group-gap`) and an app does not change them.
+
+**Messages.** Each group has a status line beside its buttons that everyone sees and screen readers hear. A success is short and polite ("Link copied.", "CSV file downloaded."); a failure is read at once, shows the `circle-alert` icon with its words, and says what to do ("Couldn't copy. Select the text below and copy it yourself."). A message stays until the next action in that group; it is never cleared on a timer. When a copy fails, the text shows in a box, selected, with focus on it. A card's messages go to its list's status line and name the item. The words are the shell's, the same in every app; an app does not write them.
+
+The older pieces still work until every app has moved to the component: `.copy-button` with `data-copy-value`, `data-action="share"`, `.doc-actions` with `data-formats-for`, and Marin Budget's `data-fullscreen-target`. Do not use them in new work.
 
 An accordion (`details` that opens a list or a table) has a border around it. One inside another is a plain line that opens, not a second box. Its heading is the size of the text around it.
 
-The Next button of a step-by-step flow is not a secondary button: it is a solid button with its words and a right arrow after them, with a quiet icon-only Previous beside it (see "Step flow" in `marin-app-shell/docs/components.md` and the Buttons section of `marin-digital-standards/product-design/interaction-design.md`).
+The Next button of a step-by-step flow is not an action button: it is a solid button with its words and a right arrow after them, with a quiet icon-only Previous beside it (see "Step flow" in `marin-app-shell/docs/components.md` and the Buttons section of `marin-digital-standards/product-design/interaction-design.md`).
 
 ## Filter column
 
@@ -320,7 +344,7 @@ Above the results, every app and page with a filter column stacks the same three
       <button type="button" class="action-button" data-sort="high" aria-pressed="true" aria-label="Value, high to low" title="Value, high to low">…Lucide arrow-down-wide-narrow…</button>
       <button type="button" class="action-button" data-sort="az" aria-pressed="false" aria-label="Name, A to Z" title="Name, A to Z">…Lucide arrow-down-a-z…</button>
     </div>
-    <div class="action-group" role="group" aria-label="Copy, share and export">…Copy link, Copy, Download…</div>
+    <marin-actions context="results" for=".search-results-list" file-name="engagements"></marin-actions>
   </div>
   <ul class="search-results-list">…</ul>
 </div>
@@ -331,7 +355,7 @@ Above the results, every app and page with a filter column stacks the same three
 - **A search that leads to another page leaves a trail.** Sending the box (Enter) goes to a page of results that lists every result with where it sits (`Office of the County Executive › County Management & Budget › …`), and the address holds the query (`search.html?q=…`). A result that opens a page with many things on it opens it on what was found, and that page says so in a `.mm-results-summary` line (`Showing: budget unit Management and Leg (10013112) — 101 of 2,921 accounts in …`) with a link back to the search results and a link to everything on the page.
 - **A search box that lists results (not a filter) uses the same line.** The count sits above the list in a `.mm-results-summary`: `149 results / matching “sheriff”`. The kinds are the headings of the groups below, not a breakdown in the line. No separate "N found." text. The list below it is left aligned with no bullets, one result to a line: its name as a link, then its code in brackets, then what kind it is.
 - **Sort is icon buttons in the toolbar's first group,** never a select in the filter column. Use `aria-pressed` for the active one and Lucide `arrow-down-wide-narrow` / `arrow-up-narrow-wide` (amount), `arrow-down-a-z` / `arrow-down-z-a` (name), and `calendar-arrow-down` / `calendar-arrow-up` (date). Hide the group on a view that has nothing to sort.
-- **The address holds the filters, sort and view,** so Copy link shares what is on screen.
+- **The address holds the filters, sort and layout,** so Share's Copy link and a bookmark bring back what is on screen.
 - **Every choice in a filter is A to Z by label by default**, in the filter column and in any in-page filter (area types, places, topics). Only a choice with a natural order (years, time ranges) keeps it. An unchecked choice leaves what the filter feeds as well as the list: a built report does not keep an item whose type is unchecked.
 - **Service areas, departments and agencies run A to Z** in lists, tables, cards, charts and filter groups, and a list of them opens on "Name, A to Z". A chart titled as a ranking may order by amount; a page that reproduces a printed book keeps the book's order. Charts that keep an order pass it through (Marin Budget's `keepOrder`).
 - **Stats shows only what is relevant to the filter.** A whole-book summary sits in a container that is hidden as soon as a search or filter choice narrows the selection (the year is not a filter).
@@ -412,19 +436,6 @@ The shell (`app-shell.js`) does the rest for every `button[data-filter-toggle]`:
 - Dispatches a bubbling `marin-filters-change` event on the layout with `detail: { open, button, panel }` each time the state is set, so an app can measure again anything sized by the results (for example a Leaflet map's `invalidateSize()`); charts that resize with their container need nothing.
 
 Behavior to keep: hiding the panel never clears or changes a filter (the app keeps filtering exactly as before and still says what is active, for example in a "Showing:" line); the hidden panel is `display: none`, so it leaves the tab order; focus stays on the button when it is used; the button is the first thing in the left column, above the filters (on a narrow screen it sits above the page and the panel opens below it; App Shell 1.15.0 and later puts it beside the tab row instead); open, it sits at the column's right edge. The look is the same as the card icon buttons: a 1 px `--app-border` border, `--app-surface` background, `--app-muted` icon, and an accent border with a faint accent tint on hover. `.search-layout`, `.search-side`, `.search-sidebar` (the panel), `.search-results` and the field and filter styles described next are all defined here.
-
-## Copy link button
-
-Any `button[data-action="share"]` copies `window.location.href` on click and reports through the nearest `.doc-actions .doc-action-status` — no per-page JavaScript needed. The button copies a link, so it is named **Copy link** and uses the **link** icon (never a share icon or the word "Share"):
-
-```html
-<div class="doc-actions">
-  <div class="action-group" role="group" aria-label="Page actions">
-    <button type="button" class="action-button" data-action="share" data-icon="link" aria-label="Copy link" title="Copy link"></button>
-  </div>
-  <span class="doc-action-status" role="status" aria-live="polite"></span>
-</div>
-```
 
 ## Phone numbers
 
@@ -810,14 +821,14 @@ The list page of a set of documents (the regulations, the guides, the procedures
 
 ## Printing a document
 
-A document that people print or attach to a case (a regulation, a procedure, a guide page) prints as the document and nothing else. Marin Docs is the reference (`marin-docs/doc-nav.css`, the `@media print` block, which guides, regulations and procedures all load).
+A document that people print or attach to a case (a regulation, a procedure, a guide page) prints as the document and nothing else. The shared rules are in `shared/app-brand.css` (`@media print`); Marin Docs adds its own navigation and pager to them.
 
-- **Left off the paper:** the navigation (header, left navigation, footer, feedback link, "On this page"), the search boxes, the copy/download buttons, the previous and next links and the section anchors. The shell already leaves off its own header, footer and Feedback button; the app leaves off the rest.
+- **Left off the paper:** the navigation (header, left navigation, footer, feedback link, "On this page"), the search boxes, the action buttons and their messages, the previous and next links and the section anchors. `shared/app-brand.css` (`@media print`) leaves off the shared ones and sets the page; the app leaves off only what is its own (Marin Docs' left navigation and pager).
 - **What is printed:** the title, the text, the lists and tables, in black on white, filling the page width with no box, border or shadow (`@page` margins of about 2 cm). Headings stay with the text after them (`break-after: avoid`) and paragraphs do not leave one or two lines alone on a page (`orphans: 3; widows: 3`).
 - **A link to another site shows its address** in brackets after its text (`a[href^="http"]::after`), because paper has no link. Links inside the app do not.
 - **Marked search words are not marked on paper** (`mark.search-hit` has no background).
 - **The browser adds** the address of the page, the date and the page numbers. Do not draw them yourself.
-- **Print or save as PDF** is the last item of the Download menu of a document, and opens the browser's print dialog (`window.print()`), where "Save as PDF" is a choice. Do not build a PDF in the app. A page with only a Copy link button has no Download menu; it still prints correctly.
+- **Print or save as PDF** is the Print button in the page's action buttons (every page has one), and opens the browser's print dialog, where "Save as PDF" is a choice. It is never an item in the Download menu. Do not build a PDF in the app.
 - **Test it:** emulate print media and check that the navigation, actions, header and footer are not visible, that the text fills the page, and that a link to another site shows its address; render a PDF of one page and read it.
 
 ## Document details
@@ -844,12 +855,12 @@ A document that people quote (a regulation, a procedure) has **Citation** in its
 
 - **The line:** the name of the set the document belongs to, the document or section named the way its own heading names it, the effective date when the data has one, the address, and the day it was copied. For example: `County of Marin, Personnel Management Regulations, PMR 24.3 Formal Grievance (effective 2005-01). https://…/pmrs/pmr-24.html#24-3 (accessed 2026-11-24).`
 - **Which part:** the Copy menu's Citation cites the section the address points at when it points at a numbered section (a link that ends `#24-3`), otherwise the whole document. A heading that is not a numbered section (Source) cites the document.
-- **At the end of each numbered section: the standard actions, scoped to that section.** A reader who has just read a section is looking at its end, so that is where its actions are, not on the heading and not only in a menu at the top where nobody finds them. It is the same group as the page's own (see "Action buttons"): a **Copy link** icon button (the address of the section) and a **Copy** menu with **Text**, **HTML**, **Markdown** and **Citation**, all for that section alone. Each button's accessible name says which section ("Copy 24.3, choose a format", "Copy link to 24.3"); the menu's id is unique to the section. The shell does Text, HTML and Markdown for the element the group names with `data-formats-for` (`<section id="section-24-3">`), the heading and its text as rich text; the page's script adds Citation and the section link. Do not make separate "Copy citation" and "Copy text" buttons.
-- **Their own status line.** Each section's group has a polite status beside it ("Copied Markdown.", "Citation copied.", "Link copied.", or the failure) that clears itself after a few seconds, because the status at the top of the page is out of sight from the end of a section.
-- **Out of what is copied and printed.** The group is a `.doc-actions`, which the page's own Copy and the print stylesheet already leave out. The Source section and any heading that is not a numbered section have none.
+- **At the end of each numbered section: the standard actions, scoped to that section.** A reader who has just read a section is looking at its end, so that is where its actions are, not on the heading and not only in a menu at the top where nobody finds them. It is the same component as the page's own (see "Action buttons"), `<marin-actions context="section">`: a **Copy** menu with **Text**, **HTML**, **Markdown** and **Citation** and a **Share** menu whose Copy link copies the address of the section, all for that section alone. Each button's accessible name says which section ("Copy 24.3, choose a format", "Share 24.3, choose how"). The shell does Text, HTML and Markdown for the element the group names with `for` (`<section id="section-24-3">`), the heading and its text as rich text; the page's script adds Citation as an extra Copy format. Do not make separate "Copy citation" and "Copy text" buttons.
+- **Their own status line.** Each section's group has its own status line beside it ("Copied as Markdown.", "Citation copied.", "Link copied.", or the failure), because the status at the top of the page is out of sight from the end of a section. It stays until the next action in that group.
+- **Out of what is copied and printed.** The group is a `<marin-actions>`, which the page's own Copy and the print stylesheet already leave out. The Source section and any heading that is not a numbered section have none.
 - **How many controls:** a page has only its own sections, so a section group on each is a few dozen at most, the same order of tab stops as the section anchors already are. Only one menu is open at a time. (An earlier version of this section put Citation only in the Copy menu at the top to keep the tab order short, and a later one made two separate buttons. The first hid the function and the second broke the rule that every copy function is a menu item.)
 - **Built, not written:** the generator writes the manual's name, the section prefix and the effective date on the actions; the shared script builds the line. Nothing is written by hand into a page.
-- A page that cannot copy says so ("Could not copy the citation."); it never fails silently.
+- A page that cannot copy says so, with the shell's words and a box to copy by hand; it never fails silently.
 
 ## Document set glossary
 

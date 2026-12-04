@@ -1,6 +1,11 @@
 # MarinOS brand bundle changelog
 
-## Unreleased
+## 1.54.0 — 2026-12-04
+- `docs/components.md` has one "Action buttons" section for every Copy, Download, Share, Bookmark, Print, RSS and Expand button: the order (Copy, Download, Share, Bookmark, Print, RSS, Expand), where each group goes (below the H1 of every page, above results, at the bottom of a card, above a table, chart, image or map), which actions each place shows, the words beside the icons, the spacing (44 by 44 pixels, 8 pixels apart) and the messages. The buttons come from the shell's new `<marin-actions>` component (App Shell 2.21.0). It replaces the "Copy-to-clipboard buttons", "Copy link button" and older "Action buttons" sections, and the table, chart, results, print and citation rules now name Share, Print and Expand. Why: each app put these buttons together by hand, so their order, menus and messages drifted, and many pages had none.
+- Share replaces the lone Copy link button: a menu with Copy link, Email and, on a phone, the phone's own share sheet. Print is its own button, no longer the last item of the Download menu. Why: people asked to share by email, and Print was hidden in a menu about files.
+- The print styles in `shared/app-brand.css` now cover every page: page margins, black on white, no action buttons, messages, section anchors or test banner, headings kept with their text, no lone lines, a link to another site shows its address, and marked search words are not marked. They came from Marin Docs' `doc-nav.css`, which keeps only its own navigation and pager. Why: every page now has a Print button, so every page has to print cleanly.
+- Vendor the Lucide icons `bookmark`, `share-2`, `image` and `circle-alert`. Why: Bookmark, Share, copying an image and failure messages need them.
+- `docs/app-shell.md`'s document page uses `<marin-actions>` instead of a hand-built Share menu.
 - The demo page is on Marin App Shell 2.20.0 and `scripts/check.sh` runs `audit-links.py`. Why: the demo now shows link context as apps get it.
 
 ## 1.53.0 — 2026-12-03
