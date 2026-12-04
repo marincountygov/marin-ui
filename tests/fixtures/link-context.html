@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link context fixture | Marin County</title>
+  <link rel="stylesheet" href="../../vendor/pico.min.css">
+  <link rel="stylesheet" href="../../shared/app-brand.css">
+  <script src="../../shared/app-shell.js" defer></script>
+</head>
+<body data-app-id="fixture-link-context">
+  <main class="container">
+    <h1>Link context fixture</h1>
+    <ul>
+      <li><a id="phone" href="tel:+14154736528">415-473-6528</a></li>
+      <li><a id="sms" href="sms:+14154736528">Text us</a></li>
+      <li><a id="email" href="mailto:help@example.org">Email the help desk</a></li>
+      <li><a id="pdf" href="files/budget.pdf" data-link-size="4404019">Adopted budget</a></li>
+      <li><a id="pdf-query" href="https://www.marincounty.gov/files/plan.PDF?v=2#page=3">Strategic plan</a></li>
+      <li><a id="xlsx" href="files/schedule.xlsx" data-link-size="2 MB">Budget schedules</a></li>
+      <li><a id="csv-named" href="files/places.csv">Download the CSV</a></li>
+      <li><a id="pptx" href="files/briefing.pptx">Briefing slides</a></li>
+      <li><a id="json" href="data/places.json">Places data</a></li>
+      <li><a id="md" href="README.md">Read me</a></li>
+      <li><a id="zip" href="files/all.zip">Everything</a></li>
+      <li><a id="ics" href="files/meeting.ics">Add the meeting to your calendar</a></li>
+      <li><a id="external" href="https://www.ca.gov/">California state government</a></li>
+      <li><a id="external-tab" href="https://www.ca.gov/agencies/" target="_blank">State agencies</a></li>
+      <li><a id="external-pdf" href="https://www.ca.gov/report.pdf">State report</a></li>
+      <li><a id="feed" href="https://www.ca.gov/news/rss.xml" target="_blank">News feed</a></li>
+      <li><a id="map" href="https://maps.google.com/?q=San+Rafael" target="_blank">San Rafael</a></li>
+      <li><a id="county" href="https://www.marincounty.gov/departments">County departments</a></li>
+      <li><a id="app" href="https://marincountygov.github.io/marin-docs/">Marin Docs</a></li>
+      <li><a id="internal-tab" href="report.html" target="_blank">Full report</a></li>
+      <li><a id="labelled" href="https://www.ca.gov/" aria-label="State website">State</a></li>
+      <li><a id="plain" href="page.html">A page</a></li>
+      <li><a id="hash" href="#top">Back to top</a></li>
+      <li><a id="button" class="action-button" role="button" href="https://www.ca.gov/" aria-label="Open">Open</a></li>
+      <li><a id="off" href="https://www.ca.gov/" data-link-context="off">No context here</a></li>
+      <li><a id="kind" href="download?id=4" data-link-kind="pdf">Annual report</a></li>
+      <li><a id="long" href="https://www.ca.gov/">A long outside link whose last word should stay with its icon</a></li>
+    </ul>
+    <div id="late"></div>
+  </main>
+</body>
+</html>

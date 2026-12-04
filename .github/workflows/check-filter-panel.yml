@@ -31,3 +31,7 @@ jobs:
       - run: python tests/browser_steps.py
         env:
           AXE_CORE: ${{ github.workspace }}/package/axe.min.js
+      - run: python scripts/check-link-icons.py
+      - run: python tests/browser_link_context.py
+        env:
+          AXE_CORE: ${{ github.workspace }}/package/axe.min.js
