@@ -1,5 +1,9 @@
 # MarinOS brand bundle changelog
 
+## 1.56.1 — 2026-12-04
+- `app-shell.js` no longer sorts tables itself; the shell's `marinSortTable` does it. `app-brand.css` drops the `.steps-pager .action-button` size rule; the shell's action buttons are already 44 px square. Why: both copied what the shell does, and the two could drift.
+- The demo page is on Marin App Shell 2.23.0, has a page group of action buttons below its heading, and `scripts/check.sh` runs `audit-actions.py`. Why: every page has one, and the check keeps hand-built action and sort buttons out.
+
 ## 1.56.0 — 2026-12-04
 - Remove the older hand-built action pieces now that every app uses `<marin-actions>` (App Shell 2.23.0): the `.copy-button` styles (and its Updates feed look), `.doc-actions` and `.doc-action`, and in `app-shell.js` the `[data-copy-value]` Copy and `data-action="share"` handlers and their copy helpers. The Updates feed's Copy and Share come from the shell. `.doc-action-status` stays. Why: no app uses them, and keeping them let new work build buttons by hand.
 

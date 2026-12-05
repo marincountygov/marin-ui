@@ -636,40 +636,6 @@
   window.marinSteps = marinSteps;
   document.querySelectorAll("nav[data-steps]").forEach(marinSteps);
 
-  // Sortable table columns: a <thead> button[data-sort-key="foo"] sorts the
-  // tbody's rows by their data-sort-foo attribute. Rows don't need any JS
-  // registration — this reads whatever data-sort-* attributes are present.
-  document.querySelectorAll("table").forEach((table) => {
-    const sortButtons = table.querySelectorAll("thead button[data-sort-key]");
-    const tbody = table.querySelector(":scope > tbody");
-    if (!sortButtons.length || !tbody) return;
-
-    let activeKey = null;
-    let direction = "ascending";
-
-    function applySort(key) {
-      direction = activeKey === key && direction === "ascending" ? "descending" : "ascending";
-      activeKey = key;
-
-      const rows = Array.from(tbody.children);
-      rows.sort((a, b) => {
-        const valueA = a.getAttribute(`data-sort-${key}`) ?? "";
-        const valueB = b.getAttribute(`data-sort-${key}`) ?? "";
-        const result = valueA.localeCompare(valueB, undefined, { numeric: true, sensitivity: "base" });
-        return direction === "ascending" ? result : -result;
-      });
-      tbody.append(...rows);
-
-      sortButtons.forEach((button) => {
-        button.closest("th")?.setAttribute("aria-sort", button.dataset.sortKey === key ? direction : "none");
-      });
-    }
-
-    sortButtons.forEach((button) => {
-      button.addEventListener("click", () => applySort(button.dataset.sortKey));
-    });
-  });
-
   // Tabs: every [role="tablist"] gets the ARIA tabs keyboard pattern with no
   // per-page JavaScript — one tab in the Tab order at a time (the selected
   // one, or the first if none is selected), Left/Right (Up/Down when
