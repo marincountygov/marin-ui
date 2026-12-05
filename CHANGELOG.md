@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 1.56.0 — 2026-12-04
+- Remove the older hand-built action pieces now that every app uses `<marin-actions>` (App Shell 2.23.0): the `.copy-button` styles (and its Updates feed look), `.doc-actions` and `.doc-action`, and in `app-shell.js` the `[data-copy-value]` Copy and `data-action="share"` handlers and their copy helpers. The Updates feed's Copy and Share come from the shell. `.doc-action-status` stays. Why: no app uses them, and keeping them let new work build buttons by hand.
+
 ## 1.55.0 — 2026-12-04
 - Sort comes from the shell's new `<marin-sort>` (App Shell 2.22.0): `docs/components.md` ("Results header", "Sortable table columns") shows it in the toolbar and lists its choices, its icons, its words, the address it keeps and what it says to screen readers. Table headers sort the same way, say the new order and keep it in the address. Why: each app drew its Sort buttons by hand with inline icons, and only some kept the order in the address or said anything when it changed.
 - Vendor the Lucide icons `arrow-down-a-z`, `arrow-down-z-a`, `arrow-down-wide-narrow`, `arrow-up-narrow-wide`, `calendar-arrow-down`, `calendar-arrow-up` and `list-ordered`. Why: the shell can only draw icons that are bundled here.
