@@ -670,120 +670,6 @@
     });
   });
 
-  // Copy: the same helpers as the Marin App Shell (marinCopyRich, marinCopyText), so apps that load this
-  // bundle alone get clean HTML on the clipboard with none of the page's fonts, sizes or bold weights.
-  /** Put `html` and `text` on the clipboard through the browser's copy event. Nothing is rendered,
-   * so no fonts, sizes, colors or bold weights from this page come along: a CMS pastes plain
-   * <h2> and <li> and applies its own look. A text box holds the selection the browser needs to
-   * fire the event (Safari and Firefox do not fire it with nothing selected). */
-  function copyViaCopyEvent(html, text) {
-    const holder = document.createElement("textarea");
-    holder.value = text || " ";
-    holder.setAttribute("readonly", "");
-    holder.setAttribute("aria-hidden", "true");
-    holder.tabIndex = -1;
-    holder.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
-    const previousFocus = document.activeElement;
-    document.body.appendChild(holder);
-    holder.select();
-    const onCopy = (event) => {
-      if (html != null) event.clipboardData.setData("text/html", html);
-      event.clipboardData.setData("text/plain", text ?? "");
-      event.preventDefault();
-    };
-    document.addEventListener("copy", onCopy, { once: true });
-    let copied = false;
-    try {
-      // marin-shared-helpers: allow (this bundle's own implementation of the copy helper)
-      copied = document.execCommand("copy");
-    } catch {
-      copied = false;
-    }
-    document.removeEventListener("copy", onCopy);
-    document.body.removeChild(holder);
-    if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
-    return copied;
-  }
-
-  /** Copy rich text: HTML for a visual editor, plain text for everything else. Tries the browser's
-   * copy event first, because it puts exactly the HTML given on the clipboard (the asynchronous
-   * Clipboard API sanitizes it, and an app found a title losing its link that way), then the
-   * asynchronous Clipboard API. Resolves true when copied. */
-  async function copyRich(text, html) {
-    if (copyViaCopyEvent(html, text)) return true;
-    if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
-      try {
-        // marin-shared-helpers: allow (this bundle's own implementation of the copy helper)
-        await navigator.clipboard.write([
-          new ClipboardItem({
-            "text/plain": new Blob([text], { type: "text/plain" }),
-            "text/html": new Blob([html], { type: "text/html" }),
-          }),
-        ]);
-        return true;
-      } catch {
-        // Neither route worked: the caller shows its manual-copy box.
-      }
-    }
-    return false;
-  }
-
-  /** Copy plain text. Resolves true when copied. */
-  async function copyText(text) {
-    try {
-      // marin-shared-helpers: allow (this bundle's own implementation of the copy helper)
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      return copyViaCopyEvent(null, text);
-    }
-  }
-
-  // Copy-to-clipboard: any button[data-copy-value] copies that value and
-  // shows brief feedback. Announces through #app-status-message if present
-  // (the standard app-shell live region), otherwise a page-supplied
-  // [data-copy-status] live region, if either exists. A button that also
-  // carries [data-copy-html] copies that richer formatting instead (falling
-  // back to the plain data-copy-value text if the rich copy fails).
-  document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-copy-value]");
-    if (!button) return;
-    const value = button.dataset.copyValue;
-    const html = button.dataset.copyHtml;
-    const status = document.querySelector("#app-status-message, [data-copy-status]");
-
-    const onCopied = () => {
-      button.classList.add("is-copied");
-      clearTimeout(button.copyResetTimeout);
-      button.copyResetTimeout = setTimeout(() => button.classList.remove("is-copied"), 1500);
-      if (status) status.textContent = button.dataset.copyAnnounce || `Copied ${value}`;
-    };
-    const onFailed = () => {
-      if (status) status.textContent = `Couldn't copy ${value} — copy it manually`;
-    };
-
-    if (html) {
-      copyRich(value, html).then((copied) => {
-        if (copied) onCopied();
-        else copyText(value).then((plain) => (plain ? onCopied() : onFailed()));
-      });
-      return;
-    }
-
-    copyText(value).then((copied) => (copied ? onCopied() : onFailed()));
-  });
-
-  // Share: any button[data-action="share"] copies the current page URL and
-  // reports through a sibling .doc-action-status inside the same
-  // .doc-actions group, if present.
-  document.querySelectorAll('[data-action="share"]').forEach((button) => {
-    button.addEventListener("click", async () => {
-      const status = button.closest(".doc-actions")?.querySelector(".doc-action-status") ?? null;
-      const copied = await copyText(window.location.href);
-      if (status) status.textContent = copied ? "Link copied" : "Couldn't copy — copy the address bar link instead";
-    });
-  });
-
   // Tabs: every [role="tablist"] gets the ARIA tabs keyboard pattern with no
   // per-page JavaScript — one tab in the Tab order at a time (the selected
   // one, or the first if none is selected), Left/Right (Up/Down when
@@ -1618,13 +1504,6 @@
     if (!repo || !list) return;
 
     const owner = repo.includes("/") ? repo : `marincountygov/${repo}`;
-    // GitHub Pages project sites always serve at
-    // https://marincountygov.github.io/<repo-name>/, never the org root —
-    // strip the owner off "owner/repo" overrides to get the bare repo name.
-    const repoName = repo.includes("/") ? repo.split("/")[1] : repo;
-    const siteUrl = `https://marincountygov.github.io/${repoName}/`;
-    const SPARKLE_EMOJI = "✨"; // ✨
-    const POINT_RIGHT_EMOJI = "\u{1F449}"; // 👉
     let loaded = false;
 
     function escapeHtml(value) {
@@ -1688,13 +1567,6 @@
                   minute: "2-digit",
                 })
               : "Date unavailable";
-            // Kicker date, same granularity as this project's own news
-            // digest header ("Marin Mentions — Sep 25, 2026") — no time,
-            // since the kicker line is app + date, not this exact commit's
-            // timestamp (that's what the date line under the title is for).
-            const kickerDate = commitDate
-              ? commitDate.toLocaleString([], { year: "numeric", month: "short", day: "numeric" })
-              : "Date unavailable";
             const url = commit?.html_url || `https://github.com/${owner}/commits`;
 
             // A commit body is either a real bullet list (lines starting
@@ -1733,53 +1605,12 @@
             const body = bodyItems.length
               ? `<ul>${bodyItems.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
               : "";
-            // A commit copied or shared on its own (e.g. pasted into a
-            // Slack message) loses the page context that says which app
-            // it's about, so the copied text/HTML carries an app-name +
-            // date kicker and a link back to the app's own site —
-            // copy-only, not shown on the page itself, where that context
-            // is already given by the page around the card. The kicker
-            // already carries the date, so the copy drops the separate
-            // date line the rendered card still shows under the title.
-            const kicker = appName ? `${SPARKLE_EMOJI} ${appName} updates — ${kickerDate}` : "";
-            const kickerHtml = appName
-              ? `${SPARKLE_EMOJI} <b>${escapeHtml(appName)} updates — <i>${escapeHtml(kickerDate)}</i></b>`
-              : "";
-            const visitText = appName ? `${POINT_RIGHT_EMOJI} Visit ${appName}` : "";
-            // Title and the full body content, as plain text - no link
-            // markup (the title is never a hyperlink in the copied text,
-            // only in the rendered card). A blank line sets the kicker
-            // apart from the update itself, which stays single-spaced
-            // internally (title/items/visit line).
-            const updateBlock = [title, ...bodyItems, visitText && `${visitText}: ${siteUrl}`]
-              .filter(Boolean)
-              .join("\n");
-            const copyText = [kicker, updateBlock].filter(Boolean).join("\n\n");
-            // Rich version of the same content, formatted the same way this
-            // project's own news-item copy is (bold title, then the
-            // content) — so a paste into email/docs keeps that formatting
-            // instead of landing as flat text.
-            const copyHtml =
-              (kickerHtml ? `${kickerHtml}<br><br>` : "") +
-              `<b>${escapeHtml(title)}</b>` +
-              body +
-              // <ul> is already a block element with its own spacing, so no
-              // <br> is needed before the visit line when a body list is
-              // present (that would double the gap) — only when there's no
-              // body list to provide that break itself.
-              (visitText
-                ? `${bodyItems.length ? "" : "<br>"}${POINT_RIGHT_EMOJI} <b><a href="${escapeHtml(siteUrl)}">Visit ${escapeHtml(appName)}</a></b>`
-                : "");
+            // Copy and Share for each update come from the App Shell's <marin-actions>.
             return (
               `<article class="app-card">` +
               `<h3><a href="${escapeHtml(url)}">${escapeHtml(title)}</a></h3>` +
               `<p class="app-help-text">${escapeHtml(date)}</p>` +
               body +
-              `<button type="button" class="copy-button" data-copy-value="${escapeHtml(copyText)}" data-copy-html="${escapeHtml(copyHtml)}" data-copy-announce="Update copied" aria-label="Copy this update">` +
-              `<svg class="copy-icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>` +
-              `<svg class="copy-check-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>` +
-              `Copy` +
-              `</button>` +
               `</article>`
             );
           })
@@ -2688,8 +2519,8 @@
     map: ["signpost", "map"],
     calendar: ["calendar-plus", "calendar"],
   });
-  const LINK_SKIP_INSIDE = "[data-link-context='off'], header, footer, nav, [role='tablist'], [role='menu'], .menu, .doc-actions";
-  const LINK_SKIP_SELF = "[role='button'], [role='tab'], [role='menuitem'], .action-button, .copy-button, .primary, .secondary, .skip-link, .feedback-link, .app-link";
+  const LINK_SKIP_INSIDE = "[data-link-context='off'], header, footer, nav, [role='tablist'], [role='menu'], .menu";
+  const LINK_SKIP_SELF = "[role='button'], [role='tab'], [role='menuitem'], .action-button, .primary, .secondary, .skip-link, .feedback-link, .app-link";
 
   function linkIsOurHost(host) {
     const name = String(host || "").toLowerCase();

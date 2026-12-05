@@ -42,14 +42,9 @@ heading-anchor
 docs-toc
 doc-updated
 sort-button
-copy-button
-copy-icon
-copy-check-icon
 page
 doc-title
 doc-description
-doc-actions
-doc-action
 doc-action-status
 details
 topic-filters
@@ -101,7 +96,7 @@ If `vendor/icons/lucide/` doesn't yet have the icon an app needs, add that one S
 </div>
 ```
 
-`app-shell.js` wires up every `.menu` on the page generically: click toggles the panel (and closes any other open menu), clicking a link/button inside the panel closes it, clicking outside closes it, focus leaving the menu (Tab past its last item, Shift+Tab before its toggle) closes it so the open panel never covers what gets focus next (WCAG 2.4.12), and Escape closes it and returns focus to the toggle. A focused or hovered item has `--app-tint` behind `--app-accent-on-tint` text (7:1 or more). No per-page JavaScript is needed beyond that shared behavior. Give the toggle a second class (`marinos-menu__toggle`, or `doc-action` for a pill-styled action button) to skin it for its context — `.menu-toggle` itself only supplies layout, not visual style.
+`app-shell.js` wires up every `.menu` on the page generically: click toggles the panel (and closes any other open menu), clicking a link/button inside the panel closes it, clicking outside closes it, focus leaving the menu (Tab past its last item, Shift+Tab before its toggle) closes it so the open panel never covers what gets focus next (WCAG 2.4.12), and Escape closes it and returns focus to the toggle. A focused or hovered item has `--app-tint` behind `--app-accent-on-tint` text (7:1 or more). No per-page JavaScript is needed beyond that shared behavior. Give the toggle a second class (`marinos-menu__toggle`) to skin it for its context — `.menu-toggle` itself only supplies layout, not visual style.
 
 ## Sortable table columns
 
@@ -188,7 +183,7 @@ Every Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app
 
 **Messages.** Each group has a status line beside its buttons that everyone sees and screen readers hear. A success is short and polite ("Link copied.", "CSV file downloaded."); a failure is read at once, shows the `circle-alert` icon with its words, and says what to do ("Couldn't copy. Select the text below and copy it yourself."). A message stays until the next action in that group; it is never cleared on a timer. When a copy fails, the text shows in a box, selected, with focus on it. A card's messages go to its list's status line and name the item. The words are the shell's, the same in every app; an app does not write them.
 
-The older pieces still work until every app has moved to the component: `.copy-button` with `data-copy-value`, `data-action="share"`, `.doc-actions` with `data-formats-for`, and Marin Budget's `data-fullscreen-target`. Do not use them in new work.
+The older hand-built pieces (`.copy-button` with `data-copy-value`, `data-action="share"`, `.doc-actions` with `data-formats-for`, and `data-fullscreen-target`) are gone (App Shell 2.23.0). Use `<marin-actions>`.
 
 An accordion (`details` that opens a list or a table) has a border around it. One inside another is a plain line that opens, not a second box. Its heading is the size of the text around it.
 
@@ -466,7 +461,7 @@ A link says what it does before anyone uses it: call, text, email, open a file (
 - **The icon is decoration:** `aria-hidden="true"`, `focusable="false"`, 1em, the link's own color (hover, dark mode, forced colors). It is kept on one line with the word beside it, and hidden in print.
 - **A link with `aria-label`** gets the same words added to its label, since the label replaces the link's content.
 - **When the address does not show the kind** (`download?id=4`), set `data-link-kind` to the file extension (`pdf`) or to `phone`, `sms`, `email`, `feed`, `map`, `calendar` or `external`.
-- **Left alone:** links in `header`, `footer`, `nav`, tabs, menus and `.doc-actions`; buttons and links styled as buttons (`role="button"`, `.action-button`, `.copy-button`, `.primary`, `.secondary`, `.app-link`, `.feedback-link`, the skip link); links that hold only an image or icon, or already draw their own icon; `#` links; and anything inside `data-link-context="off"`.
+- **Left alone:** links in `header`, `footer`, `nav`, tabs and menus; buttons and links styled as buttons (`role="button"`, `.action-button`, `.primary`, `.secondary`, `.app-link`, `.feedback-link`, the skip link); links that hold only an image or icon, or already draw their own icon; `#` links; and anything inside `data-link-context="off"`.
 - **Pages built ahead of time** (Pulse, Docs, budget books) get the same result when the shell loads; they do not write the icons themselves.
 - **Code that compares a link's text** (keeping cards already on the page, a test that finds a link by its words) leaves out what the shell adds: `.link-context-type` and `.visually-hidden[data-link-context-part]`. A test finds an outside link by its full name, such as "Story 200 (external site)".
 
@@ -848,7 +843,7 @@ A list of facts about one thing (the About section of a place or an organization
 
 ## Citing a document
 
-A document that people quote (a regulation, a procedure) has **Citation** in its Copy menu, which copies one line a person can paste into an email, a grievance or a memo. Marin Docs is the reference (`marin-docs/guides/guide-actions.js`, with `data-citation-*` on the `.doc-actions` that the regulation generator writes).
+A document that people quote (a regulation, a procedure) has **Citation** in its Copy menu, which copies one line a person can paste into an email, a grievance or a memo. Marin Docs is the reference (`marin-docs/doc-actions.js` gives each `<marin-actions>` its Citation format).
 
 - **The line:** the name of the set the document belongs to, the document or section named the way its own heading names it, the effective date when the data has one, the address, and the day it was copied. For example: `County of Marin, Personnel Management Regulations, PMR 24.3 Formal Grievance (effective 2005-01). https://…/pmrs/pmr-24.html#24-3 (accessed 2026-11-24).`
 - **Which part:** the Copy menu's Citation cites the section the address points at when it points at a numbered section (a link that ends `#24-3`), otherwise the whole document. A heading that is not a numbered section (Source) cites the document.
