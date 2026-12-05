@@ -9,7 +9,7 @@ project:
   status: active
 
 platform:
-  shell: 2.23.0
+  shell: 2.23.1
 
 deployment:
   target: none
