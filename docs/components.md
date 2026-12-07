@@ -466,7 +466,7 @@ A link says what it does before anyone uses it: call, text, email, open a file (
 - **This site** is the page's own host, `marincountygov.github.io` (every MarinOS app), `marincounty.gov` and its subdomains, and `localhost`. Links to them get no outside-site icon.
 - **Outside links open in the same tab.** The shell removes `target="_blank"` from them. Only feeds and maps keep a new tab, and they say so. A new tab gets `rel="noopener noreferrer"`; an outside link gets `rel="external"`.
 - **File type and size are visible link text,** so everyone sees them: "Adopted budget (PDF, 4.2 MB)". The type is left out when the link text already names it ("Download the CSV"). The size shows only when the data has it: put it on the link as `data-link-size`, in bytes (`4404019`) or as words (`4 MB`). Nothing measures files. A file link gets its MIME `type` when it has none.
-- **The icon is decoration:** `aria-hidden="true"`, `focusable="false"`, 1em, the link's own color (hover, dark mode, forced colors). It is kept on one line with the word beside it, and hidden in print.
+- **The icon is decoration:** `aria-hidden="true"`, `focusable="false"`, 1em, the link's own color (hover, dark mode, forced colors). It is kept on one line with the word beside it, and hidden in print. The exception is an email address too long for the line: it wraps, so a narrow screen never scrolls sideways.
 - **A link with `aria-label`** gets the same words added to its label, since the label replaces the link's content.
 - **When the address does not show the kind** (`download?id=4`), set `data-link-kind` to the file extension (`pdf`) or to `phone`, `sms`, `email`, `feed`, `map`, `calendar` or `external`.
 - **Left alone:** links in `header`, `footer`, `nav`, tabs and menus; buttons and links styled as buttons (`role="button"`, `.action-button`, `.primary`, `.secondary`, `.app-link`, `.feedback-link`, the skip link); links that hold only an image or icon, or already draw their own icon; `#` links; and anything inside `data-link-context="off"`.
@@ -742,6 +742,20 @@ One panel shows at a time: the one the hash names, or contains an element the ha
 ## Form control borders
 
 Text inputs, date inputs, selects, checkboxes and radio buttons take their border from `--app-control-border` (through Pico's `--pico-form-element-border-color`), which keeps the edge of a control at 3:1 or better in both themes (WCAG 1.4.11). Do not use `--app-border` for a control; it is the light divider for cards and tables. `node scripts/check-contrast.js` checks the pair.
+
+## Offline use
+
+Only for an app that has to work with no connection, such as one used in the field. Most apps do not need it. `marin-emergency` is the working example: read its `sw.js`, `assets/data.js` and `tests/browser_offline.py`, and copy them.
+
+- **A service worker (`sw.js`) at the app's root** saves the app's own files and data. Every page that can be opened first registers it, so one visit while connected is enough.
+- **Network first.** A connected device always gets the published files. The saved copy shows when there is no connection, the server returns an error, or nothing answers within 5 seconds. Whether a copy expires with age is the app's spec to decide.
+- **Name caches with the app's id** (`marin-emergency-v1`) and delete only your own: MarinOS apps share one web address.
+- **Leave requests to other sites alone.**
+- **List every file the page needs** in the worker, and fail a test when the page asks for one that is not listed.
+- **Say that the page shows a saved copy,** with when the data was last updated, and say when nothing is saved. Put the message inside a live region that is already on the page (`<div role="status">`), so it is read aloud when it appears.
+- **Get newer data when the connection returns,** without moving the reader or losing filters.
+- **Say what is saved on the device** in the About section and `security.json`. A password screen does not protect the saved copy, so never save private data this way.
+- **A browser can delete saved copies itself,** Safari on a phone or tablet included. Test on the devices people will use.
 
 ## Updates feed
 

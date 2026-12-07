@@ -293,6 +293,15 @@ h6,
   white-space: nowrap;
 }
 
+/* An email address is one long word: on a narrow screen it has to wrap, even though the icon is glued to it. */
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
+a[href^="mailto:"] .link-context-nowrap {
+  white-space: normal;
+}
+
 .link-context-icon {
   display: inline-block;
   width: 1em;
