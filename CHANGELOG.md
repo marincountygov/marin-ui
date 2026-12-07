@@ -8,6 +8,9 @@
 - `docs/components.md` has an "Offline use" section: a service worker that tries the network first, cache names per app, and what the page says. Why: Marin Emergency is the first app that works offline, and the next one should do it the same way.
 - Vendor the Lucide icons `heart-handshake` and `store`. Why: Marin Emergency uses them for its app icon and its Vendors card.
 
+## 1.57.1 — 2026-12-07
+- A results page keeps Share, Bookmark and Print when another view replaces the list. Why: with one group in the toolbar, a view that hides the toolbar or its buttons leaves the page with none.
+
 ## 1.57.0 — 2026-12-07
 - On a results page, Sort and the action buttons sit together in one toolbar above the results, with no separate line of buttons at the top. A home page with a search box has no action buttons. A results list offers Sort where another order helps. Why: two rows of buttons made people look in two places, and buttons on a search home page had nothing to act on.
 
