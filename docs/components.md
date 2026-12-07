@@ -749,6 +749,7 @@ Only for an app that has to work with no connection, such as one used in the fie
 
 - **A service worker (`sw.js`) at the app's root** saves the app's own files and data. Every page that can be opened first registers it, so one visit while connected is enough.
 - **Network first.** A connected device always gets the published files. The saved copy shows when there is no connection, the server returns an error, or nothing answers within 5 seconds. Whether a copy expires with age is the app's spec to decide.
+- **Wait for a weak connection once.** When a page itself had to come from the saved copy, give its other files from that copy right away, and let only its data try the network first. Remember the page by `resultingClientId`. Never do this for a navigation: a link or reload from a saved page tries the network like any other.
 - **Name caches with the app's id** (`marin-emergency-v1`) and delete only your own: MarinOS apps share one web address.
 - **Leave requests to other sites alone.**
 - **List every file the page needs** in the worker, and fail a test when the page asks for one that is not listed.
