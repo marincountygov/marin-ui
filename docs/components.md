@@ -161,13 +161,19 @@ Every Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app
 | RSS | A link (`rss` icon) | Opens the feed. Shown only when there is a feed; never shown greyed out. |
 | Expand | A button (`maximize` icon, `minimize` while open) | Opens a table, chart, image, presentation, map, list or tool at the size of the screen, with its action buttons still above it. Named "Fullscreen" and "Exit fullscreen". |
 
-**Every page has actions,** in one row directly below its H1: at least Share, Bookmark and Print, plus Copy, Download, RSS and Expand where the page has something for them. When a page has no `<marin-actions context="page">`, the shell adds one with Share, Bookmark and Print, and the shell's `audit-actions.py` lists the page so the app places its own.
+**Every page has one page group,** with at least Share, Bookmark and Print, plus Copy, Download, RSS and Expand where the page has something for them. Where it goes depends on the page:
+
+- **A results page** (a filter column beside a list or table with a count line): in the results toolbar above the results, after Sort and any layout choice. It is the page's only group above the results. There is no separate line of buttons at the top of the page. It is `context="page"` with `for` naming the results; with any other context the shell adds a second group. See "Results header".
+- **A home page with a search box** (`.home-search`, see "Home page"): none. The page has no page group.
+- **Every other page:** in one row directly below its H1.
+
+When a results page or other page has no `<marin-actions context="page">`, the shell adds one with Share, Bookmark and Print in the right place (App Shell 2.24.0), and the shell's `audit-actions.py` lists the page so the app places its own.
 
 **Smaller groups for parts of a page,** each acting only on its part:
 
 | Where | Location | Actions |
 |---|---|---|
-| Search results or list | In the results toolbar, after Sort, below the "Showing:" line | Copy, Download, Share, Bookmark, RSS, Expand |
+| A list on a page that is not a results page | In the list's toolbar, after Sort | Copy, Download, Share, Bookmark, RSS, Expand |
 | Card | Bottom of the card, right-aligned, icon-only | Copy, Share |
 | Table | Directly above the table, never below; icon-only | Copy, Download, Expand |
 | Chart or image | Top right of the figure, on its caption's line; icon-only | Copy, Download, Expand |
@@ -286,6 +292,7 @@ The home page of an app that holds a list of things (a directory of apps, the co
 ```
 
 - **The page is `main.container.app-main`** (32px above, 16px at the sides, 72px below, no wider than 1280px). Not `docs-main` or `page`: those are for a document and have 40px above and 24px at the sides, so a home page built on them sits 8px off from every other app's.
+- **No action buttons.** A home page with a search box has no page group. The shell adds none, and `audit-actions.py` lists one an app writes.
 - **The search box comes first** (`.home-search`, three quarters of the width, full width on a narrow screen), then the cards. The box is hidden until JavaScript runs (`hidden`), so without JavaScript the cards are all there is. Results are grouped by kind in `.home-search__group`, each with an `h2` naming the kind and each result ruled off. A search over marin-data's list (`data/search-index.json`) takes the County's kinds, their order and the group headings from that file's `kinds` list (Person is headed People); an app keeps only its own kinds in code. The card titles below are `h2` too.
 - **The cards are `.directory-grid`** (the same grid as `.docs-grid`: columns at least 18rem wide, 1rem apart, no margin under a card), each an `.app-card.directory-card`. A status badge, if there is one, goes in `.directory-card__badges` and sits at the bottom of the card.
 - **The cards come from `home.json`, never typed into the page.** An app lists its cards in `home.json` (in page order: `id`, `label`, `href`, `description`, `icon` with the Lucide name and its shapes, and an optional `badge`), checked against `schemas/home.schema.json`. A description is a short plain phrase of at most 60 characters with no period and no link, no add-on clause after a comma, and Marin County or the County rather than County of Marin ("Descriptions" in `marin-digital-standards/content-design/interface-writing.md`); the schema checks the length, the period and the name. The lede of the page a card opens uses the card's words as plain text: never a link inside it (the shell's `sweep-apps.py` lists one). The shell's `build-home.py` writes them inside the grid between `<!-- BEGIN generated home -->` and `<!-- END generated home -->`, so the page stays static and the cards show with no script. Run `python3 vendor/marinos/build-home.py .` after changing `home.json`; the app's `scripts/check.sh` runs it with `--check`, which fails when the page does not match. A home page that lists records an app builds from its own data (Marin OS's apps from `catalog.json`, Marin Brand's brands) keeps its own generator.
@@ -328,7 +335,7 @@ Names on cards and pages are written as a department's are (`shared/display-name
 
 ## Results header
 
-Above the results, every app and page with a filter column stacks the same three things, top to bottom: the tab row (with the Stats toggle), the "Showing:" line, then the toolbar. `marin-reach` is the reference.
+Above the results, every app and page with a filter column stacks the same three things, top to bottom: the tab row (with the Stats toggle), the "Showing:" line, then the toolbar. The toolbar holds Sort, any layout choice, then the page's action buttons. The buttons are never on a line of their own at the top of the page. `marin-emergency` and the list pages of `marin-budget` are the reference.
 
 ```html
 <div class="search-results">
@@ -336,7 +343,7 @@ Above the results, every app and page with a filter column stacks the same three
   <div class="mm-results-summary"><p class="app-help-text" id="active-filters" aria-live="polite">Showing: All dates · All projects · All agencies (18 engagements — Planned 10, Completed 8, Canceled 0)</p></div>
   <div class="action-toolbar">
     <marin-sort for=".search-results-list" choices="high az" field="Value"></marin-sort>
-    <marin-actions context="results" for=".search-results-list" file-name="engagements"></marin-actions>
+    <marin-actions context="page" for=".search-results-list" file-name="engagements"></marin-actions>
   </div>
   <ul class="search-results-list">…</ul>
 </div>
@@ -347,6 +354,7 @@ Above the results, every app and page with a filter column stacks the same three
 - **A search that leads to another page leaves a trail.** Sending the box (Enter) goes to a page of results that lists every result with where it sits (`Office of the County Executive › County Management & Budget › …`), and the address holds the query (`search.html?q=…`). A result that opens a page with many things on it opens it on what was found, and that page says so in a `.mm-results-summary` line (`Showing: budget unit Management and Leg (10013112) — 101 of 2,921 accounts in …`) with a link back to the search results and a link to everything on the page.
 - **A search box that lists results (not a filter) uses the same line.** The count sits above the list in a `.mm-results-summary`: `149 results / matching “sheriff”`. The kinds are the headings of the groups below, not a breakdown in the line. No separate "N found." text. The list below it is left aligned with no bullets, one result to a line: its name as a link, then its code in brackets, then what kind it is.
 - **Sort is the shell's `<marin-sort>`, the toolbar's first group,** never a select in the filter column and never buttons the app writes. `choices` lists the shell's set: `newest`, `oldest` (Lucide `calendar-arrow-down`, `calendar-arrow-up`), `high`, `low` (`arrow-down-wide-narrow`, `arrow-up-narrow-wide`, named "{field}, high to low") and `az`, `za` (`arrow-down-a-z`, `arrow-down-z-a`). An app's own choice comes from script: `marinSort(group, { choices: [{ key: "book", label: "Book order", icon: "list-ordered" }, "high", "az"] })`. The buttons show in the order given, icons only, the chosen one pressed; `default` names the one a page opens on (the first when left out). The shell keeps the choice in the address (`?sort=`, left out for the default), says "Sorted by name, A to Z." to screen readers, and sends `marin-sort` (`{ key, label }`); the app sorts on it, or the shell sorts the list named by `for` itself when its items carry `data-sort-name`, `data-sort-value`, `data-sort-date` (ISO) or, for an own choice, `data-sort-{key}`. `group.value` is the chosen key. Hide the group (`hidden`) on a view that has nothing to sort.
+- **A results list offers Sort** whenever a person would want another order: by name (`az`, `za`), by date (`newest`, `oldest`) or by amount (`high`, `low`). Leave it out only when the order is the content (a printed book, a numbered sequence) or the list is always short.
 - **The address holds the filters, sort and layout,** so Share's Copy link and a bookmark bring back what is on screen.
 - **Every choice in a filter is A to Z by label by default**, in the filter column and in any in-page filter (area types, places, topics). Only a choice with a natural order (years, time ranges) keeps it. An unchecked choice leaves what the filter feeds as well as the list: a built report does not keep an item whose type is unchecked.
 - **Service areas, departments and agencies run A to Z** in lists, tables, cards, charts and filter groups, and a list of them opens on "Name, A to Z". A chart titled as a ranking may order by amount; a page that reproduces a printed book keeps the book's order. Charts that keep an order pass it through (Marin Budget's `keepOrder`).

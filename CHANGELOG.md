@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 1.57.0 — 2026-12-07
+- On a results page, Sort and the action buttons sit together in one toolbar above the results, with no separate line of buttons at the top. A home page with a search box has no action buttons. A results list offers Sort where another order helps. Why: two rows of buttons made people look in two places, and buttons on a search home page had nothing to act on.
+
 ## 1.56.1 — 2026-12-04
 - `app-shell.js` no longer sorts tables itself; the shell's `marinSortTable` does it. `app-brand.css` drops the `.steps-pager .action-button` size rule; the shell's action buttons are already 44 px square. Why: both copied what the shell does, and the two could drift.
 - The demo page is on Marin App Shell 2.23.0, has a page group of action buttons below its heading, and `scripts/check.sh` runs `audit-actions.py`. Why: every page has one, and the check keeps hand-built action and sort buttons out.
