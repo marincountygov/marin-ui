@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 1.58.2 — 2026-12-07
+- A results page keeps Share, Bookmark and Print when another view replaces the list. Why: with one group in the toolbar, a view that hides the toolbar or its buttons leaves the page with none.
+
 ## 1.58.1 — 2026-12-07
 - The "Offline use" guidance says to wait for a weak connection once: a page opened from the saved copy gets its other files from it right away, and only its data tries the network. Why: in Marin Emergency's check on GitHub, the saved list took 20 seconds to show when every file waited, and 10 seconds after.
 
@@ -7,9 +10,6 @@
 - A long email address wraps instead of making a narrow screen scroll sideways; its icon no longer keeps it on one line. Why: Marin Emergency's contact pages scrolled sideways on a 320-pixel phone.
 - `docs/components.md` has an "Offline use" section: a service worker that tries the network first, cache names per app, and what the page says. Why: Marin Emergency is the first app that works offline, and the next one should do it the same way.
 - Vendor the Lucide icons `heart-handshake` and `store`. Why: Marin Emergency uses them for its app icon and its Vendors card.
-
-## 1.57.1 — 2026-12-07
-- A results page keeps Share, Bookmark and Print when another view replaces the list. Why: with one group in the toolbar, a view that hides the toolbar or its buttons leaves the page with none.
 
 ## 1.57.0 — 2026-12-07
 - On a results page, Sort and the action buttons sit together in one toolbar above the results, with no separate line of buttons at the top. A home page with a search box has no action buttons. A results list offers Sort where another order helps. Why: two rows of buttons made people look in two places, and buttons on a search home page had nothing to act on.
