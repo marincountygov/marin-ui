@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 1.58.2 — 2026-12-07
+- A results page keeps Share, Bookmark and Print when another view replaces the list. Why: with one group in the toolbar, a view that hides the toolbar or its buttons leaves the page with none.
+
 ## 1.58.1 — 2026-12-07
 - The "Offline use" guidance says to wait for a weak connection once: a page opened from the saved copy gets its other files from it right away, and only its data tries the network. Why: in Marin Emergency's check on GitHub, the saved list took 20 seconds to show when every file waited, and 10 seconds after.
 

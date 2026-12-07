@@ -167,6 +167,8 @@ Every Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app
 - **A home page with a search box** (`.home-search`, see "Home page"): none. The page has no page group.
 - **Every other page:** in one row directly below its H1.
 
+On a results page, **Share, Bookmark and Print stay when another view replaces the list** (Stats, Reports, the page of one record shown in place). Where the view keeps the toolbar, hide Sort and the buttons that act only on the list, not the group; Copy and Download hold what the view shows, or are left out. Where the view hides the toolbar, it has its own toolbar with those three. `audit-actions.py` cannot see this, so check each view.
+
 When a results page or other page has no `<marin-actions context="page">`, the shell adds one with Share, Bookmark and Print in the right place (App Shell 2.24.0), and the shell's `audit-actions.py` lists the page so the app places its own.
 
 **Smaller groups for parts of a page,** each acting only on its part:
