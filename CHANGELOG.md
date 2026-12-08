@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 1.58.3 — 2026-12-08
+- Only the designated buttons share a toolbar: Sort, layout and the action buttons. A dropdown, checkbox, field or text goes on its own line below. Why: Marin Mentions had a dropdown among its action buttons.
+
 ## 1.58.2 — 2026-12-07
 - A results page keeps Share, Bookmark and Print when another view replaces the list. Why: with one group in the toolbar, a view that hides the toolbar or its buttons leaves the page with none.
 

@@ -161,6 +161,8 @@ Every Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app
 | RSS | A link (`rss` icon) | Opens the feed. Shown only when there is a feed; never shown greyed out. |
 | Expand | A button (`maximize` icon, `minimize` while open) | Opens a table, chart, image, presentation, map, list or tool at the size of the screen, with its action buttons still above it. Named "Fullscreen" and "Exit fullscreen". |
 
+**Only the designated buttons share the row.** A toolbar holds Sort, a choice of layout, the action buttons and a tool's own buttons, and nothing else: no dropdown, checkbox, search box, count, label or other text. Anything else goes on its own line below the buttons. The shell's `audit-actions.py` lists it (App Shell 2.25.0).
+
 **Every page has one page group,** with at least Share, Bookmark and Print, plus Copy, Download, RSS and Expand where the page has something for them. Where it goes depends on the page:
 
 - **A results page** (a filter column beside a list or table with a count line): in the results toolbar above the results, after Sort and any layout choice. It is the page's only group above the results. There is no separate line of buttons at the top of the page. It is `context="page"` with `for` naming the results; with any other context the shell adds a second group. See "Results header".
@@ -337,7 +339,7 @@ Names on cards and pages are written as a department's are (`shared/display-name
 
 ## Results header
 
-Above the results, every app and page with a filter column stacks the same three things, top to bottom: the tab row (with the Stats toggle), the "Showing:" line, then the toolbar. The toolbar holds Sort, any layout choice, then the page's action buttons. The buttons are never on a line of their own at the top of the page. `marin-emergency` and the list pages of `marin-budget` are the reference.
+Above the results, every app and page with a filter column stacks the same three things, top to bottom: the tab row (with the Stats toggle), the "Showing:" line, then the toolbar. The toolbar holds Sort, any layout choice, then the page's action buttons, and nothing else (no dropdown, checkbox, search box or text; anything else goes on its own line below). The buttons are never on a line of their own at the top of the page. `marin-emergency` and the list pages of `marin-budget` are the reference.
 
 ```html
 <div class="search-results">
