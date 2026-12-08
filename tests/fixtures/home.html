@@ -11,11 +11,11 @@
   <main id="main" class="container app-main">
     <h1 class="visually-hidden">Home page fixture</h1>
     <section id="directory">
-      <search class="home-search" id="home-search" aria-label="Search the fixture">
-        <div class="search-input-field"><label for="home-search-input">Search</label><input type="search" id="home-search-input"></div>
-        <div class="mm-results-summary"><p class="app-help-text" id="home-search-status"><span class="results-line"><span class="results-line__count">2 results</span><span class="results-line__slash"> / </span><span class="results-line__filters">matching “a”</span></span></p></div>
-        <div class="home-search__results"><section class="home-search__group"><h3>Places (2)</h3><ul><li><a href="#a">Alpha</a> <span class="home-search__what">a place</span></li><li><a href="#b">Beta</a></li></ul></section></div>
-      </search>
+      <marin-search><search class="app-search" id="search" aria-label="Search the fixture">
+        <form><div class="search-input-field"><label for="search-input">Search</label><input type="search" id="search-input"></div></form>
+        <div class="mm-results-summary"><p class="app-help-text"><span class="results-line"><span class="results-line__count">2 results</span><span class="results-line__slash"> / </span><span class="results-line__filters">matching “a”</span></span></p></div>
+        <section class="app-search__group"><h2>Places (2)</h2><ul class="app-search__list"><li><a href="#a">Alpha</a><span class="app-search__what">A place</span><span class="search-snippet">Text of <mark class="search-hit">Alpha</mark></span></li><li><a href="#b">Beta</a></li></ul><p class="app-search__more"><button type="button">Show all 12</button></p></section>
+      </search></marin-search>
       <div class="directory-grid" id="directory-grid">
         <article class="app-card directory-card"><h3><a href="#1">One</a></h3><p>First card.</p><div class="directory-card__badges"><span class="app-status" data-status="beta">Beta</span></div></article>
         <article class="app-card directory-card"><h3><a href="#2">Two</a></h3><p>Second card.</p></article>

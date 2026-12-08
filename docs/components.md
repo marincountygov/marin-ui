@@ -63,7 +63,7 @@ Use `app-card--secondary` on an `app-card` for a second-level list (departments 
 
 Directory cards place a meaningful icon before their content and make the card's heading text the destination link. Do not add a second "Open …" link.
 
-**A card title's heading level follows the page, not the card.** Directly under the page's h1 it is an `h2`; under a section's `h2` it is an `h3`. In `.docs-grid`, `.directory-grid` and `.app-card--secondary` the two look the same, so never skip a level to get a size. The same holds for `.home-search__group`.
+**A card title's heading level follows the page, not the card.** Directly under the page's h1 it is an `h2`; under a section's `h2` it is an `h3`. In `.docs-grid`, `.directory-grid` and `.app-card--secondary` the two look the same, so never skip a level to get a size. The same holds for `.app-search__group`.
 
 Documentation pages add hover/focus anchor links to content headings and use `aria-current="location"` to highlight the section currently in view in the "On this page" navigation.
 
@@ -166,7 +166,7 @@ Every Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app
 **Every page has one page group,** with at least Share, Bookmark and Print, plus Copy, Download, RSS and Expand where the page has something for them. Where it goes depends on the page:
 
 - **A results page** (a filter column beside a list or table with a count line): in the results toolbar above the results, after Sort and any layout choice. It is the page's only group above the results. There is no separate line of buttons at the top of the page. It is `context="page"` with `for` naming the results; with any other context the shell adds a second group. See "Results header".
-- **A home page with a search box** (`.home-search`, see "Home page"): none. The page has no page group.
+- **A home page with a search box** (`<marin-search>`, see "Search"): none. The page has no page group.
 - **Every other page:** in one row directly below its H1.
 
 On a results page, **Share, Bookmark and Print stay when another view replaces the list** (Stats, Reports, the page of one record shown in place). Where the view keeps the toolbar, hide Sort and the buttons that act only on the list, not the group; Copy and Download hold what the view shows, or are left out. Where the view hides the toolbar, it has its own toolbar with those three. `audit-actions.py` cannot see this, so check each view.
@@ -283,11 +283,7 @@ The home page of an app that holds a list of things (a directory of apps, the co
 ```html
 <main id="main" class="container app-main" tabindex="-1">
   <section data-tab-section="directory" aria-label="Collections">
-    <search class="home-search" id="home-search" aria-label="Search Marin Pulse" hidden>
-      <div class="search-input-field"><label for="home-search-input">Search</label><input type="search" id="home-search-input" autocomplete="off"></div>
-      <div class="mm-results-summary"><p class="app-help-text" id="home-search-status" role="status" aria-live="polite"></p></div>
-      <div class="home-search__results" id="home-search-results"></div>
-    </search>
+    <marin-search for="#collections" label="Search Marin Pulse"></marin-search>
     <div class="directory-grid" id="collections">
       <article class="app-card directory-card">…</article>
     </div>
@@ -297,10 +293,69 @@ The home page of an app that holds a list of things (a directory of apps, the co
 
 - **The page is `main.container.app-main`** (32px above, 16px at the sides, 72px below, no wider than 1280px). Not `docs-main` or `page`: those are for a document and have 40px above and 24px at the sides, so a home page built on them sits 8px off from every other app's.
 - **No action buttons.** A home page with a search box has no page group. The shell adds none, and `audit-actions.py` lists one an app writes.
-- **The search box comes first** (`.home-search`, three quarters of the width, full width on a narrow screen), then the cards. The box is hidden until JavaScript runs (`hidden`), so without JavaScript the cards are all there is. Results are grouped by kind in `.home-search__group`, each with an `h2` naming the kind and each result ruled off. A search over marin-data's list (`data/search-index.json`) takes the County's kinds, their order and the group headings from that file's `kinds` list (Person is headed People); an app keeps only its own kinds in code. The card titles below are `h2` too.
+- **The search box comes first** (`<marin-search>`, see "Search"; three quarters of the width, full width on a narrow screen), then the cards. Without JavaScript the cards are all there is. The card titles are `h2`.
 - **The cards are `.directory-grid`** (the same grid as `.docs-grid`: columns at least 18rem wide, 1rem apart, no margin under a card), each an `.app-card.directory-card`. A status badge, if there is one, goes in `.directory-card__badges` and sits at the bottom of the card.
 - **The cards come from `home.json`, never typed into the page.** An app lists its cards in `home.json` (in page order: `id`, `label`, `href`, `description`, `icon` with the Lucide name and its shapes, and an optional `badge`), checked against `schemas/home.schema.json`. A description is a short plain phrase of at most 60 characters with no period and no link, no add-on clause after a comma, and Marin County or the County rather than County of Marin ("Descriptions" in `marin-digital-standards/content-design/interface-writing.md`); the schema checks the length, the period and the name. The lede of the page a card opens uses the card's words as plain text: never a link inside it (the shell's `sweep-apps.py` lists one). The shell's `build-home.py` writes them inside the grid between `<!-- BEGIN generated home -->` and `<!-- END generated home -->`, so the page stays static and the cards show with no script. Run `python3 vendor/marinos/build-home.py .` after changing `home.json`; the app's `scripts/check.sh` runs it with `--check`, which fails when the page does not match. A home page that lists records an app builds from its own data (Marin OS's apps from `catalog.json`, Marin Brand's brands) keeps its own generator.
 - **An app writes none of this CSS.** Marin OS, Marin Docs and Marin Pulse each carried a copy, and the copies had drifted. `tests/browser_home.py` checks the numbers above.
+
+## Search
+
+Search looks and works the same in every app. The shell draws all of it with `<marin-search>` (App Shell 2.26.0 and later): the box, the count, the results, the matching and the keyboard. An app writes no search script, markup or CSS; `audit-search.py` lists any it finds. This is for a search that finds things and opens them. Narrowing a list already on the page is the filter column's job (see "Filter column").
+
+| Where | What the app writes | What a person gets |
+|---|---|---|
+| Home page | `<marin-search for="#collections" label="Search Marin Pulse"></marin-search>` | While there is text in the box, the best 8 results replace the element `for` names. With more than 8, a link to all of them. Enter opens the results page. |
+| Results page, `search.html` | `<h1 class="page-title">Search</h1><marin-search mode="page" label="Search Marin Pulse"></marin-search>` | Every result, in groups, for the search in the address (`search.html?q=health`). |
+| A document set's list page | `<marin-search mode="set" src="search.json" for="#set-cards" label="Search the regulations"></marin-search>` | Every result in the set, in place of the cards. |
+| A document set's left navigation | `<marin-search mode="nav" src="search.json" for="#set-groups" label="Search the regulations"></marin-search>` | The same, names only: there is no room for text. |
+
+**What it searches.** A home page and a results page read `search-sources.json`, beside the page, checked against `schemas/search-sources.schema.json`:
+
+```json
+{
+  "schemaVersion": "1.0.0",
+  "app": "Marin Docs",
+  "lists": [{ "src": "search-index.json" }, { "src": "data/search-index.json", "app": "Marin Pulse" }]
+}
+```
+
+A list is `{ base, kinds, sets, entries }`. An entry is `{ k, n, h }` (its kind, name and address) and, when it has them, `a` (other names), `c` (a code), `w` (what it is, and what it is part of: "Division of Health and Human Services"), `d` (a line of text) and `s` (an app's status). Addresses are from the app's own root, or from `base` when the list belongs to another app. `kinds` gives the kinds their order and group headings (Person is headed People).
+
+**Results page.**
+- The page is `main.container.app-main`, as a home page is. The H1 is "Search" and the tab title is "Search | Marin Pulse"; the shell puts the search in front of it.
+- Top to bottom: the box, the count line (`55 results / matching “health”`), Share, Bookmark and Print, then the groups. The shell draws the buttons, so the page has no `<marin-actions>` of its own.
+- **Headings are app names** when the search covers more than one app: "Marin Docs (22)", "Marin Census (1)". The name says where the results open. A search of one app has its kinds as headings: "Organizations (9)". Each is an `h2`.
+- **The app's own results come first.** In MarinOS, the group with the best match does.
+- **A group lists 10,** then a button with the rest ("Show all 32", or "Show more (100 of 1,455 left)"). A count is never more than a person can reach.
+- **A result is three lines at most:** its name as a link, with its code in brackets; what it is, muted; a line of text with the words marked.
+- **No Sort.** The order is best match.
+- The address holds the search, so Share, Bookmark, Back and reload bring it back.
+
+**The box.** Labelled "Search", with no placeholder and no help text. Down and Up move through the results and Escape clears the box. Pressing Enter never opens a result by itself: it opens the results page, or on a document set moves to the first result. A screen reader hears the count after a pause in typing.
+
+**What it says.** `0 results / matching “xyz”` when nothing matches: a home page keeps its cards, and the results page has a link to the home page. "Loading results…" while the lists load. "Search could not load." with a Try again button when none do, and "Some results could not load." when one does not. A failed load never reads "0 results".
+
+**Matching.** Every typed word must start a word of the name, the other names, the code or the text; case and accents do not matter. An exact name or code comes first, then a name that starts with what was typed, then other names, then text.
+
+### Results that show where the words are
+
+A search that looks through the text of documents (not only their names) shows, under each result, **a line of the text where the words are**, with the matched words marked, and **marks the same words on the page the result opens**. A result that is only a heading makes a person open page after page to find the sentence; this answers before the click. `<marin-search>` does all of it.
+
+**The snippet.**
+- About 170 characters, cut at word boundaries, with an ellipsis (`…`) on a side that continues. It starts about 60 characters before the first word that starts with a typed word, so the match is near the start of the line.
+- Every word that starts with a typed word is wrapped in `<mark class="search-hit">`. The whole word is marked, not only the typed part.
+- When the words are only in the result's name, show the start of the text instead (same length, no marks). Never show a blank line under a result that has text.
+- The snippet is `<span class="search-snippet">` (block, muted, 0.9rem), directly under the name. The name stays the link; the snippet is not. Between them is what the result is (`.app-search__what`); a result inside a document says which (`PMR 35: Probation Period`).
+- **Not in a sidebar or a narrow column.** The search box in a left navigation lists names only; there is no room for a line of text. Highlighting on arrival still applies to what it opens.
+
+**The text.**
+- The text is not in the small list that finds names. Each set of documents has its own text file (`{ n, p, h, t }`: name, the document it is in, where it opens, the text), named in the list's `sets`, and the search reads it only once a person uses the box. It is used in place of the list's entries of the same kind.
+- Only text that is already on a public page is in a text file, and only for documents that are listed.
+
+**Highlighting on arrival.**
+- When a result is pressed, the words go to `sessionStorage` under `marin-search-hit` (`{ path, terms, at }`); nothing is added to the address, so shared links stay clean and a result that leaves one app for another (the MarinOS home page to Marin Docs, which share an origin) still carries the words.
+- The page that opens reads them once, if the path matches and they are under two minutes old, wraps each word that starts with a term in `mark.search-hit` inside the page's content (not the navigation, the actions or the pager), and scrolls to the first mark, or stays at the section the address names. Escape clears the marks; reloading shows none.
+- Style (in `app-brand.css`, so every app has it): `mark.search-hit` is a tint of the accent on the surface with the normal text color (the pair is checked for contrast in both themes), `.search-snippet` is a muted block line. Do not use the browser's default yellow `mark`.
 
 ## Link to another app
 
@@ -354,9 +409,6 @@ Above the results, every app and page with a filter column stacks the same three
 ```
 
 - **The line above the results is one standard, on every page with a list.** It counts **the things the list shows, with the name the cards use, and nothing else** (`1,648 vendors` on a list of vendors, `5,236 contracts` on a list of contracts, `72 departments`, `226 projects`; never both vendors and contracts: a vendor's contracts are on its card). Stats and Compare keep the line of the list they came from. It shows always, above a list or a table, filtered or not; at none it says `0 contracts`; while loading it says `Loading contracts…`; it is not on a page about one thing. After the count, ` / ` and only the choices that narrow it (`21 departments / General Fund (1000)`); a choice that is on when the page opens is not shown; never "All ..."; no breakdown (that is the Stats tab); no totals; a choice with many values is cut at three (`+2 more`). **Regular weight, nothing bold, the number included**; 0.9375rem; the count in the text colour and the choices muted. **1rem above and 0.5rem below** (close to the toolbar it belongs with, or to the first card or row when there is none), set once on `.mm-results-summary` in the shared styles and nowhere else. One element, `<div class="mm-results-summary"><p class="app-help-text" data-filter-results>`, with the node that `marinResultsLine({ count: marinResultsLine.count(n, one, many), filters })` makes (`shared/results-line.js`), passed to the filter column's `setResults(count, node)`; apps do not write it by hand. The line is live (`aria-live="polite"`).
-- **A search box outside a filter column is the filter column's own field.** Wrap the input in `.search-input-field` with a `<label>` above it (the shell draws the bold small label and the field with the panel's corner radius), so it looks as the search in Marin Mentions does. Do not use Pico's pill-shaped search input. Give the box a share of the page's width (75% down to a phone's width), not the whole line.
-- **A search that leads to another page leaves a trail.** Sending the box (Enter) goes to a page of results that lists every result with where it sits (`Office of the County Executive › County Management & Budget › …`), and the address holds the query (`search.html?q=…`). A result that opens a page with many things on it opens it on what was found, and that page says so in a `.mm-results-summary` line (`Showing: budget unit Management and Leg (10013112) — 101 of 2,921 accounts in …`) with a link back to the search results and a link to everything on the page.
-- **A search box that lists results (not a filter) uses the same line.** The count sits above the list in a `.mm-results-summary`: `149 results / matching “sheriff”`. The kinds are the headings of the groups below, not a breakdown in the line. No separate "N found." text. The list below it is left aligned with no bullets, one result to a line: its name as a link, then its code in brackets, then what kind it is.
 - **Sort is the shell's `<marin-sort>`, the toolbar's first group,** never a select in the filter column and never buttons the app writes. `choices` lists the shell's set: `newest`, `oldest` (Lucide `calendar-arrow-down`, `calendar-arrow-up`), `high`, `low` (`arrow-down-wide-narrow`, `arrow-up-narrow-wide`, named "{field}, high to low") and `az`, `za` (`arrow-down-a-z`, `arrow-down-z-a`). An app's own choice comes from script: `marinSort(group, { choices: [{ key: "book", label: "Book order", icon: "list-ordered" }, "high", "az"] })`. The buttons show in the order given, icons only, the chosen one pressed; `default` names the one a page opens on (the first when left out). The shell keeps the choice in the address (`?sort=`, left out for the default), says "Sorted by name, A to Z." to screen readers, and sends `marin-sort` (`{ key, label }`); the app sorts on it, or the shell sorts the list named by `for` itself when its items carry `data-sort-name`, `data-sort-value`, `data-sort-date` (ISO) or, for an own choice, `data-sort-{key}`. `group.value` is the chosen key. Hide the group (`hidden`) on a view that has nothing to sort.
 - **A results list offers Sort** whenever a person would want another order: by name (`az`, `za`), by date (`newest`, `oldest`) or by amount (`high`, `low`). Leave it out only when the order is the content (a printed book, a numbered sequence) or the list is always short.
 - **The address holds the filters, sort and layout,** so Share's Copy link and a bookmark bring back what is on screen.
@@ -820,7 +872,7 @@ The build reads the order and the groups from the data it already uses (a guide'
 
 **Layout.** Three columns on a wide screen: navigation 14rem, content, "On this page" 15.5rem, with the navigation sticky and scrolling inside its column when it is taller than the screen. Under 850px the navigation sits above the content in a bordered box. A view that needs the full width (a flow chart) hides both side columns.
 
-**Search inside the set.** Under the set title there is a search box (label "Search") that looks only through that set: every document and every section, by name and by text. While there is text in the box the results (`N results / matching “word”`, then one link to each section with the document it is in) replace the groups; Escape, or emptying the box, brings the groups back. The text is in one file for the set, built with the pages and read only when the box is focused (the regulations are about 400 KB). The box is hidden until its script runs. A set's list page has the same box above its cards. Only listed documents are in the file: a document left off the lists is left off the search too.
+**Search inside the set.** Under the set title there is a search that looks only through that set: `<marin-search mode="nav" src="search.json" for="…">` (see "Search"). A set's list page has the same search above its cards, with `mode="set"`. The text is in one file for the set, built with the pages. Only listed documents are in the file: a document left off the lists is left off the search too.
 
 **Previous and next.** At the foot of a document in an ordered set (every page of a guide, every regulation in the manual, every listed procedure), a `nav.doc-pager` with a Previous and a Next link, each with the title of the document it goes to (`marin-docs/scripts/doc-pager.js`). The order is the set's own order, crossing group boundaries (the last regulation of one Section is followed by the first of the next). The first document has no Previous and the last has no Next; a set of one draws nothing. A page in the "Reference" group (a glossary) is part of the set but not in its order, so it has no pager and the pager of the last document does not run into it.
 
@@ -832,7 +884,7 @@ The list page of a set of documents (the regulations, the guides, the procedures
 
 - **One card for each group of the set**, in the set's order (the four Sections of the regulations), each with the group's name as its heading and its documents listed as links. A card is `.app-card` in `docs-grid docs-grid--2`, one column on a narrow screen. The heading is not a link unless the group has a page of its own. Do not make one card for each document with a summary, and do not hide the documents one click deeper.
 - **Only what the data holds.** The names are the data's own. Do not write a summary, a definition or a line of explanation for the cards. A group with no name is a plain list.
-- **A search box above the cards**, labelled "Search", that looks through the whole set (every document and every section, by name and by text). The results replace the cards while there is text in the box and show the name, where it is, and a line of text with the words marked (see "Search results that show where the words are"); an empty box, or Escape, brings the cards back. The box is hidden until its script runs, so the cards are all there is without JavaScript.
+- **A search above the cards** (`<marin-search mode="set">`, see "Search") that looks through the whole set. The results replace the cards while there is text in the box.
 - **Built from the structured data** the set already has, at build time, as plain HTML, the same data that draws the left navigation (see "Document set outline"). Nothing on the page is written by hand.
 - **Spacing.** The source line (the link to where the set comes from) sits 2rem below the cards.
 - **A source line is the source and nothing else.** It names the publisher and dataset and links to it. It has no caveat, method note, confidence level or margin-of-error sentence, or definition added to it, on the page or in a copied, downloaded or report version. Put any of that in its own place (a column heading, a Data tab, a measure's definition).
@@ -893,29 +945,6 @@ A set of documents that defines terms (the regulations define "Employee", "Proba
 - **In the set's search:** each term is an entry in the set's text file, "in Glossary", opened at its entry. A person who types a term finds its definition among the results.
 - **Copy, download, print:** like the other pages. It offers the text, HTML and Markdown, and the JSON of the glossary (the terms' data); it has no Citation, because the section that defines a term is the citation.
 - **No linking of terms inside the text** unless the set's data says where each use is. A term is not underlined or linked in a regulation just because the word appears.
-
-## Search results that show where the words are
-
-A search that looks through the text of documents (not only their names) shows, under each result, **a line of the text where the words are**, with the matched words marked, and **marks the same words on the page the result opens**. A result that is only a heading makes a person open page after page to find the sentence; this answers before the click. Reference: `marin-docs` (`home-search.js`, `doc-search.js`) and the MarinOS home search (`marin-os/assets/app.js`).
-
-**The snippet.**
-- About 170 characters, cut at word boundaries, with an ellipsis (`…`) on a side that continues. It starts about 60 characters before the first word that starts with a typed word, so the match is near the start of the line.
-- Every word that starts with a typed word is wrapped in `<mark class="search-hit">`. The whole word is marked, not only the typed part.
-- When the words are only in the result's name, show the start of the text instead (same length, no marks). Never show a blank line under a result that has text.
-- The snippet is `<span class="search-snippet">` (block, muted, 0.9rem), directly under the name. The name stays the link; the snippet is not. A result inside a document shows where it is in muted text after the name (`in PMR 35: Probation Period`).
-- A result with no text of its own (an app, an organization) keeps its one plain line, unchanged.
-- **Not in a sidebar or a narrow column.** The search box in a left navigation lists names only; there is no room for a line of text. Highlighting on arrival still applies to what it opens.
-
-**The text.**
-- The text is not in the small list that finds names. Each set of documents has its own text file (`{ n, p, h, t }`: name, the document it is in, where it opens, the text), named in the list's `sets`, and a search box reads it only after a person starts to search. A box that reads the text uses it in place of the list's entries of the same kind.
-- Only text that is already on a public page is in a text file, and only for documents that are listed.
-
-**Highlighting on arrival.**
-- When a result is pressed, the words go to `sessionStorage` under `marin-search-hit` (`{ path, terms, at }`); nothing is added to the address, so shared links stay clean and a result that leaves one app for another (the MarinOS home page to Marin Docs, which share an origin) still carries the words.
-- The page that opens reads them once, if the path matches and they are under two minutes old, wraps each word that starts with a term in `mark.search-hit` inside the page's content (not the navigation, the actions or the pager), and scrolls to the first mark, or stays at the section the address names. Escape clears the marks; reloading shows none.
-- Style (in `app-brand.css`, so every app has it): `mark.search-hit` is a tint of the accent on the surface with the normal text color (the pair is checked for contrast in both themes), `.search-snippet` is a muted block line. Do not use the browser's default yellow `mark`.
-
-**The code.** The App Shell provides it, so an app writes none of this: `marinSearchWords(text)` (the typed words, the way the search splits them), `marinSearchSnippet(text, words)` (the `.search-snippet` element, with the matched words in `mark.search-hit`, or `null` when no word of the text starts with a typed word), `marinSearchRemember(href, words)` (call it when a result is pressed) and the highlighter, which runs by itself on the page a result opens. Reference apps: Marin Docs and the MarinOS home search.
 
 ## Heading sizes
 
