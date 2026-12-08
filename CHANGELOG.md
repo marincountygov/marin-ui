@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 1.59.1 — 2026-12-08
+- A home page search lists the app's own results first, as the results page does (App Shell 2.26.1). Why: a search for "health" in Marin Docs showed only Marin Pulse results.
+
 ## 1.59.0 — 2026-12-08
 - Search has one layout in every app, drawn by the shell's `<marin-search>`: "Search" in `docs/components.md`, the `.app-search` styles and `schemas/search-sources.schema.json`. Results sit under the name of the app they open, every app has a results page, and a result says what it is. Why: apps had five versions of the search, only one had a results page, and Marin Census results were headed "Statistics".
 - Remove the `.home-search` styles. An app keeps its copy until it installs App Shell 2.26.0, and moves to `<marin-search>` then.
