@@ -36,6 +36,7 @@ python3 "$ROOT_DIR/vendor/marinos/audit-links.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/vendor/marinos/audit-actions.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/scripts/check-filters.py"
 python3 "$ROOT_DIR/scripts/check-home.py"
+python3 "$ROOT_DIR/scripts/check-search.py"
 python3 "$ROOT_DIR/scripts/check-link-icons.py"
 if command -v node >/dev/null 2>&1; then
   node "$ROOT_DIR/scripts/check-contrast.js"
@@ -48,6 +49,7 @@ if [[ "$RUN_BROWSER" == 1 ]]; then
   python3 "$ROOT_DIR/tests/browser_steps.py"
   python3 "$ROOT_DIR/tests/browser_link_context.py"
   python3 "$ROOT_DIR/tests/browser_menu.py"
+  python3 "$ROOT_DIR/tests/browser_home.py"
 else
   printf 'SKIP: Browser tests not requested; run with --browser to include them.\n'
 fi

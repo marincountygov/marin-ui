@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browser test of the shared home page layout in shared/app-brand.css (main.container.app-main, .home-search, .directory-grid,
+"""Browser test of the shared home page layout in shared/app-brand.css (main.container.app-main, .app-search, .directory-grid,
 .directory-card), served over HTTP from this repository and loading tests/fixtures/home.html.
 
 Every app's home page uses these, so two apps' home pages put the search box and the cards in the same place. This checks the
@@ -48,10 +48,10 @@ def run(page, base, scheme):
     # The page: the app layout, 32 px above, 16 px at the sides, 72 px below, no wider than 1280 px.
     require(style(page, "main", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "maxWidth") == ["32px", "16px", "72px", "16px", "1280px"], f"The home page uses the app layout: {style(page, 'main', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'maxWidth')}")
     main = box(page, "main")
-    require(box(page, "#home-search")[0] == main[0] + 16, "The search box starts at the page's left padding")
+    require(box(page, "#search")[0] == main[0] + 16, "The search box starts at the page's left padding")
     # The search field is three quarters of the width, and the cards start at the same left edge.
-    require(abs(box(page, ".home-search .search-input-field")[2] - (main[2] - 32) * 0.75) < 1.5, "The search field is 75% wide on a wide screen")
-    require(box(page, "#directory-grid .app-card")[0] == box(page, "#home-search")[0], "The cards line up with the search box")
+    require(abs(box(page, ".app-search .search-input-field")[2] - (main[2] - 32) * 0.75) < 1.5, "The search field is 75% wide on a wide screen")
+    require(box(page, "#directory-grid .app-card")[0] == box(page, "#search")[0], "The cards line up with the search box")
     # The grid: four columns, 1 rem apart, with no margin of their own under a card, the same for both grid classes.
     columns = style(page, "#directory-grid", "gridTemplateColumns", "columnGap", "rowGap")
     require(len(columns[0].split()) == 4 and columns[1:] == ["16px", "16px"], f"Four columns, 1rem apart: {columns}")
@@ -65,11 +65,13 @@ def run(page, base, scheme):
     first = box(page, "#directory-grid .app-card"), box(page, "#directory-grid .directory-card__badges")
     require(first[1][1] + first[1][3] <= first[0][1] + first[0][3] - 15, "The badge sits at the bottom of the card")
     # The results: grouped, each group's name above a ruled list.
-    require(style(page, ".home-search__group li", "borderTopStyle")[0] == "solid", "Each result is ruled off")
+    require(style(page, ".app-search__list > li", "borderTopStyle")[0] == "solid", "Each result is ruled off")
+    tops = [box(page, f".app-search__list > li:first-child > {part}")[1] for part in ("a", ".app-search__what", ".search-snippet")]
+    require(tops == sorted(set(tops)), f"A result's name, what it is and its text are on lines of their own: {tops}")
     # Narrow: the search field takes the full width and the cards are one column.
     page.set_viewport_size({"width": 390, "height": 900})
     main = box(page, "main")
-    require(abs(box(page, ".home-search .search-input-field")[2] - (main[2] - 32)) < 1.5, "The search field is the full width on a narrow screen")
+    require(abs(box(page, ".app-search .search-input-field")[2] - (main[2] - 32)) < 1.5, "The search field is the full width on a narrow screen")
     require(len(style(page, "#directory-grid", "gridTemplateColumns")[0].split()) == 1, "One column of cards on a narrow screen")
     require(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "No horizontal scroll at 390 px")
     if not AXE:
