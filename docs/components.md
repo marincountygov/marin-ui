@@ -304,7 +304,7 @@ Search looks and works the same in every app. The shell draws all of it with `<m
 
 | Where | What the app writes | What a person gets |
 |---|---|---|
-| Home page | `<marin-search for="#collections" label="Search Marin Pulse"></marin-search>` | While there is text in the box, the best 8 results replace the element `for` names. With more than 8, a link to all of them. Enter opens the results page. |
+| Home page | `<marin-search for="#collections" label="Search Marin Pulse"></marin-search>` | While there is text in the box, the best 8 results replace the element `for` names, the app's own first (in MarinOS, the best match first). With more than 8, a link to all of them. Enter opens the results page. |
 | Results page, `search.html` | `<h1 class="page-title">Search</h1><marin-search mode="page" label="Search Marin Pulse"></marin-search>` | Every result, in groups, for the search in the address (`search.html?q=health`). |
 | A document set's list page | `<marin-search mode="set" src="search.json" for="#set-cards" label="Search the regulations"></marin-search>` | Every result in the set, in place of the cards. |
 | A document set's left navigation | `<marin-search mode="nav" src="search.json" for="#set-groups" label="Search the regulations"></marin-search>` | The same, names only: there is no room for text. |
