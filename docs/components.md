@@ -150,8 +150,8 @@ Every Compare, Copy, Download, Share, Bookmark, Print, RSS and Expand button in 
 | Action | What it is | What it does |
 |---|---|---|
 | Compare | A toggle on a card, a button in the results toolbar (`scale` icon) | Picks things to compare, and opens the comparison. See "Compare". |
-| Copy | A menu (`copy` icon) | Copies in the formats for what it acts on: Text, HTML, Markdown for content; Text (tab-separated), HTML, Markdown for a table; Image for a chart or image. One format is a plain button. |
-| Download | A menu (`download` icon) | Saves a file: Text, HTML, Markdown for content; CSV, JSON for a table or list; PNG for a chart; the original file for an image. |
+| Copy | A menu (`copy` icon) | Copies in the formats for what it acts on: Text, HTML, Markdown for content; Text (tab-separated), HTML, Markdown, JSON for a table or list; Image, Text, Markdown, JSON for a chart; Text, Markdown for an event; Image for an image. One format is a plain button. |
+| Download | A menu (`download` icon) | Saves a file: Text, HTML, Markdown for content (and CSV, JSON for a page with one table or chart); CSV, JSON for a table or list; PNG, SVG, CSV, JSON for a chart; the original file for an image. |
 | Share | A menu (`share-2` icon) | Copy link, "Email a link to this page" (worded to make sense on its own), and on a phone that has one, the phone's own share sheet. It replaces the old lone Copy link button. |
 | Bookmark | A button (`bookmark` icon) | Tells the person how to add the page to their browser's bookmarks on the device they are using ("Press Command and D to bookmark this page."). No browser lets a page add a bookmark itself, and the app saves nothing. |
 | Print | A button (`printer` icon) | Print or save as PDF: opens the browser's print dialog. Its own button, never an item in the Download menu. See "Printing a document". |
