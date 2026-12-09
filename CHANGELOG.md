@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 2.1.1 — 2026-12-08
+- The MarinOS banner's button wraps. Why: at 320 pixels wide with 200% text it was wider than the screen, so every page scrolled sideways.
+
 ## 2.1.0 — 2026-12-08
 - Links have their own color, `--app-link`, which is 7:1 or more in light and dark. Why: Pico's stock blue, 5.1:1 and 6.8:1, won over the brand's.
 - A card's name and checkbox are targets of 44 by 44 pixels.
