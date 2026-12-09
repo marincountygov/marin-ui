@@ -1,5 +1,7 @@
 # Marin UI
 
+Use shared styles and parts in MarinOS apps
+
 This project is the versioned UI source of truth for MarinOS apps and documentation — the implemented interface system for Marin digital products. It provides App and Docs shells built with semantic HTML, Pico.css, shared County branding, vanilla JavaScript, and WCAG 2.2 Level AA accessibility patterns.
 
 Policy and standards this implements (plain language, accessibility requirements, brand identity, product design principles) live in [marin-digital-standards](https://github.com/marincountygov/marin-digital-standards), not here. This repo is implementation only — see that repo's README for the ownership boundary.
