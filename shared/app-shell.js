@@ -1928,8 +1928,7 @@
   //   data-hidden-path  optional. Dot path to a flag; when true nothing is drawn and
   //                  data-hidden-text is shown (a service that hides small counts).
   //   data-text      optional. Field shown as a short description under the byline.
-  //   data-image     optional. Field holding an http(s) address of a picture.
-  //   data-badge     optional. Field shown as a badge above the heading.
+  //   data-card-status optional. Field shown as the card's status.
   //   data-sort      optional. Field to sort by; data-sort-order is "desc" (default) or "asc".
   //   data-limit     optional. Most cards drawn (default 24).
   //   data-empty-text optional. Shown instead of "No {noun} found." when no record is left to draw.
@@ -1956,68 +1955,26 @@
 
     const field = (record, name) => asText(pickPath(record, name));
 
+    // marinCard draws every card; here each record is turned into what it takes. A value that is not set is left out.
     function draw(records) {
-      records.slice(0, limit).forEach((record) => {
-        const card = document.createElement("li");
-        card.className = "app-card mm-card";
-        const imageAddress = list.dataset.image ? field(record, list.dataset.image) : "";
-        if (isWebAddress(imageAddress)) {
-          const image = document.createElement("img");
-          image.className = "mm-card__image";
-          image.src = imageAddress;
-          image.alt = "";
-          image.loading = "lazy";
-          card.append(image);
-        }
-        const body = document.createElement("div");
-        body.className = "mm-card__body";
-        const badge = list.dataset.badge ? field(record, list.dataset.badge) : "";
-        if (badge) {
-          const row = document.createElement("div");
-          row.className = "mm-card__meta";
-          const tag = document.createElement("span");
-          tag.className = "app-badge";
-          tag.textContent = badge.charAt(0).toUpperCase() + badge.slice(1);
-          row.append(tag);
-          body.append(row);
-        }
-        const heading = document.createElement("h3");
-        heading.className = "mm-card__title";
+      cards.innerHTML = window.marinCards(records.slice(0, limit).map((record, index) => {
         // data-link names a field holding the address; data-link-template builds it from fields: "https://x.org/?id={id}".
         const address = list.dataset.linkTemplate
           ? list.dataset.linkTemplate.replace(/\{([^}]+)\}/g, (_, name) => encodeURIComponent(pickPath(record, name) ?? ""))
           : list.dataset.link ? field(record, list.dataset.link) : "";
-        if (isWebAddress(address)) {
-          const anchor = document.createElement("a");
-          anchor.href = address;
-          anchor.textContent = field(record, list.dataset.title);
-          heading.append(anchor);
-        } else {
-          heading.textContent = field(record, list.dataset.title);
-        }
-        body.append(heading);
         // "field:words" adds the words after the value ("redirects:visits" reads "5 visits").
-        const meta = (list.dataset.meta || "").split(",").map((entry) => {
+        const detail = (list.dataset.meta || "").split(",").map((entry) => {
           const [name, words] = entry.trim().split(":");
           const value = field(record, name);
           return value && words ? `${value} ${words}` : value;
         }).filter(Boolean).join(" — ");
-        if (meta) {
-          const byline = document.createElement("p");
-          byline.className = "mm-card__byline";
-          byline.textContent = meta;
-          body.append(byline);
-        }
-        const text = list.dataset.text ? field(record, list.dataset.text) : "";
-        if (text) {
-          const description = document.createElement("p");
-          description.className = "mm-card__text";
-          description.textContent = text;
-          body.append(description);
-        }
-        card.append(body);
-        cards.append(card);
-      });
+        const status = list.dataset.cardStatus ? field(record, list.dataset.cardStatus) : "";
+        return {
+          id: String(index), name: field(record, list.dataset.title), href: isWebAddress(address) ? address : "", detail,
+          text: list.dataset.text ? field(record, list.dataset.text) : "",
+          status: status ? { label: status.charAt(0).toUpperCase() + status.slice(1) } : null,
+        };
+      }));
     }
 
     whenShown(list, async () => {
@@ -2056,30 +2013,14 @@
           };
           const entries = [...groups].map(([value, members]) => ({ value, members, ...span(members) }))
             .sort((a, b) => (b.last || "").localeCompare(a.last || "") || a.value.localeCompare(b.value, "en"));
-          entries.slice(0, limit).forEach((entry) => {
-            const card = document.createElement("li");
-            card.className = "app-card mm-card";
-            const body = document.createElement("div");
-            body.className = "mm-card__body";
-            const heading = document.createElement("h3");
-            heading.className = "mm-card__title";
+          cards.innerHTML = window.marinCards(entries.slice(0, limit).map((entry) => {
             const address = (list.dataset.groupLink || "").replace("{value}", encodeURIComponent(entry.value));
-            if (isWebAddress(address)) {
-              const anchor = document.createElement("a");
-              anchor.href = address;
-              anchor.textContent = entry.value;
-              heading.append(anchor);
-            } else {
-              heading.textContent = entry.value;
-            }
-            const byline = document.createElement("p");
-            byline.className = "mm-card__byline";
             const unit = list.dataset.groupNoun || "records";
-            byline.textContent = [`${entry.members.length} ${entry.members.length === 1 ? unit.replace(/s$/, "") : unit}`, entry.text].filter(Boolean).join(" — ");
-            body.append(heading, byline);
-            card.append(body);
-            cards.append(card);
-          });
+            return {
+              id: entry.value, name: entry.value, href: isWebAddress(address) ? address : "",
+              detail: [`${entry.members.length} ${entry.members.length === 1 ? unit.replace(/s$/, "") : unit}`, entry.text].filter(Boolean).join(" — "),
+            };
+          }));
           // A count of everything drawn says nothing a person cannot see; only a cut-off list says how much is left out.
           status.textContent = entries.length > limit ? `Showing ${limit} of ${entries.length} ${noun}.` : "";
           return;

@@ -1,5 +1,10 @@
 # MarinOS brand bundle changelog
 
+## 2.0.0 — 2026-12-08
+- One function, `shared/card.js`, draws every card in every app from plain data (`schemas/card.schema.json`) and decides which parts show. A card's name opens its page, and a card never opens in place. Why: each app wrote what is inside its cards, and they had drifted in parts, buttons, links and accordions.
+- Add the standards for Compare and for the page of a thing. Why: pages opened from cards had no shared layout, and two rules disagreed about how a thing's facts are listed.
+- Remove `.mm-card`, `.directory-card` and `.app-card--secondary`, and the record list's `data-image`; its `data-badge` is now `data-card-status`. An app moves to `marinCard` in the pull request that installs App Shell 3.0.0.
+
 ## 1.59.1 — 2026-12-08
 - A home page search lists the app's own results first, as the results page does (App Shell 2.26.1). Why: a search for "health" in Marin Docs showed only Marin Pulse results.
 
