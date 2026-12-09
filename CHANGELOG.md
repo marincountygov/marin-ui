@@ -1,5 +1,9 @@
 # MarinOS brand bundle changelog
 
+## 2.2.0 — 2026-12-08
+- A card may have a logo (`image`), and an icon drawn on a grid other than 24 by 24 (`icon.viewBox`). Why: the brands in Marin Brand Center are known by their logos, and one app's icon in the MarinOS directory is drawn on a 48 by 48 grid.
+- A long word with a link icon, a long badge and a document page fit a 320-pixel screen with 200% text. Why: file names and web addresses in Marin Brand Center and themes in Marin Learn were wider than the screen.
+
 ## 2.1.3 — 2026-12-08
 - Long words wrap in a card, on the page of a thing and in the feedback link, and the last word of a card's name wraps with its icon. Why: at 320 pixels wide with 200% text, real names ("Phytosanitary", "Transportation") were wider than the screen, so the page scrolled sideways.
 - A table that scrolls in its own box no longer makes the page scroll sideways. Why: the hidden words for screen readers on its links ("external site") stuck out past the box.

@@ -304,7 +304,7 @@ Search looks and works the same in every app. The shell draws all of it with `<m
 |---|---|---|
 | Home page | `<marin-search for="#collections" label="Search Marin Pulse"></marin-search>` | While there is text in the box, the best 8 results replace the element `for` names, the app's own first (in MarinOS, the best match first). With more than 8, a link to all of them. Enter opens the results page. |
 | Results page, `search.html` | `<h1 class="page-title">Search</h1><marin-search mode="page" label="Search Marin Pulse"></marin-search>` | Every result, in groups, for the search in the address (`search.html?q=health`). |
-| A document set's list page | `<marin-search mode="set" src="search.json" for="#set-cards" label="Search the regulations"></marin-search>` | Every result in the set, in place of the cards. |
+| A document set's list page | `<marin-search mode="set" src="search.json" for="#set-groups" label="Search the regulations"></marin-search>` | Every result in the set, in place of the cards. |
 | A document set's left navigation | `<marin-search mode="nav" src="search.json" for="#set-groups" label="Search the regulations"></marin-search>` | The same, names only: there is no room for text. |
 
 **What it searches.** A home page and a results page read `search-sources.json`, beside the page, checked against `schemas/search-sources.schema.json`:
@@ -390,6 +390,7 @@ list.innerHTML = marinCards(places.map((place) => ({
 | Small line | `detail`, `date` | The name cannot tell two cards apart: a date and source, a class code, a vendor. |
 | Status | `status` | The data has a status (`open` blue, `done` green, `warning` amber, `danger` red). A card has no other badge: a kind, category or department is text or a filter. |
 | Icon | `kind` or `icon` | The list mixes kinds, or the cards are ways into a section (`icons: true`). Every card in the list has one, or none does. |
+| Logo | `image` | The thing is a brand. Its logo, above its name. Never a photo or a decoration. |
 | Compare | `compare: true` on the list | The list has two things or more. See "Compare". |
 | Copy | | The card has a description. |
 | Download | `file` | The thing is a file. |
@@ -432,7 +433,7 @@ No filter column, breadcrumbs, accordions, or text that explains the page. A lon
 
 - **One permanent address for each thing,** made from its source's own id, never its place in the list. A record kept in the repository may be a file of its own; one loaded live is `?job=0012`, drawn in place by the shell's `marinRecordPage`.
 - **Opening it** moves focus to the name and titles the tab "Name | App name".
-- **Back** returns to the same filters, sort and scroll, with focus on the card that was opened.
+- **Back** returns to the same filters, sort and scroll, with focus on the card that was opened. The shell does this for a page that is a file of its own too.
 - **An address that matches nothing** says so and links to the list.
 
 ## Results header
