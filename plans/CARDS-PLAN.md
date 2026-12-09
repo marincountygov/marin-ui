@@ -52,7 +52,7 @@ Four shared rules disagree, so fix them first:
 | Status | The data has a status | The shared status badge. No other badges. |
 | Icon | The list mixes kinds, or the cards are ways into a section | One Lucide icon for each kind, from one shared list. All cards in a list have one, or none do. A list of one kind has none, because every icon would match. |
 | Compare | See "Compare" | A toggle button, first in the row. |
-| Copy | The card has text beyond its name | Copies the card's text. |
+| Copy | The card has a description | Copies the card's text. |
 | Download | The thing is a file | Downloads the file. |
 | Share | The thing has its own address | Shares the linked page, not a search for the name. |
 
@@ -165,3 +165,5 @@ Each app is one pull request: take the release, move its cards, pass the audits.
 3. Mentions: the subject buttons come off the card. The clip checkbox and Release menu stay.
 4. The smaller secondary card goes away.
 5. Emergency: Call and Email are on the vendor's page only, not on cards.
+6. Copy shows only on a card with a description.
+7. Compare stays at three.

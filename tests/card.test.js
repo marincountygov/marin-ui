@@ -24,6 +24,8 @@ test("a description replaces figures, and there are at most two figures", () => 
 test("buttons show only when they have something to act on, in one order", () => {
   has(marinCard({ ...THING, text: "Text", file: "a.pdf" }, { compare: true }), 'actions="compare copy download share"');
   not(marinCard({ ...THING, text: "Text" }, { actions: false }), "marin-actions");
+  // Copy needs a description: figures or a small line alone are not worth a button.
+  has(marinCard({ ...THING, detail: "Class code 0012", figures: [["Pay", "$1"]] }), 'actions="share"');
 });
 
 test("text is never read as HTML, and only web and app addresses are links", () => {

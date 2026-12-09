@@ -391,7 +391,7 @@ list.innerHTML = marinCards(places.map((place) => ({
 | Status | `status` | The data has a status (`open` blue, `done` green, `warning` amber, `danger` red). A card has no other badge: a kind, category or department is text or a filter. |
 | Icon | `kind` or `icon` | The list mixes kinds, or the cards are ways into a section (`icons: true`). Every card in the list has one, or none does. |
 | Compare | `compare: true` on the list | The list has two things or more. See "Compare". |
-| Copy | | The card has words beyond its name. |
+| Copy | | The card has a description. |
 | Download | `file` | The thing is a file. |
 | Share | `href` | The thing has its own address. It shares the thing's page. |
 
