@@ -1,6 +1,6 @@
 # Plan: one card and one linked page for every MarinOS app
 
-Status: decisions made 2026-12-08. Steps 1 to 3 (the rules, the shared code and Census) are built. Steps 4 to 10 are not. Marin Budget is left out until its hold ends.
+Status: decisions made 2026-12-08. Steps 1 to 4 (the rules, the shared code, Census and Jobs) are built. Steps 5 to 10 are not. Marin Budget is left out until its hold ends.
 
 ## Goal
 

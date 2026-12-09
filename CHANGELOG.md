@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 2.1.2 — 2026-12-08
+- The app's name in the header goes under its icon when there is too little room beside it. Why: at 320 pixels wide with 200% text, the status badge could be wider than the screen, so every page scrolled sideways.
+
 ## 2.1.1 — 2026-12-08
 - The MarinOS banner's button wraps. Why: at 320 pixels wide with 200% text it was wider than the screen, so every page scrolled sideways.
 
