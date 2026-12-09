@@ -4,7 +4,7 @@
   "upstream": "https://github.com/marincountygov/marin-ui",
   "provenance": {
     "source": "Explicitly imported local marin-ui checkout",
-    "gitCommit": "d97bc44dfefafd082913c8681563d1ad3600b3aa"
+    "gitCommit": "703e59256abd8000b5c3c23c469cee77396298ed"
   },
   "files": {
     "vendor/icons/lucide/LICENSE": {
