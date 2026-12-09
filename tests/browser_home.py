@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Browser test of the shared home page layout in shared/app-brand.css (main.container.app-main, .app-search, .directory-grid,
-.directory-card), served over HTTP from this repository and loading tests/fixtures/home.html.
+"""Browser test of the shared home page layout in shared/app-brand.css (main.container.app-main, .app-search, .directory-grid
+and its cards), served over HTTP from this repository and loading tests/fixtures/home.html.
 
 Every app's home page uses these, so two apps' home pages put the search box and the cards in the same place. This checks the
 numbers that decide that, in light and dark, at a wide and a narrow width.
@@ -58,12 +58,11 @@ def run(page, base, scheme):
     title = ("fontSize", "lineHeight", "color", "marginBottom", "fontWeight")
     require(style(page, "#docs-grid .app-card:nth-child(2) h2", *title) == style(page, "#docs-grid .app-card:nth-child(1) h3", *title), "An h2 card title looks like an h3 card title")
     require(style(page, "#directory-grid", "gap", "display") == style(page, "#docs-grid", "gap", "display"), "directory-grid and docs-grid are the same grid")
-    require(style(page, "#directory-grid .app-card", "marginBottom", "display", "flexDirection") == ["0px", "flex", "column"], "A card has no margin under it and stacks its parts")
+    require(style(page, "#directory-grid .app-card", "marginBottom") == ["0px"], "A card has no margin under it")
     gap = box(page, "#directory-grid .app-card:nth-child(5)")[1] - (box(page, "#directory-grid .app-card:nth-child(1)")[1] + box(page, "#directory-grid .app-card:nth-child(1)")[3])
     require(abs(gap - 16) < 1.5, f"Rows of cards are 1rem apart (not 2rem): {gap}")
-    # The status badge sits at the bottom of the first card.
-    first = box(page, "#directory-grid .app-card"), box(page, "#directory-grid .directory-card__badges")
-    require(first[1][1] + first[1][3] <= first[0][1] + first[0][3] - 15, "The badge sits at the bottom of the card")
+    # The status sits to the right of the name.
+    require(box(page, "#directory-grid .app-status")[0] > box(page, "#directory-grid .app-card__title")[0], "The status is beside the name")
     # The results: grouped, each group's name above a ruled list.
     require(style(page, ".app-search__list > li", "borderTopStyle")[0] == "solid", "Each result is ruled off")
     tops = [box(page, f".app-search__list > li:first-child > {part}")[1] for part in ("a", ".app-search__what", ".search-snippet")]

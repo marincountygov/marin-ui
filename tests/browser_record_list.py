@@ -56,7 +56,7 @@ def main():
         require(status(page, "match") == "", f"a plain count is not shown: {status(page, 'match')}")
         card = page.inner_text("#list-match .app-card")
         require("May 12, 2026 — San Rafael" in card, f"meta line with a long date and a dot path: {card!r}")
-        require(page.inner_text("#list-match .app-badge") == "Planned", "badge")
+        require(page.inner_text("#list-match .app-status") == "Planned", "status")
 
         # A heading links only when the field holds an http(s) address.
         hrefs = page.eval_on_selector_all("#list-match .app-card h3 a", "els => els.map(e => e.getAttribute('href'))")
@@ -97,7 +97,7 @@ def main():
         # Grouped: one card for each value of a field, with its count and the dates it spans, linking to a filtered page.
         page.goto(base + "#groups")
         page.wait_for_selector("#list-groups .app-card")
-        groups = page.eval_on_selector_all("#list-groups .app-card", "els => els.map(e => [e.querySelector('h3').innerText, e.querySelector('h3 a') && e.querySelector('h3 a').href, e.querySelector('.mm-card__byline').innerText])")
+        groups = page.eval_on_selector_all("#list-groups .app-card", "els => els.map(e => [e.querySelector('h3').innerText, e.querySelector('h3 a') && e.querySelector('h3 a').href, e.querySelector('.app-card__detail').innerText])")
         require([g[0] for g in groups] == ["Community Development Agency", "Office of the County Executive", "District 3"], f"groups, newest first: {groups}")
         require(groups[0][1] == "https://example.com/reach/?agency=Community%20Development%20Agency", f"group link: {groups[0][1]}")
         require(groups[0][2] == "2 engagements — Apr 1 – May 12, 2026", f"count and span: {groups[0][2]}")

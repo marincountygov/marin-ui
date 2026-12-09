@@ -1,0 +1,17 @@
+{
+  "id": "0012",
+  "name": "Accountant I",
+  "href": "?job=0012",
+  "detail": "Class code 0012",
+  "figures": [
+    [
+      "Yearly pay",
+      "$78,000"
+    ]
+  ],
+  "status": {
+    "label": "Open",
+    "kind": "open"
+  },
+  "kind": "document"
+}

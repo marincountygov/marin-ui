@@ -59,11 +59,7 @@ meta
 
 A short list of cards on a Dashboard fills its rows: use `docs-grid docs-grid--3` (three to a row, one on a narrow screen) and show a whole number of rows (3 or 6 cards, never 5), with a link to the tab for the rest. For a record list use `data-columns` and a `data-limit` that is a multiple of it. Do not add ancillary text such as "25 more.", a count, or a tally of what is left out: the link to the tab is the way to the rest.
 
-Use `app-card--secondary` on an `app-card` for a second-level list (departments inside an agency, help items): the same card with a smaller icon, title and description. Pages never define their own small card.
-
-Directory cards place a meaningful icon before their content and make the card's heading text the destination link. Do not add a second "Open …" link.
-
-**A card title's heading level follows the page, not the card.** Directly under the page's h1 it is an `h2`; under a section's `h2` it is an `h3`. In `.docs-grid`, `.directory-grid` and `.app-card--secondary` the two look the same, so never skip a level to get a size. The same holds for `.app-search__group`.
+**A card title's heading level follows the page, not the card.** Directly under the page's h1 it is an `h2`; under a section's `h2` it is an `h3`. The card draws every level the same size, so never skip one to get a size. The same holds for `.app-search__group`.
 
 Documentation pages add hover/focus anchor links to content headings and use `aria-current="location"` to highlight the section currently in view in the "On this page" navigation.
 
@@ -142,17 +138,18 @@ These are not defined in this bundle. They live in `marin-app-shell` 1.21.0 and 
 
 ## Action buttons
 
-Every Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app is drawn by one component, `<marin-actions>`, from `marin-app-shell` 2.21.0 and later. An app says which actions it wants and what they act on; the shell draws the buttons, menus, words, messages, spacing and keyboard behavior. Do not write these buttons by hand. The markup, the attributes and the script interface are in the shell's `docs/components.md` ("Action buttons"); the rules are in `marin-digital-standards/product-design/interaction-design.md`.
+Every Compare, Copy, Download, Share, Bookmark, Print, RSS and Expand button in every app is drawn by one component, `<marin-actions>`, from `marin-app-shell` 2.21.0 and later. An app says which actions it wants and what they act on; the shell draws the buttons, menus, words, messages, spacing and keyboard behavior. Do not write these buttons by hand. The markup, the attributes and the script interface are in the shell's `docs/components.md` ("Action buttons"); the rules are in `marin-digital-standards/product-design/interaction-design.md`.
 
 ```html
 <h1>Road maintenance</h1>
 <marin-actions context="page" for="article.content" file-name="road-maintenance"></marin-actions>
 ```
 
-**One order, everywhere:** Copy, Download, Share, Bookmark, Print, RSS, Expand. The shell sorts them, whatever order the app lists them in. Sort is its own group before them; Reset sits apart.
+**One order, everywhere:** Compare, Copy, Download, Share, Bookmark, Print, RSS, Expand. The shell sorts them, whatever order the app lists them in. Sort is its own group before them; Reset sits apart.
 
 | Action | What it is | What it does |
 |---|---|---|
+| Compare | A toggle on a card, a button in the results toolbar (`scale` icon) | Picks things to compare, and opens the comparison. See "Compare". |
 | Copy | A menu (`copy` icon) | Copies in the formats for what it acts on: Text, HTML, Markdown for content; Text (tab-separated), HTML, Markdown for a table; Image for a chart or image. One format is a plain button. |
 | Download | A menu (`download` icon) | Saves a file: Text, HTML, Markdown for content; CSV, JSON for a table or list; PNG for a chart; the original file for an image. |
 | Share | A menu (`share-2` icon) | Copy link, "Email a link to this page" (worded to make sense on its own), and on a phone that has one, the phone's own share sheet. It replaces the old lone Copy link button. |
@@ -178,7 +175,7 @@ When a results page or other page has no `<marin-actions context="page">`, the s
 | Where | Location | Actions |
 |---|---|---|
 | A list on a page that is not a results page | In the list's toolbar, after Sort | Copy, Download, Share, Bookmark, RSS, Expand |
-| Card | Bottom of the card, right-aligned, icon-only | Copy, Share |
+| Card | Bottom of the card, right-aligned, icon-only | Compare, Copy, Download, Share, each on its condition (see "Cards") |
 | Table | Directly above the table, never below; icon-only | Copy, Download, Expand |
 | Chart or image | Top right of the figure, on its caption's line; icon-only | Copy, Download, Expand |
 | Presentation | The slide toolbar | Copy, Download, Print, Expand |
@@ -195,7 +192,7 @@ When a results page or other page has no `<marin-actions context="page">`, the s
 
 The older hand-built pieces (`.copy-button` with `data-copy-value`, `data-action="share"`, `.doc-actions` with `data-formats-for`, and `data-fullscreen-target`) are gone (App Shell 2.23.0). Use `<marin-actions>`.
 
-An accordion (`details` that opens a list or a table) has a border around it. One inside another is a plain line that opens, not a second box. Its heading is the size of the text around it.
+An accordion (`details` that opens a list or a table) is never on a card or on the page of a thing. Where a form or a menu has one, it has a border around it. One inside another is a plain line that opens, not a second box. Its heading is the size of the text around it.
 
 The Next button of a step-by-step flow is not an action button: it is a solid button with its words and a right arrow after them, with a quiet icon-only Previous beside it (see "Step flow" in `marin-app-shell/docs/components.md` and the Buttons section of `marin-digital-standards/product-design/interaction-design.md`).
 
@@ -285,7 +282,8 @@ The home page of an app that holds a list of things (a directory of apps, the co
   <section data-tab-section="directory" aria-label="Collections">
     <marin-search for="#collections" label="Search Marin Pulse"></marin-search>
     <div class="directory-grid" id="collections">
-      <article class="app-card directory-card">…</article>
+      <!-- BEGIN generated home: python3 vendor/marinos/build-home.py . -->
+      <!-- END generated home -->
     </div>
   </section>
 </main>
@@ -294,7 +292,7 @@ The home page of an app that holds a list of things (a directory of apps, the co
 - **The page is `main.container.app-main`** (32px above, 16px at the sides, 72px below, no wider than 1280px). Not `docs-main` or `page`: those are for a document and have 40px above and 24px at the sides, so a home page built on them sits 8px off from every other app's.
 - **No action buttons.** A home page with a search box has no page group. The shell adds none, and `audit-actions.py` lists one an app writes.
 - **The search box comes first** (`<marin-search>`, see "Search"; three quarters of the width, full width on a narrow screen), then the cards. Without JavaScript the cards are all there is. The card titles are `h2`.
-- **The cards are `.directory-grid`** (the same grid as `.docs-grid`: columns at least 18rem wide, 1rem apart, no margin under a card), each an `.app-card.directory-card`. A status badge, if there is one, goes in `.directory-card__badges` and sits at the bottom of the card.
+- **The cards are `.directory-grid`** (the same grid as `.docs-grid`: columns at least 18rem wide, 1rem apart, no margin under a card), each the shared card (see "Cards") with its icon on and no buttons.
 - **The cards come from `home.json`, never typed into the page.** An app lists its cards in `home.json` (in page order: `id`, `label`, `href`, `description`, `icon` with the Lucide name and its shapes, and an optional `badge`), checked against `schemas/home.schema.json`. A description is a short plain phrase of at most 60 characters with no period and no link, no add-on clause after a comma, and Marin County or the County rather than County of Marin ("Descriptions" in `marin-digital-standards/content-design/interface-writing.md`); the schema checks the length, the period and the name. The lede of the page a card opens uses the card's words as plain text: never a link inside it (the shell's `sweep-apps.py` lists one). The shell's `build-home.py` writes them inside the grid between `<!-- BEGIN generated home -->` and `<!-- END generated home -->`, so the page stays static and the cards show with no script. Run `python3 vendor/marinos/build-home.py .` after changing `home.json`; the app's `scripts/check.sh` runs it with `--check`, which fails when the page does not match. A home page that lists records an app builds from its own data (Marin OS's apps from `catalog.json`, Marin Brand's brands) keeps its own generator.
 - **An app writes none of this CSS.** Marin OS, Marin Docs and Marin Pulse each carried a copy, and the copies had drifted. `tests/browser_home.py` checks the numbers above.
 
@@ -367,30 +365,74 @@ A link that opens another MarinOS app on the same subject (an agency in Marin Bu
 
 ## Cards
 
-**One card surface, `.app-card`:** a surface background, a 1px border, the standard radius, 1rem of padding, a soft shadow and 1rem below it. Every card in every app is an `.app-card`. An app does not redraw a card's border, radius, background or shadow in its own CSS, and does not make a second card class for the surface (`.job-card`, `.logo-card`, `.course-card` and the like are only for what is inside a card). A card has the default padding; a card that holds one main thing (a quiz question, a review) may set more padding on a class of its own, because padding is layout, not surface. A card whose colors change with a state sets `--app-card-bg`, `--app-card-border` and `--app-card-shadow` on itself (for example `transparent`, `transparent` and `none` for a card that fades out its edge), never `background`, `border` or `box-shadow`. The one variant is `.app-card--secondary`, the same card quieter (a smaller icon, name and text) for a second-level list: a department among departments, a help item. A card that has an icon uses `.app-card__icon` (2.25rem, accent colored, drawn with the Lucide icon in a `viewBox="0 0 24 24"` SVG).
+**One card surface, `.app-card`:** a surface background, a 1px border, the standard radius, 1rem of padding, a soft shadow and 1rem below it. Every card in every app is an `.app-card`. An app does not redraw a card's border, radius, background or shadow in its own CSS, and does not make a second card class for the surface (`.logo-card` and the like are only for what is inside a panel). A card has the default padding; a card that holds one main thing (a quiz question, a review) may set more padding on a class of its own, because padding is layout, not surface. A card whose colors change with a state sets `--app-card-bg`, `--app-card-border` and `--app-card-shadow` on itself (for example `transparent`, `transparent` and `none` for a card that fades out its edge), never `background`, `border` or `box-shadow`.
 
 **A reading box is not a card.** A box for reading (an "On this page" list, a document's content, a step's part, a note) is a bordered box with 1.25rem of padding and no shadow (`.toc`, `.content`, `.step-box`), so a page of items and a page of reading look different at a glance. Use a card for a thing a person picks, a box for text a person reads.
 
-**A list of cards** is `.search-results-list` (a column, 1rem apart, no bullets; `.search-results-list--2` and `--3` make two or three columns, one on a narrow screen) or, for cards with an icon, `.docs-grid`. A card in a list has no bottom margin of its own. An app does not write these rules.
+**A list of cards** is `.search-results-list` (a column, 1rem apart, no bullets; `.search-results-list--2` and `--3` make two or three columns, one on a narrow screen) or, on a home page, `.directory-grid`. Cards with a description are one column; cards that are a name and a figure are three. A card in a list has no bottom margin of its own. An app does not write these rules.
 
-**The record card** is the card of a thing that has a page of its own (a mention, a campaign, a department, a job class, a capital project, a program). It is an `.app-card.mm-card` in a list, with these parts, all from `shared/app-brand.css`: `.mm-card__select` (a checkbox, first), `.mm-card__image` (9rem square, optional), then `.mm-card__body` holding `.mm-card__title` (the name, a link, in an h3 or h4), `.mm-card__byline`, `.mm-card__text` and `.mm-card__meta`. A card that is not a record card (a job class, a software system) still uses the parts it has: the name is `.mm-card__title`, a small line is `.mm-card__byline`, a line of text is `.mm-card__text`, so the sizes match. Narrower than 480px the card stacks and the image runs across. An app adds only what is its own to this (a source line, a favicon, copy buttons) in its own classes, and never sets the size, weight, margin or color of the parts above.
+**The card of a thing** (a place, a job class, a vendor, a story, a course) is drawn by one function, `marinCard` (`shared/card.js`; `vendor/marinos/card.js` in an app). An app passes plain data that follows `schemas/card.schema.json`, and the function decides which parts show. An app never writes the markup or its CSS, and cannot pass HTML. It runs in the browser and in a Node build:
 
-```html
-<ul class="search-results-list">
-  <li class="app-card mm-card">
-    <span class="mm-card__select"><input type="checkbox" aria-label="Select Road maintenance"></span>
-    <div class="mm-card__body">
-      <h3 class="mm-card__title"><a href="road-maintenance.html">Road maintenance</a></h3>
-      <p class="mm-card__byline">Department of Public Works</p>
-      <p class="mm-card__text">Keeps County roads safe and open.</p>
-    </div>
-  </li>
-</ul>
+```js
+list.innerHTML = marinCards(places.map((place) => ({
+  id: place.id,
+  name: place.name,
+  href: `?place=${encodeURIComponent(place.id)}`,
+  figures: [["Population", place.population]],
+})), { compare: true });
 ```
 
-A card is a name that opens the page of the thing, and a line or two of plain text. Three sizes, the same in every app: the **name 1.25rem and bold**, the text 1rem (`.mm-card__text`), a small line 0.875rem (`.mm-card__byline`, `.mm-card__meta`), the last two regular weight. **A card has no badges, except a status** (Active, Terminated, New, Ongoing), and a status is the shell's status badge (`.app-status` with `data-status`: `open` blue, `done` green, `warning` amber, `danger` red), not a pill of our own; where pressing it applies a filter it is a `button.app-status` that looks the same. A kind, a category, a type, a service area or a department is text or a filter, not a badge. The figures on a card are lines of text, a label (muted) and its value on one line (`.capital-figures` inside `.mm-card`); a capital project shows its cost estimate and, if it has one, the additional funds needed. What a card shows is only what identifies it and its one or two figures: a vendor, its number of contracts and its total; a contract, its vendor and its amount; a department, its figures. Everything else is on the page of the thing, in a list of its own facts (`.facts`, one bordered box, a name and its value on each line).
+| Part | Field | Shows when |
+|---|---|---|
+| Name | `name`, `href` | Always. It is the card's only link, to the thing's page. No "Open" or "More" link. A thing with no page is a row in a list or table, not a card. |
+| Description | `text` | The data has one. Plain text, about two lines. Never made up. |
+| Figures | `figures` | There is no description, and a number identifies the thing. One or two, each a label and a value. |
+| Small line | `detail`, `date` | The name cannot tell two cards apart: a date and source, a class code, a vendor. |
+| Status | `status` | The data has a status (`open` blue, `done` green, `warning` amber, `danger` red). A card has no other badge: a kind, category or department is text or a filter. |
+| Icon | `kind` or `icon` | The list mixes kinds, or the cards are ways into a section (`icons: true`). Every card in the list has one, or none does. |
+| Compare | `compare: true` on the list | The list has two things or more. See "Compare". |
+| Copy | | The card has a description. |
+| Download | `file` | The thing is a file. |
+| Share | `href` | The thing has its own address. It shares the thing's page. |
+
+- **A card never opens in place.** It has no accordion and no form controls. Everything else is on the thing's page (see "The page of a thing"). The one exception is Marin Mentions, where a person clips stories: its cards have a checkbox (`select`) and, once clipped, a Release menu (`choice`).
+- **The whole card is not a link.** Only the name and the buttons respond, so text can be selected and each target does one thing.
+- **One size of card.** Three sizes of type: the name 1.25rem and bold, the text and figures 1rem, the small line 0.875rem.
+- **A kind has one icon in every app:** document `file-text`, event `calendar`, organization `building-2`, person `user-round`, place `map-pin`, program `layers`. A thing with an icon of its own (an app, a course) uses `icon`.
+- **`audit-cards.py` lists** an accordion or form control in a card, a name that is not a link, a card written by hand, and the old class names.
+
+A panel that only borrows the surface (a form, a chart, a logo) is an `.app-card` with no `data-card`, and none of this applies to it.
 
 Names on cards and pages are written as a department's are (`shared/display-name.js`: a capital on each word, the short words and acronyms as they are written), not in the capitals the data has.
+
+## Compare
+
+People pick two or three things from a list and see them side by side. The shell draws it (`marinRecordPage`, in its `docs/components.md`). An app names the fields to compare; with fewer than two fields, or a list of fewer than two things, there is no Compare. It is off unless an app asks for it.
+
+- **Pick** with the toggle on each card. Three at most: a fourth says "Compare up to 3" and changes nothing. Filtering and sorting keep the picks.
+- **Open** with the Compare button, first among the results toolbar's action buttons. It shows at two picks, and its name says what it does ("Compare 2 job classes").
+- **The comparison** is a page: one table, a column for each thing with its name linked, a row for each field, and one Clear button.
+- **The address holds the picks** (`?compare=0012,0345`), so Back, Share and Bookmark work.
+- **Reports keeps the setup.** Choosing measures and building a document is the Reports tool. Compare has one fixed set of fields.
+
+## The page of a thing
+
+Every card opens a page, and every one has the same layout. `marin-census` is the reference. Top to bottom:
+
+1. **The app's section tabs,** when it has them, with the list's tab still current.
+2. **The name,** the same words as on the card, as the page's one H1, with its status beside it.
+3. **One row of buttons:** Copy, Download, Share, Bookmark, Print, Expand. They act on the whole page.
+4. **Facts,** when there are any: a `dl.details` list (see "Facts about a thing"), only rows that have a value.
+5. **A section for each topic:** an H2, then its table or text. Tables have grid lines, and tables with the same columns line up.
+6. **Related things,** when there are any, as cards.
+7. **Source,** last, as a plain section.
+
+No filter column, breadcrumbs, accordions, or text that explains the page. A long record with several kinds of content (a department in Marin Pulse) may have tabs under its name.
+
+- **One permanent address for each thing,** made from its source's own id, never its place in the list. A record kept in the repository may be a file of its own; one loaded live is `?job=0012`, drawn in place by the shell's `marinRecordPage`.
+- **Opening it** moves focus to the name and titles the tab "Name | App name".
+- **Back** returns to the same filters, sort and scroll, with focus on the card that was opened.
+- **An address that matches nothing** says so and links to the list.
 
 ## Results header
 
@@ -682,14 +724,14 @@ A library that only one feature needs (a spreadsheet reader, a sample-data gener
 
 ## Record list
 
-A `[data-record-list]` element loads a JSON file and draws the records that match as the result cards the apps use (`ul.search-results-list` of `li.app-card.mm-card`). It lets one app's records appear on another app's page without a copy of that app's code. It loads the first time it becomes visible, using the same `hidden` check as the Updates feed, so it works inside a tab section. Key numbers and charts (below) load the same way, and a file used by several of them on one page is fetched once.
+A `[data-record-list]` element loads a JSON file and draws the records that match as the result cards the apps use (see "Cards"). It lets one app's records appear on another app's page without a copy of that app's code. It loads the first time it becomes visible, using the same `hidden` check as the Updates feed, so it works inside a tab section. Key numbers and charts (below) load the same way, and a file used by several of them on one page is fetched once.
 
 ```html
 <section id="reach" data-tab-section="reach" hidden>
   <div data-record-list data-app-name="Reach" data-noun="engagements"
        data-src="https://marincountygov.github.io/marin-reach/data/engagements.json" data-records="records"
        data-match="agencies" data-value="Community Development Agency"
-       data-title="eventName" data-meta="date,location" data-badge="status" data-text="project" data-sort="date"></div>
+       data-title="eventName" data-meta="date,location" data-card-status="status" data-text="project" data-sort="date"></div>
 </section>
 ```
 
@@ -705,8 +747,7 @@ A `[data-record-list]` element loads a JSON file and draws the records that matc
 | `data-meta` | Comma-separated fields shown under the heading, joined by a dash. `field:words` adds words after the value (`redirects:visits` reads "5 visits"). |
 | `data-hidden-path`, `data-hidden-text` | A flag that, when true, withholds the list and shows the text instead, for a service that hides small counts. |
 | `data-text` | A field shown as a short description under that line. |
-| `data-image` | A field holding an http or https address of a picture, shown beside the text. |
-| `data-badge` | A field shown as a badge above the heading. |
+| `data-card-status` | A field shown as the card's status. |
 | `data-sort`, `data-sort-order` | Sort field, and `desc` (default) or `asc`. |
 | `data-limit` | Most cards drawn. Default 24; the status line says how many were left out. |
 | `data-empty-text` | Said instead of "No … found." when nothing is left to draw. Use it when a filter (`data-match`, `data-exclude`) can leave a list empty for a reason a person cannot see. |
@@ -716,7 +757,7 @@ A `[data-record-list]` element loads a JSON file and draws the records that matc
 | `data-timeframe` | The date field. The status line then says how far back the records go, from the oldest: "(last week)", "(last month)", "(last 3 months)" or "(since Jan 5, 2026)". |
 | `data-app-name`, `data-noun` | Words for the status lines: "Loading Reach…", "2 engagements.", "No engagements found.", "Reach could not be loaded right now." |
 
-Field names can be dot paths. Values are always set as text, never as HTML. A `YYYY-MM-DD` value is shown as a long date, and a full date and time as the short form the console shows ("Nov 2, 4:12 PM", Pacific time). The card styles (`.mm-card`, `.search-results-list`) are the apps' own; a page that uses the component needs them in its stylesheet. Tested by `tests/browser_record_list.py`.
+Field names can be dot paths. Values are always set as text, never as HTML. A `YYYY-MM-DD` value is shown as a long date, and a full date and time as the short form the console shows ("Nov 2, 4:12 PM", Pacific time). `marinCard` draws the cards. Tested by `tests/browser_record_list.py`.
 
 ## Key numbers
 
