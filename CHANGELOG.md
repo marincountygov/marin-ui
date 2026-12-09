@@ -1,5 +1,9 @@
 # MarinOS brand bundle changelog
 
+## 2.1.3 — 2026-12-08
+- Long words wrap in a card, on the page of a thing and in the feedback link, and the last word of a card's name wraps with its icon. Why: at 320 pixels wide with 200% text, real names ("Phytosanitary", "Transportation") were wider than the screen, so the page scrolled sideways.
+- A table that scrolls in its own box no longer makes the page scroll sideways. Why: the hidden words for screen readers on its links ("external site") stuck out past the box.
+
 ## 2.1.2 — 2026-12-08
 - The app's name in the header goes under its icon when there is too little room beside it. Why: at 320 pixels wide with 200% text, the status badge could be wider than the screen, so every page scrolled sideways.
 
