@@ -43,8 +43,9 @@ def run(page, base, scheme):
     require(style(page, "[data-card=one] .app-card__text", "fontSize", "fontWeight") == ["16px", "400"], "The text is 1rem and regular")
     require(style(page, "[data-card=one] .app-card__detail", "fontSize", "fontWeight") == ["14px", "400"], "The byline is 0.875rem and regular")
     require(style(page, "[data-card=two] .app-card__figures dd", "fontSize", "fontWeight") == ["16px", "400"], "A figure is 1rem and regular")
-    select = page.eval_on_selector(".app-card__select input", "e => e.getBoundingClientRect().toJSON()")
-    require(select["width"] >= 24 and select["height"] >= 24, f"The checkbox is 24 px or more: {select}")
+    for target in (".app-card__select", "[data-card=one] .app-card__title > a"):
+        box = page.eval_on_selector(target, "e => e.getBoundingClientRect().toJSON()")
+        require(box["width"] >= 44 and box["height"] >= 43.9, f"{target} is a target of 44 px or more: {box}")
     # The list: a column with a 1rem gap, no bullets, cards with no bottom margin of their own.
     require(style(page, "#plain", "display", "flexDirection", "rowGap", "listStyleType") == ["flex", "column", "16px", "none"], "The list is a column with a 1rem gap and no bullets")
     require(style(page, "#plain > li", "marginBottom", "listStyleType") == ["0px", "none"], "A card in the list has no margin of its own")
@@ -66,7 +67,7 @@ def run(page, base, scheme):
     # A narrow screen: stacked, the checkbox at the top, nothing wider than the screen, at 320 px (and so at 400% zoom).
     page.set_viewport_size({"width": 320, "height": 800})
     require(style(page, "[data-card=one]", "flexDirection") == ["column"], "A card stacks on a narrow screen")
-    stacked = page.eval_on_selector_all("[data-card=one] > *", "els => els.map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y]; })")
+    stacked = page.eval_on_selector_all("[data-card=one] .app-card__select input, [data-card=one] .app-card__body", "els => els.map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y]; })")
     require(stacked[0][1] < stacked[1][1] and abs(stacked[0][0] - stacked[1][0]) < 1, "The checkbox and the body stack, lined up on the left")
     require(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "No horizontal scroll at 320 px")
     cols = page.eval_on_selector_all("#two-columns > li", "els => els.map(e => e.getBoundingClientRect().y)")

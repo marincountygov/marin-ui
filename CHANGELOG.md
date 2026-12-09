@@ -1,5 +1,10 @@
 # MarinOS brand bundle changelog
 
+## 2.1.0 — 2026-12-08
+- Links have their own color, `--app-link`, which is 7:1 or more in light and dark. Why: Pico's stock blue, 5.1:1 and 6.8:1, won over the brand's.
+- A card's name and checkbox are targets of 44 by 44 pixels.
+- The Compare rules: a picked card shows a check, and says what happened on the card.
+
 ## 2.0.0 — 2026-12-08
 - One function, `shared/card.js`, draws every card in every app from plain data (`schemas/card.schema.json`) and decides which parts show. A card's name opens its page, and a card never opens in place. Why: each app wrote what is inside its cards, and they had drifted in parts, buttons, links and accordions.
 - Add the standards for Compare and for the page of a thing. Why: pages opened from cards had no shared layout, and two rules disagreed about how a thing's facts are listed.

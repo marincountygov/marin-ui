@@ -369,7 +369,7 @@ A link that opens another MarinOS app on the same subject (an agency in Marin Bu
 
 **A reading box is not a card.** A box for reading (an "On this page" list, a document's content, a step's part, a note) is a bordered box with 1.25rem of padding and no shadow (`.toc`, `.content`, `.step-box`), so a page of items and a page of reading look different at a glance. Use a card for a thing a person picks, a box for text a person reads.
 
-**A list of cards** is `.search-results-list` (a column, 1rem apart, no bullets; `.search-results-list--2` and `--3` make two or three columns, one on a narrow screen) or, on a home page, `.directory-grid`. Cards with a description are one column; cards that are a name and a figure are three. A card in a list has no bottom margin of its own. An app does not write these rules.
+**A list of cards** is `.search-results-list` (a column, 1rem apart, no bullets; `.search-results-list--2` and `--3` make two or three columns, one on a narrow screen) or, on a home page, `.directory-grid`. Cards with a description are one column; cards that are a name and a figure are three. A card in a list has no bottom margin of its own. An app does not write these rules. The shell gives a list of cards `role="list"`, because Safari with VoiceOver stops calling a list with no bullets a list.
 
 **The card of a thing** (a place, a job class, a vendor, a story, a course) is drawn by one function, `marinCard` (`shared/card.js`; `vendor/marinos/card.js` in an app). An app passes plain data that follows `schemas/card.schema.json`, and the function decides which parts show. An app never writes the markup or its CSS, and cannot pass HTML. It runs in the browser and in a Node build:
 
@@ -397,6 +397,7 @@ list.innerHTML = marinCards(places.map((place) => ({
 
 - **A card never opens in place.** It has no accordion and no form controls. Everything else is on the thing's page (see "The page of a thing"). The one exception is Marin Mentions, where a person clips stories: its cards have a checkbox (`select`) and, once clipped, a Release menu (`choice`).
 - **The whole card is not a link.** Only the name and the buttons respond, so text can be selected and each target does one thing.
+- **The name and the checkbox are targets of 44 by 44 pixels** (WCAG 2.2 AAA, 2.5.5). The shared styles do it.
 - **One size of card.** Three sizes of type: the name 1.25rem and bold, the text and figures 1rem, the small line 0.875rem.
 - **A kind has one icon in every app:** document `file-text`, event `calendar`, organization `building-2`, person `user-round`, place `map-pin`, program `layers`. A thing with an icon of its own (an app, a course) uses `icon`.
 - **`audit-cards.py` lists** an accordion or form control in a card, a name that is not a link, a card written by hand, and the old class names.
@@ -409,9 +410,9 @@ Names on cards and pages are written as a department's are (`shared/display-name
 
 People pick two or three things from a list and see them side by side. The shell draws it (`marinRecordPage`, in its `docs/components.md`). An app names the fields to compare; with fewer than two fields, or a list of fewer than two things, there is no Compare. It is off unless an app asks for it.
 
-- **Pick** with the toggle on each card. Three at most: a fourth says "Compare up to 3" and changes nothing. Filtering and sorting keep the picks.
+- **Pick** with the toggle on each card. Three at most: a fourth says that three is the most, and to remove one. A picked toggle shows a check, so color is not the only sign. What happened is said on the card itself, with a link to the comparison once two are picked, so nobody has to go back to the top of a long list. Filtering and sorting keep the picks.
 - **Open** with the Compare button, first among the results toolbar's action buttons. It shows at two picks, and its name says what it does ("Compare 2 job classes").
-- **The comparison** is a page: one table, a column for each thing with its name linked, a row for each field, and one Clear button.
+- **The comparison** is a page: one table, a column for each thing with its name linked, a row for each field, and one "Clear comparison" button.
 - **The address holds the picks** (`?compare=0012,0345`), so Back, Share and Bookmark work.
 - **Reports keeps the setup.** Choosing measures and building a document is the Reports tool. Compare has one fixed set of fields.
 
