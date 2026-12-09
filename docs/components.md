@@ -1006,7 +1006,7 @@ The MarinOS menu in the banner lists the apps from the MarinOS catalog. On a scr
 
 ## Standard app nav: the app's own tabs only
 
-`#app-nav` holds only the tabs the app genuinely has beyond its default view (for example a multi-step app with Preview and Publish views, or an app with a Data tab). **About, Updates, Security, Accessibility and Tech are not in the header.** The shell puts all five in the footer of every app, so people find them in the same place everywhere and the header stays for the task. An app with no tabs of its own has an empty `#app-nav`, and the shell leaves out the Menu button as well, so the header is just the app's name.
+`#app-nav` holds only the tabs the app genuinely has beyond its default view (for example a multi-step app with Preview and Publish views, or an app with a Data tab). **About, Updates, Security, Accessibility and Tech are not in the header.** The shell puts them in the footer of every app, so people find them in the same place everywhere and the header stays for the task. The footer's first row is the app's links: About first, then the app's own extra links, then Security, Accessibility, Tech and Updates (each only when the app has that section), and Data last. The row below it is one link, `MarinOS`, to the MarinOS homepage; MarinOS itself leaves that row out. An app with no tabs of its own has an empty `#app-nav`, and the shell leaves out the Menu button as well, so the header is just the app's name.
 
 `#app-nav` never includes a link to the app's own default/home view, whether or not that view has its own task-specific name — the header icon/title link (`.app-title-row`, see "App shell" in `app-shell.md`) is the only way back to it.
 

@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 2.3.0 — 2026-12-09
+- The footer is the app's links on one row, then one MarinOS link on the row below. Footer links are always underlined, the open section's link is bold, and links keep their color in Windows high contrast mode. Why: the footer led with eight MarinOS links, which looked like the app's own pages, and a link shown only by color is harder to find.
+
 ## 2.2.0 — 2026-12-08
 - A card may have a logo (`image`), and an icon drawn on a grid other than 24 by 24 (`icon.viewBox`). Why: the brands in Marin Brand Center are known by their logos, and one app's icon in the MarinOS directory is drawn on a 48 by 48 grid.
 - A long word with a link icon, a long badge and a document page fit a 320-pixel screen with 200% text. Why: file names and web addresses in Marin Brand Center and themes in Marin Learn were wider than the screen.
