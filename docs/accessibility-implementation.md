@@ -114,7 +114,7 @@ focus indicators: 3:1 against adjacent colors
 
 Never convey status by color alone. Pair color with text, icon, shape, or label. The `.app-score` gauge always prints its number and band word for this reason.
 
-Check color pairs in both themes; Lighthouse only tests light mode. **Every tinted state meets WCAG 2.2 AAA (7:1).** A tinted state (a current nav link or step, a focused or hovered menu item, a pressed button or chip, the current topic, the Beta badge) has `--app-tint` behind it (`--app-tint-soft` on hover) and `--app-accent-on-tint` for its text: 7.59:1 and 8.24:1 in light mode, 7.69:1 and 8.88:1 in dark mode. Never mix an accent tint of your own or use the raw `--app-accent` on a tint (about 3.8:1 in light mode); `scripts/check-contrast.js` fails a rule that mixes its own. The Alpha and Live badges darken (light) or lighten (dark) their text to reach 7:1 on their own tints.
+Check color pairs in both themes; Lighthouse only tests light mode. **A link's words meet 7:1**: `--app-link` (and `--app-link-hover`), which every plain link already has. **Every tinted state meets WCAG 2.2 AAA (7:1).** A tinted state (a current nav link or step, a focused or hovered menu item, a pressed button or chip, the current topic, the Beta badge) has `--app-tint` behind it (`--app-tint-soft` on hover) and `--app-accent-on-tint` for its text: 7.59:1 and 8.24:1 in light mode, 7.69:1 and 8.88:1 in dark mode. Never mix an accent tint of your own or use the raw `--app-accent` on a tint (about 3.8:1 in light mode); `scripts/check-contrast.js` fails a rule that mixes its own. The Alpha and Live badges darken (light) or lighten (dark) their text to reach 7:1 on their own tints.
 
 ```css
 .app-nav a[aria-current="page"] {
