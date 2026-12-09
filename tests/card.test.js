@@ -44,6 +44,13 @@ test("icons show for a mix of kinds, for all the cards or none", () => {
   not(marinCards([place, person], { icons: false }), "<svg");
 });
 
+test("an icon keeps the grid it is drawn on, and a logo has no words of its own", () => {
+  has(marinCard({ ...THING, icon: { markup: '<circle cx="24" cy="27" r="14"/>', viewBox: "0 0 48 48" } }, { icon: true }), '<svg viewBox="0 0 48 48"><circle');
+  has(marinCard({ ...THING, icon: { markup: '<path d="M0 0"/>', viewBox: '"><b>' } }, { icon: true }), '<svg viewBox="0 0 24 24">');
+  has(marinCard({ ...THING, image: "logos/a.svg" }), '<img class="app-card__image" src="logos/a.svg" alt="" loading="lazy">');
+  not(marinCard({ ...THING, image: "javascript:x" }), "<img");
+});
+
 test("Compare needs two things", () => {
   not(marinCards([THING], { compare: true }), "compare");
   has(marinCards([THING, { ...THING, id: "2" }], { compare: true }), "compare");
