@@ -34,6 +34,7 @@ python3 "$ROOT_DIR/vendor/marinos/audit-header.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/vendor/marinos/audit-links.py" "$ROOT_DIR" --fail
 # Every action and sort button comes from <marin-actions>, <marin-sort> and marinSortTable (App Shell 2.23.0); it must list nothing.
 python3 "$ROOT_DIR/vendor/marinos/audit-actions.py" "$ROOT_DIR" --fail
+python3 "$ROOT_DIR/vendor/marinos/audit-descriptions.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/scripts/check-filters.py"
 python3 "$ROOT_DIR/scripts/check-home.py"
 python3 "$ROOT_DIR/scripts/check-cards.py"

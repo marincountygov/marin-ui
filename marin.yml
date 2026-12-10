@@ -2,6 +2,7 @@ schema: 1
 
 project:
   name: marin-ui
+  description: Use shared styles and parts in MarinOS apps
   repo: marin-ui
   type: library
   owner: County of Marin
@@ -9,7 +10,7 @@ project:
   status: active
 
 platform:
-  shell: 3.4.0
+  shell: 3.7.0
 
 deployment:
   target: none
