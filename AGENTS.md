@@ -6,7 +6,7 @@ This is the shared MarinOS design system: CSS tokens and components (`shared/app
 
 ## Before making changes
 
-1. New behaviors should be generic and data-attribute-driven ("no per-page JavaScript needed" is the design goal) — see the existing patterns (sortable tables, copy-to-clipboard, Share, tab-sections, Updates feed) in `shared/app-shell.js` before adding something new.
+1. New behaviors should be generic and data-attribute-driven ("no per-page JavaScript needed" is the design goal) — see the existing patterns (sortable tables, copy-to-clipboard, Share, tab-sections) in `shared/app-shell.js` before adding something new.
 2. Document every new or changed pattern in `docs/components.md`.
 3. When a rule overrides another (dark mode over light mode, or a `--pico-*` variable), check that it wins. Equal-specificity rules resolve by source order, so a dark-mode override placed before its base rule does nothing, and Pico sets some variables on `:root:not([data-theme=dark])`, which outranks a plain `:root`. Put overrides after the base rule and match Pico's selector. `scripts/check-contrast.js` reads token values only; it does not prove a rule applies, so also compare computed styles in a browser in both color schemes.
 4. Bump `BRAND_VERSION` and add a `CHANGELOG.md` entry ("why," not just "what") for any change, however small. Add a pair to `scripts/check-contrast.js` when a new component puts one token color on another.

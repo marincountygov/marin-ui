@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## 2.3.1 — 2026-12-10
+- Remove the old Updates loader from `shared/app-shell.js` and its section in the docs. Why: no page loaded it, and Marin App Shell 3.8.0 draws Updates from merged pull requests, so the copy here described commits and had drifted.
+
 ## 2.3.0 — 2026-12-09
 - The footer is the app's links on one row, then one MarinOS link on the row below. Footer links are always underlined, the open section's link is bold, and links keep their color in Windows high contrast mode. Why: the footer led with eight MarinOS links, which looked like the app's own pages, and a link shown only by color is harder to find.
 
