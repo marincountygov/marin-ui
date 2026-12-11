@@ -210,6 +210,8 @@
   }
 
   :root:not([data-theme]) {
+    /* Pico's gray here is 4.11:1 on a card: captions and the name of a chosen file. */
+    --pico-muted-color: var(--app-muted);
     --pico-form-element-border-color: var(--app-control-border);
     --pico-primary: var(--app-link);
     --pico-primary-hover: var(--app-link-hover);
@@ -221,6 +223,7 @@
 }
 
 [data-theme=dark] {
+  --pico-muted-color: var(--app-muted);
   --app-primary-bg: #8fcaff;
   --app-primary-bg-hover: #b9dcff;
   --app-on-primary: #101418;
