@@ -1,5 +1,9 @@
 # MarinOS brand bundle changelog
 
+## 2.4.2 — 2026-12-11
+- A long path or name in `code` wraps. Why: at 320 pixels wide with 200% text, a path in the App Shell's home page was wider than the screen, so the page scrolled sideways.
+- The color list on this repo's home page fits a narrow screen. Why: its columns were at least 11 rem, wider than a 320-pixel screen with 200% text.
+
 ## 2.4.1 — 2026-12-11
 - Captions, small notes under a field and the name of a chosen file use the brand's muted color in dark mode. Why: Pico's own gray won there, at 4.11:1 on a card, and 4.5:1 is the minimum. The accessibility scan that now runs on every app found it.
 - The axe-core scans use the one copy in marin-app-shell, and no test downloads its own.
