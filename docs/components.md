@@ -42,6 +42,8 @@ heading-anchor
 docs-toc
 doc-updated
 sort-button
+tab-list
+tab-button
 page
 doc-title
 doc-description
@@ -822,6 +824,24 @@ The canvas has a text summary for screen readers (the total and the peak, or the
 ```
 
 `format` is `currency` (axis in $K and $M, tooltips and the text summary in whole dollars, a minus sign for decreases) or `number`. `summary` is the sentence screen readers get after the title; without it the component names the largest value, or each series' total. Several series are drawn side by side, named in a legend; the colors are chosen to stay apart for people who see color differently, and color is never the only signal. Put the data in the table beside the chart too.
+
+## Tabs
+
+A `.tab-list` row of `.tab-button` items switches the view of one page (List, Calendar, Map). The styles are here; the shell draws an icon on a tab that has `data-icon`.
+
+```html
+<div class="tab-list" role="tablist" aria-label="Views">
+  <button type="button" class="tab-button" role="tab" aria-selected="true">List</button>
+  <button type="button" class="tab-button" role="tab" aria-selected="false">Map</button>
+</div>
+```
+
+- **The chosen tab is solid.** It is marked with `aria-selected="true"`, or `aria-pressed="true"` on a toggle, `aria-current="page"` on a tab that is a link, or `aria-current="step"` in a short flow.
+- **Its words are never bold.** Bold words are wider, so the tabs beside them would move each time another is chosen.
+- **In high contrast mode the chosen tab has an outline,** because the solid background is gone there. The focus ring is separate and sits outside it.
+- **An app writes none of this CSS.**
+
+Tested by `tests/browser_tabs.py`.
 
 ## Sub-tabs
 
