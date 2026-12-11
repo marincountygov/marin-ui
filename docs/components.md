@@ -657,7 +657,7 @@ Bands follow Lighthouse: good 90-100, needs improvement 50-89, poor 0-49. Color 
 
 ## Charts (canvas)
 
-Chart.js is vendored at `vendor/chart.min.js` (`marin-ui`'s bundle — opt-in, like `vendor/xlsx.full.min.js`; only copy it into a consumer that actually renders charts). Load it before the app's own script:
+Chart.js is vendored at `vendor/chart.min.js` (`marin-ui`'s bundle — opt-in; only copy it into a consumer that actually renders charts). Load it before the app's own script:
 
 ```html
 <script src="shared/app-shell.js"></script>

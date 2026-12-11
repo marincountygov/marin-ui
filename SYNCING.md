@@ -48,7 +48,7 @@ vendor/fonts/open-sans/OFL.txt
 
 Fonts remain local application assets even though the shell CSS references them. Do not replace them with runtime CDN or remote font requests.
 
-Keep product-specific libraries such as `vendor/xlsx.full.min.js`, `vendor/chart.min.js`, or their license files only when the application uses them. These are app-owned dependencies and are not part of the shared shell bundle.
+Keep product-specific libraries such as `vendor/chart.min.js` or its license file only when the application uses them. These are app-owned dependencies and are not part of the shared shell bundle.
 
 ## Loading order
 
