@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = "tests/fixtures/link-context.html"
-AXE = os.environ.get("AXE_CORE")
+AXE = os.environ.get("AXE_CORE") or next((str(p) for p in [ROOT.parent / "marin-app-shell/tests/vendor/axe-core/axe.min.js"] if p.is_file()), None)
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -128,7 +128,7 @@ def run(page, base):
     page.emulate_media(media="screen")
 
     if not AXE:
-        print("SKIP: axe-core scan (set AXE_CORE to axe.min.js).")
+        print("SKIP: axe-core scan (no marin-app-shell checkout next to this repo).")
         return
     page.add_script_tag(path=AXE)
     result = page.evaluate("axe.run(document.querySelector('main'), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })")

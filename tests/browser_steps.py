@@ -42,7 +42,7 @@ def visible_steps(page):
     return page.eval_on_selector_all(".step", "els => els.filter(e => !e.hidden).map(e => e.id)")
 
 
-AXE = os.environ.get("AXE_CORE")
+AXE = os.environ.get("AXE_CORE") or next((str(p) for p in [ROOT.parent / "marin-app-shell/tests/vendor/axe-core/axe.min.js"] if p.is_file()), None)
 SPACING = "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }"
 
 
@@ -67,7 +67,7 @@ def reflow_checks(page, reload):
     page.set_viewport_size(original)
     reload("#answer")
     if not AXE:
-        print("SKIP: axe-core scan (set AXE_CORE to axe.min.js).")
+        print("SKIP: axe-core scan (no marin-app-shell checkout next to this repo).")
         return
     page.add_script_tag(path=AXE)
     result = page.evaluate("axe.run(document.querySelector('main'), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })")

@@ -6,7 +6,7 @@ Every app's home page uses these, so two apps' home pages put the search box and
 numbers that decide that, in light and dark, at a wide and a narrow width.
 
 Needs Playwright for Python and Chromium:  python3 -m pip install playwright && python3 -m playwright install chromium
-For the axe-core scan point AXE_CORE at axe.min.js; without it the scan is skipped and says so.
+The axe-core scan uses the copy in a marin-app-shell checkout next to this repo, or AXE_CORE; without either it is skipped and says so.
 Run:  python3 tests/browser_home.py
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = "tests/fixtures/home.html"
-AXE = os.environ.get("AXE_CORE")
+AXE = os.environ.get("AXE_CORE") or next((str(p) for p in [ROOT.parent / "marin-app-shell/tests/vendor/axe-core/axe.min.js"] if p.is_file()), None)
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -74,7 +74,7 @@ def run(page, base, scheme):
     require(len(style(page, "#directory-grid", "gridTemplateColumns")[0].split()) == 1, "One column of cards on a narrow screen")
     require(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "No horizontal scroll at 390 px")
     if not AXE:
-        print(f"SKIP: axe-core scan ({scheme}; set AXE_CORE to axe.min.js).")
+        print(f"SKIP: axe-core scan ({scheme}; no marin-app-shell checkout next to this repo).")
         return
     page.set_viewport_size({"width": 1280, "height": 900})
     page.add_script_tag(path=AXE)

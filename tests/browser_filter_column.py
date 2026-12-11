@@ -3,8 +3,7 @@
 served over HTTP from this repository.
 
 Needs Playwright for Python and Chromium:  python3 -m pip install playwright && python3 -m playwright install chromium
-For the axe-core accessibility scan, point AXE_CORE at axe.min.js (npm pack axe-core, then package/axe.min.js);
-without it the scan is skipped and says so.
+The axe-core scan uses the copy in a marin-app-shell checkout next to this repo, or AXE_CORE; without either it is skipped and says so.
 Run:  python3 tests/browser_filter_column.py
 """
 from __future__ import annotations
@@ -21,7 +20,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = "tests/fixtures/filter-column.html"
-AXE = os.environ.get("AXE_CORE")
+AXE = os.environ.get("AXE_CORE") or next((str(p) for p in [ROOT.parent / "marin-app-shell/tests/vendor/axe-core/axe.min.js"] if p.is_file()), None)
 EXPECTING_ERRORS = {"on": False}  # a test that fails a request on purpose expects the console to say so
 
 
@@ -481,7 +480,7 @@ def forced_colors(browser, base):
 
 def axe(page, base, scheme):
     if not AXE:
-        print("SKIP: axe-core scan (set AXE_CORE to axe.min.js).")
+        print("SKIP: axe-core scan (no marin-app-shell checkout next to this repo).")
         return
     load(page, base)
     page.click("#department-summary")

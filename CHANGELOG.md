@@ -1,5 +1,9 @@
 # MarinOS brand bundle changelog
 
+## 2.4.1 — 2026-12-11
+- Captions, small notes under a field and the name of a chosen file use the brand's muted color in dark mode. Why: Pico's own gray won there, at 4.11:1 on a card, and 4.5:1 is the minimum. The accessibility scan that now runs on every app found it.
+- The axe-core scans use the one copy in marin-app-shell, and no test downloads its own.
+
 ## 2.4.0 — 2026-12-10
 - Tabs (`.tab-list`, `.tab-button`) are styled here, moved from the App Shell, and cover tabs that are links or steps. Why: Marin Mentions carried its own copies for those.
 - The chosen tab is no longer bold. Why: bold words are wider, so the other tabs moved about 4 pixels each time one was chosen.

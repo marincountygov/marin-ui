@@ -13,27 +13,30 @@ jobs:
   check-filter-panel:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      AXE_CORE: ${{ github.workspace }}/axe/tests/vendor/axe-core/axe.min.js
     # Playwright's own image already has Chromium and the system packages it needs, so nothing comes from the slow
     # Ubuntu package mirror. Keep its tag the same as the playwright version in the pip install below.
     container: mcr.microsoft.com/playwright/python:v1.65.2-noble
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "20"
-      - run: python -m pip install playwright==1.65.2 jsonschema
-      - run: npm pack axe-core@4.10.2 --silent && tar xzf axe-core-4.10.2.tgz
+          node-version: "24"
+      # axe-core, the accessibility scanner, is stored once, in marin-app-shell.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: marincountygov/marin-app-shell
+          ref: main
+          path: axe
+          sparse-checkout: tests/vendor/axe-core
+          persist-credentials: false
+      - run: python -m pip install playwright==1.65.2 jsonschema==4.26.0 pillow==12.3.0
       - run: python tests/browser_filter_panel.py
       - run: python scripts/check-filters.py
       - run: python tests/browser_filter_column.py
-        env:
-          AXE_CORE: ${{ github.workspace }}/package/axe.min.js
       - run: python tests/browser_steps.py
-        env:
-          AXE_CORE: ${{ github.workspace }}/package/axe.min.js
       - run: python scripts/check-link-icons.py
       - run: python tests/browser_menu.py
       - run: python tests/browser_tabs.py
       - run: python tests/browser_link_context.py
-        env:
-          AXE_CORE: ${{ github.workspace }}/package/axe.min.js
