@@ -1,5 +1,10 @@
 # MarinOS brand bundle changelog
 
+## 2.4.0 — 2026-12-10
+- Tabs (`.tab-list`, `.tab-button`) are styled here, moved from the App Shell, and cover tabs that are links or steps. Why: Marin Mentions carried its own copies for those.
+- The chosen tab is no longer bold. Why: bold words are wider, so the other tabs moved about 4 pixels each time one was chosen.
+- The chosen tab has an outline in high contrast mode. Why: the solid background is gone there, and bold was the only sign left.
+
 ## 2.3.1 — 2026-12-10
 - Remove the old Updates loader from `shared/app-shell.js` and its section in the docs. Why: no page loaded it, and Marin App Shell 3.8.0 draws Updates from merged pull requests, so the copy here described commits and had drifted.
 

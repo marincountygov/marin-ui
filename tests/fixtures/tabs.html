@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs fixture | Marin County</title>
+  <link rel="stylesheet" href="../../vendor/pico.min.css">
+  <link rel="stylesheet" href="../../shared/app-brand.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Tabs fixture</h1>
+    <div id="selected" class="tab-list" role="tablist" aria-label="Views">
+      <button type="button" class="tab-button" role="tab" aria-selected="true">Create</button>
+      <button type="button" class="tab-button" role="tab" aria-selected="false">Stats</button>
+      <button type="button" class="tab-button" role="tab" aria-selected="false">Reports</button>
+    </div>
+    <div id="pressed" class="tab-list" role="group" aria-label="Panels">
+      <button type="button" class="tab-button" aria-pressed="true">Compare</button>
+      <button type="button" class="tab-button" aria-pressed="false">Stats</button>
+    </div>
+    <nav id="page" class="tab-list" aria-label="Sections">
+      <a class="tab-button" href="#latest" aria-current="page">Latest</a>
+      <a class="tab-button" href="#sources">Sources</a>
+    </nav>
+    <div id="step" class="tab-list" role="group" aria-label="Stages">
+      <button type="button" class="tab-button" aria-current="step">Choose</button>
+      <button type="button" class="tab-button">Review</button>
+    </div>
+  </main>
+</body>
+</html>
