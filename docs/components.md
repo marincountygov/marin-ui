@@ -899,7 +899,7 @@ Both `[data-security-status]` and `[data-security-content]` are required inside 
 
 ## Document set outline (left navigation of documents)
 
-A document that belongs to a set (a page of a guide, a regulation in a manual, a procedure in a collection) has one left navigation that shows the set, its groups and its documents, with the one being read marked. It is the same on every kind of document, so a person who learns it on one finds it on the next. Marin Docs is the reference (`marin-docs/scripts/doc-nav.js` and `marin-docs/doc-nav.css`).
+A document that belongs to a set (a page of a guide, a regulation in a manual, a procedure in a collection) has one left navigation that shows the set, its groups and its documents, with the one being read marked. It is the same on every kind of document, so a person who learns it on one finds it on the next. A course and its lessons use it the same way: the course is the set, and its lessons are the documents. Marin Docs is the reference (`marin-docs/scripts/doc-nav.js` and `marin-docs/doc-nav.css`).
 
 **Three levels.**
 
