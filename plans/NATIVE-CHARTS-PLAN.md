@@ -1,0 +1,196 @@
+  # Native charts plan
+
+Reviewed 2026-12-10 against the local copy of every repo. Nothing is built yet.
+
+## Goal
+
+Draw every MarinOS chart with our own small SVG code and stop shipping Chart.js. This is the first library to go in the wider work to carry less outside code (`marin-os/plans/DEPENDENCY-REDUCTION-PLAN.md`).
+
+## The short version
+
+- Chart.js is the only charting library in use. Every copy is the same file, version 4.5.1: 209 KB, or 71 KB compressed.
+- Five apps draw charts with it: Mentions, Links, Census, Pulse and Budget. Docs still carries a copy that nothing loads. Marin UI holds the master copy.
+- We already have one shared chart component, `[data-chart]`, written in Marin UI and shipped in App Shell. Pulse uses it for every chart. We change what is inside it instead of starting a new project.
+- The apps need only lines and bars. No page the five apps build uses area, donut, scatter, zoom or pan.
+- The new code must stay small. If it passes 15 KB compressed, or the pilot is worse than today, we stop and keep Chart.js.
+
+## What we have today
+
+| App | Charts | Kinds | How they are drawn | Needs beyond plain bars and lines | Effort |
+|---|---|---|---|---|---|
+| Mentions | 6, on Stats | Line, ranked bars | Own code in `assets/app.js` | Redraws as filters change, copies all charts at once, hourly labels | Medium |
+| Links | 6, on Stats | Line, ranked bars | Own code in `assets/stats.js` | Two lines on one chart, hidden small counts | Medium |
+| Census | Made in Reports, up to 30 bars each | Bars, columns | Own code in `assets/chart.js` | Margin of error marks, value labels, pictures inside reports | High |
+| Pulse | 921 on 284 pages | Line, ranked bars, bars, columns | Shared component | Up to 3 series side by side, values below zero on 6 charts | Low |
+| Budget | 1,382 on 809 pages, plus charts drawn in its tools | Bars, columns, stacked, pie | Shared component and five files of its own | Selecting bars, bars that are links, pie, up to 57 labels | High. On hold |
+| Docs | None | None | Unused copy of Chart.js | Delete it | Very low |
+
+The other repos have no charts.
+
+### Problems to fix on the way
+
+- **Colors too faint.** In light mode, three of the nine shared series colors miss the 3:1 contrast that graphics need: orange (2.25), light blue (2.31) and light gray (2.85). Dark gray misses it on dark cards (2.29). Orange is the second series, so it is on the 162 Pulse charts that have more than one. The second line in Links is 1.91.
+- **Values only on hover.** Exact values show in a tooltip that needs a mouse or a tap. Someone using a keyboard cannot reach them on the chart.
+- **No data table.** The skills call for a hidden table behind each chart. The shared component, Mentions and Links do not make one. Pulse's budget charts have a table on the page.
+- **Dark mode.** The shared component does not redraw when the color scheme changes.
+- **Loaded too early.** Census and Links load Chart.js with the page, even when no chart is opened.
+
+## What we will build
+
+### One file
+
+`marin-ui/shared/charts.js`, shipped by App Shell as `vendor/marinos/charts.js`, the way `card.js` is shared today.
+
+- It stays out of `marinos.js`, which every app loads, because most apps have no charts.
+- The shell loads it when the first chart comes into view, from its own folder. Pages no longer name a chart library.
+- It has three parts:
+  1. **Layout:** takes the data and a width, and returns a list of shapes and words. It never touches the page, so Node can test it.
+  2. **SVG painter:** puts those shapes on the page with `createElementNS` and `textContent`.
+  3. **Picture painter:** puts the same shapes on a canvas for Copy image and PNG. The picture is ready at once and uses the page's fonts, with no change to the content security policy.
+
+### Two ways to use it
+
+- **In HTML:** `[data-chart]`, with the same attributes and the same data block as now. Pulse's data does not change.
+- **In JavaScript:** one call for charts that change with filters. Calling it again redraws the chart.
+
+```js
+marinChart(element, {
+  title: "Top sources",
+  kind: "bars",
+  labels: ["Marin IJ", "Point Reyes Light"],
+  series: [{ name: "Mentions", values: [120, 85] }],
+  format: "number",
+  summary: "Top: Marin IJ with 120, of 2 shown."
+});
+```
+
+The data shape is the one `data-inline` already uses. Census adds `margins` and `texts` to a series for margin of error marks and value labels. A missing value is `null`, never zero.
+
+### Chart kinds
+
+| Build now | Build when Budget returns | Do not build |
+|---|---|---|
+| Line, one or two series | Stacked bars and columns | Area, donut, scatter |
+| Horizontal bars, with one or more series | Pie, or bars in its place | Zoom, pan, animation |
+| Columns, with one or more series | Selecting bars, and bars that are links | Plugins, themes, general settings |
+| Margin of error marks and value labels | | |
+
+### How each chart works
+
+- The card, heading, action buttons and main blue stay as they are.
+- Bars show their value at the end. Columns show it when it fits.
+- Lines and charts with several series have a readout that works with a mouse, a tap and the arrow keys. Escape closes it. The chart is one tab stop, not one per point.
+- Long names wrap onto a second line. They are never cut off.
+- The chart redraws when its width, the text size or the color scheme changes.
+- A hidden table holds the same numbers and is refilled on every redraw.
+- Copy, Download and Expand offer the formats they do now. SVG download starts working, because there is now an SVG to save.
+
+## Accessibility
+
+MarinOS's standard is WCAG 2.2 AA. Charts also meet the AAA rules that apply to them:
+
+| Rule | What it means for a chart |
+|---|---|
+| 1.1.1 Text alternative | A name and a sentence with the real result, plus the hidden table |
+| 1.4.1 Use of color | Series are named and differ by more than color, such as a dashed line |
+| 1.4.6 Contrast, AAA | Words are 7:1 |
+| 1.4.11 Graphic contrast | Bars and lines are 3:1 against the card, in light and dark |
+| 1.4.4 and 1.4.10 Zoom | Nothing is lost at 200% text or 320 px wide |
+| 1.4.13 Hover content | The readout can be closed, and stays until the person moves on |
+| 2.1.3 Keyboard, AAA | Everything works without a mouse |
+| 2.4.13 Focus, AAA | The focus outline is thick and clear |
+| 2.5.5 Target size, AAA | Controls are 44 px. The shared action buttons follow their own standard |
+| 2.3.3 Motion, AAA | There is no animation |
+
+Windows high contrast mode must work too. Passing an automated scan is not proof. Do not say a chart "meets AAA" until someone has tested it by hand with VoiceOver and NVDA.
+
+Without JavaScript, the tables on Pulse's budget pages still show the numbers. Mentions, Links and Census need JavaScript for their data already, so this plan does not change that.
+
+## Security
+
+- Data reaches the page only as text. No `innerHTML`, no `eval`, no inline styles in markup.
+- A chart draws at most 100 bars or 800 points. Past that it draws the first ones and says how many are shown.
+- A value that is not a number is treated as missing. A bad data block shows the normal error line.
+- The content security policies stay as they are.
+
+Chart.js has been a fixed local copy that pulls in no other packages, so removing it is a modest security gain. The bigger gains are speed, accessibility and one set of chart code.
+
+## Testing
+
+Use the tools we have: Node tests, Playwright and the shell audits.
+
+- **Layout, in Node:** zero, missing, negative, all the same, one value, very large, 57 labels, long names, several series. Axis steps are round numbers.
+- **Browser, on one example page in Marin UI:** values match the data, keyboard, 320 px, 200% text, dark mode, high contrast, redraw after hidden, and every Copy and Download format.
+- **Old against new:** the same data through both. Labels, values and order must match exactly.
+- **By hand, in the pilot:** VoiceOver with Safari, NVDA with Firefox or Chrome, and a phone.
+
+Measure before and after on the pilot: kilobytes loaded, time to draw on a slowed phone profile, and the page's Lighthouse scores. These have not been measured yet.
+
+## Moving the apps
+
+**Both can run at once.** A chart that still has `data-chart-lib` uses Chart.js. A chart without it uses the new code. Each app moves in its own pull request, and undoing that pull request puts the old charts back.
+
+| Step | Work | Repos | Estimate |
+|---|---|---|---|
+| 1 | Build `charts.js`, the example page and the tests. Pick series colors that pass. Update the chart rules (below). Delete the unused copy in Docs | marin-ui, marin-app-shell, marin-docs, marin-skills | 1 day |
+| | The new code goes out in a shared release | | |
+| 2 | Pilot: Mentions Stats. Measure and test by hand | marin-mentions | Half a day |
+| | **Decision: go on, fix, or stop** | | |
+| 3 | Pulse, then Links | marin-pulse, marin-links | Half a day |
+| 4 | Census, with margin of error marks and report pictures | marin-census | Half a day |
+| 5 | Remove Chart.js support from the shell and the master copy from Marin UI. Add an audit that fails if a chart library comes back | Shared repos | 2 hours |
+| 6 | Budget, when it is off hold: stacked, pie, selecting, links | marin-budget, marin-ui | 1 to 2 days |
+
+Why Mentions first: it is one public page with both main kinds, filters, dark mode and Copy all. If the new code handles that, Pulse is mostly a rebuild of its pages.
+
+Budget keeps its own older copy of the shell and Chart.js, so step 5 does not break it. It cannot take the newer shell until step 6 is done.
+
+### Go on after the pilot only if
+
+- Every label, value and order matches the old charts.
+- `charts.js` is 15 KB compressed or less. The target is 10 KB.
+- Charts draw as fast as before, or faster, and Lighthouse scores do not drop.
+- The accessibility table above passes, including the hand tests.
+- The shared file is one that someone new could read and change.
+
+### In each app
+
+1. Save pictures and numbers from the old charts.
+2. Switch to the shared component, and delete the app's own drawing code.
+3. Delete `vendor/chart.min.js`, `vendor/CHART_LICENSE.md` and the Chart.js line in `THIRD_PARTY_NOTICES.md`.
+4. Update the app's tests, `AGENTS.md` and docs that name Chart.js or look for a `canvas`.
+5. Search for `Chart.js`, `chart.min`, `window.Chart`, `getChart` and `data-chart-lib`. Nothing should be left.
+
+## Rules that must change in step 1
+
+Our own guidance says to use Chart.js and bans hand-made SVG, because apps once drew charts their own way and they did not match. The rule stays, with a new target: **every chart comes from the shared component, and no app draws its own.**
+
+- `marin-ui/docs/components.md`, "Charts (canvas)"
+- `marin-ui/SYNCING.md`, app-owned libraries
+- `marin-app-shell/docs/components.md`, "Charts"
+- `marin-skills/marin-app-builder/SKILL.md`, "Charts" and "Stats"
+- `marin-skills/app-maintainer/SKILL.md`, third-party code
+- `marin-skills/accessibility-review/subskills/web.md`, charts
+- `marin-skills/data-visualization-skill`: `accessible-chart-alternatives.md` and `tables-and-dashboards.md`
+- `marin-digital-standards/security/dependencies.md`, the chart library example, and `approved-dependencies.json`, the Chart.js entry (approved until 2027-06-30)
+
+Until an app moves, its Chart.js charts are still correct. The rules must say so.
+
+## Done when
+
+- No active repo ships Chart.js, apart from Budget while it is on hold.
+- Every chart in the moved apps comes from `charts.js`.
+- Every moved chart shows the same numbers as before.
+- The audit runs in each app's checks.
+- This plan is deleted, and what people need to know is in `docs/components.md`.
+
+## What changed from the first draft
+
+- **No new project.** The draft proposed a `marinos-charts` folder with about 15 files. One shared file does the job.
+- **The inventory is done.** It is the table above, not a separate `CHART-INVENTORY.md`.
+- **No six new documents.** The facts go in `docs/components.md` and the standards we have.
+- **Fewer chart kinds.** Progress, area, donut and scatter are out. Nothing uses them.
+- **SVG for every chart.** The draft mixed HTML bars and SVG. One way of drawing keeps Copy and Download pictures working.
+- **No build-time drawing for now.** SVG has to be laid out for a known width and text size. Pulse's budget pages already have the numbers in tables.
+- **AAA is a short list.** It names the rules that apply to charts.
+- **A stop rule.** The draft assumed we would finish.
