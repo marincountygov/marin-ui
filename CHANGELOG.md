@@ -1,6 +1,8 @@
 # MarinOS brand bundle changelog
 
-## Unreleased
+## 2.5.1 — 2026-12-15
+- A series name too wide for a chart's key wraps under itself, inside the chart. Why: at 320 px with 200% text, "FY 2024-25" ran past the chart's edge, so a copied picture would cut it.
+- A name under a column or line chart that reaches into the axis numbers starts below the lowest of them. Why: at 320 px with 200% text, "−$5M" touched "Salaries and Benefits".
 - Chart.js is gone: the master copy (`vendor/chart.min.js`, `vendor/CHART_LICENSE.md`), the Chart.js charts in `shared/app-shell.js` and their test page and stand-in. Every app but Marin Budget draws its charts with `marincharts.js`, through the App Shell; Budget, on hold, keeps its own copy. `scripts/check.sh` runs the shell's `audit-charts.py`, which fails if a chart library comes back. Why: step 5 of `plans/NATIVE-CHARTS-PLAN.md`.
 - Chart labels stay inside the chart when a reader widens letter and word spacing (WCAG 1.4.12): `marincharts.js` counts the page's spacing when it measures words, draws the chart again when the spacing changes, and gives bar names at least the width of their longest word, which cannot wrap. Why: in Marin Pulse, "Interdepartmental Charges" was cut off at the left edge with wider spacing.
 - Chart words stay whole on a narrow screen with large text: a long name breaks after a hyphen ("Lagunitas-" "Forest Knolls"), the unit line under bars wraps, and the numbers under bars stay inside the chart and never touch. Why: in Marin Census, at 320 px with 200% text, the unit line ("People per household, ± 90% margin of error") and "Lagunitas-Forest Knolls" were cut off.

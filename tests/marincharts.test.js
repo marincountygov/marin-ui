@@ -227,3 +227,24 @@ test("the unit is shown on the value axis", () => {
   assert.strictEqual(normalize({ ...spec("bars", ["A"], [1]), table: false }).table, false);
   assert.strictEqual(normalize(spec("bars", ["A"], [1])).table, true);
 });
+
+test("at 320 px with 200% text, a series name too wide for the legend wraps inside the chart", () => {
+  const fs = 32;
+  const measure = (text) => String(text).length * fs * 0.62; // a wide font, such as Verdana
+  const s = { kind: "columns", title: "T", labels: ["Salaries and Benefits", "Services"], series: ["FY 2024-25", "FY 2025-26"].map((name, i) => ({ name, values: [16 + i, 4 + i] })) };
+  const lay = layout(normalize(s), { width: 190, fontSize: fs, measure });
+  const words = lay.shapes.filter((shape) => shape.t === "text" && shape.a === "start");
+  assert.ok(words.every((one) => one.x + measure(one.text) <= lay.width + 0.5), `every legend word ends inside the chart: ${words.map((one) => one.text)}`);
+  assert.ok(texts(lay).includes("FY") && texts(lay).includes("2024-25"), "the name wraps, and no word is cut");
+  const keys = lay.shapes.filter((shape) => shape.t === "rect" && shape.i === undefined);
+  assert.ok(keys[1].y > keys[0].y + fs, "the next name starts below the wrapped one");
+});
+
+test("a name under the chart that reaches into the axis numbers sits below the lowest of them", () => {
+  const fs = 32;
+  const measure = (text) => String(text).length * fs * 0.62;
+  const lay = layout(normalize(spec("columns", ["Salaries and Benefits", "Services"], [16, -2])), { width: 190, fontSize: fs, measure });
+  const lowest = lay.shapes.filter((shape) => shape.t === "text" && shape.a === "end").sort((a, b) => b.y - a.y)[0];
+  const name = lay.shapes.find((shape) => shape.t === "text" && shape.text === "Salaries");
+  assert.ok(name.y - fs * 0.75 >= lowest.y + fs * 0.25, `"Salaries" (top ${name.y - fs * 0.75}) clears "${lowest.text}" (bottom ${lowest.y + fs * 0.25})`);
+});
