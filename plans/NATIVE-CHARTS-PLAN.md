@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-10 against the local copy of every repo.
 
-Status 2026-12-15: step 1 is built, on branch `native-charts` in marin-ui (2.5.0), marin-app-shell, marin-docs, marin-skills and marin-digital-standards. `charts.js` is just under 10 KB compressed, the target. It goes out in the next shared release; step 2 (the Mentions pilot) waits for that. The "before and after" measures and the hand tests with VoiceOver and NVDA are part of step 2.
+Status 2026-12-15: step 1 is built, on branch `native-charts` in marin-ui (2.5.0), marin-app-shell, marin-docs, marin-skills and marin-digital-standards. `charts.js` is 11.5 KB compressed, over the 10 KB target, because it now also has the result sentence, the Data table and the readout's position and change. It goes out in the next shared release; step 2 (the Mentions pilot) waits for that. The "before and after" measures and the hand tests with VoiceOver and NVDA are part of step 2.
 
 ## Goal
 
@@ -62,9 +62,11 @@ marinChart(element, {
   labels: ["Marin IJ", "Point Reyes Light"],
   series: [{ name: "Mentions", values: [120, 85] }],
   format: "number",
-  summary: "Top: Marin IJ with 120, of 2 shown."
+  unit: "Mentions"   // optional
 });
 ```
+
+There is no `summary`: the sentence under the title and the readout's words are made from the numbers by code, never by hand or AI.
 
 The data shape is the one `data-inline` already uses. Census adds `margins` and `texts` to a series for margin of error marks and value labels. A missing value is `null`, never zero.
 
@@ -159,9 +161,10 @@ Budget keeps its own older copy of the shell and Chart.js, so step 5 does not br
 
 1. Save pictures and numbers from the old charts.
 2. Switch to the shared component, and delete the app's own drawing code.
-3. Delete `vendor/chart.min.js`, `vendor/CHART_LICENSE.md` and the Chart.js line in `THIRD_PARTY_NOTICES.md`.
-4. Update the app's tests, `AGENTS.md` and docs that name Chart.js or look for a `canvas`.
-5. Search for `Chart.js`, `chart.min`, `window.Chart`, `getChart` and `data-chart-lib`. Nothing should be left.
+3. Remove `summary` from the app's chart data; the component writes the sentence from the numbers.
+4. Delete `vendor/chart.min.js`, `vendor/CHART_LICENSE.md` and the Chart.js line in `THIRD_PARTY_NOTICES.md`.
+5. Update the app's tests, `AGENTS.md` and docs that name Chart.js or look for a `canvas`.
+6. Search for `Chart.js`, `chart.min`, `window.Chart`, `getChart` and `data-chart-lib`. Nothing should be left.
 
 ## Rules that must change in step 1
 
