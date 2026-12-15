@@ -6,7 +6,7 @@
 // The App Shell loads this file when the first chart comes into view. The rules are "Charts" in docs/components.md.
 //
 //   marinChart(element, { title: "Top sources", kind: "bars", labels: ["Marin IJ", "Point Reyes Light"],
-//     series: [{ name: "Mentions", values: [120, 85] }], format: "number", summary: "Top: Marin IJ with 120, of 2 shown." })
+//     series: [{ name: "Mentions", values: [120, 85] }], format: "number" })
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else Object.assign(root, factory());
