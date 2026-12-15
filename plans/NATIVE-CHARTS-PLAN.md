@@ -1,10 +1,12 @@
-  # Native charts plan
+# Native charts plan
 
-Reviewed 2026-12-10 against the local copy of every repo. Nothing is built yet.
+Reviewed 2026-12-10 against the local copy of every repo.
+
+Status 2026-12-15: step 1 is built, on branch `native-charts` in marin-ui (2.5.0), marin-app-shell, marin-docs, marin-skills and marin-digital-standards. `marincharts.js` is 11.5 KB compressed, over the 10 KB target, because it now also has the result sentence, the Data table and the readout's position and change. It goes out in the next shared release; step 2 (the Mentions pilot) waits for that. The "before and after" measures and the hand tests with VoiceOver and NVDA are part of step 2.
 
 ## Goal
 
-Draw every MarinOS chart with our own small SVG code and stop shipping Chart.js. This is the first library to go in the wider work to carry less outside code (`marin-os/plans/DEPENDENCY-REDUCTION-PLAN.md`).
+Draw every MarinOS chart with our own small SVG code and stop shipping Chart.js. This is the first library to go in the wider work to carry less outside code (now `marin-budget/plans/DEPENDENCY-REDUCTION-PLAN.md`).
 
 ## The short version
 
@@ -39,7 +41,7 @@ The other repos have no charts.
 
 ### One file
 
-`marin-ui/shared/charts.js`, shipped by App Shell as `vendor/marinos/charts.js`, the way `card.js` is shared today.
+`marin-ui/shared/marincharts.js`, shipped by App Shell as `vendor/marinos/marincharts.js`, the way `card.js` is shared today.
 
 - It stays out of `marinos.js`, which every app loads, because most apps have no charts.
 - The shell loads it when the first chart comes into view, from its own folder. Pages no longer name a chart library.
@@ -60,9 +62,11 @@ marinChart(element, {
   labels: ["Marin IJ", "Point Reyes Light"],
   series: [{ name: "Mentions", values: [120, 85] }],
   format: "number",
-  summary: "Top: Marin IJ with 120, of 2 shown."
+  unit: "Mentions"   // optional
 });
 ```
+
+There is no `summary`: the sentence under the title and the readout's words are made from the numbers by code, never by hand or AI.
 
 The data shape is the one `data-inline` already uses. Census adds `margins` and `texts` to a series for margin of error marks and value labels. A missing value is `null`, never zero.
 
@@ -132,7 +136,7 @@ Measure before and after on the pilot: kilobytes loaded, time to draw on a slowe
 
 | Step | Work | Repos | Estimate |
 |---|---|---|---|
-| 1 | Build `charts.js`, the example page and the tests. Pick series colors that pass. Update the chart rules (below). Delete the unused copy in Docs | marin-ui, marin-app-shell, marin-docs, marin-skills | 1 day |
+| 1 | Build `marincharts.js`, the example page and the tests. Pick series colors that pass. Update the chart rules (below). Delete the unused copy in Docs | marin-ui, marin-app-shell, marin-docs, marin-skills | 1 day |
 | | The new code goes out in a shared release | | |
 | 2 | Pilot: Mentions Stats. Measure and test by hand | marin-mentions | Half a day |
 | | **Decision: go on, fix, or stop** | | |
@@ -148,7 +152,7 @@ Budget keeps its own older copy of the shell and Chart.js, so step 5 does not br
 ### Go on after the pilot only if
 
 - Every label, value and order matches the old charts.
-- `charts.js` is 15 KB compressed or less. The target is 10 KB.
+- `marincharts.js` is 15 KB compressed or less. The target is 10 KB.
 - Charts draw as fast as before, or faster, and Lighthouse scores do not drop.
 - The accessibility table above passes, including the hand tests.
 - The shared file is one that someone new could read and change.
@@ -157,9 +161,10 @@ Budget keeps its own older copy of the shell and Chart.js, so step 5 does not br
 
 1. Save pictures and numbers from the old charts.
 2. Switch to the shared component, and delete the app's own drawing code.
-3. Delete `vendor/chart.min.js`, `vendor/CHART_LICENSE.md` and the Chart.js line in `THIRD_PARTY_NOTICES.md`.
-4. Update the app's tests, `AGENTS.md` and docs that name Chart.js or look for a `canvas`.
-5. Search for `Chart.js`, `chart.min`, `window.Chart`, `getChart` and `data-chart-lib`. Nothing should be left.
+3. Remove `summary` from the app's chart data; the component writes the sentence from the numbers.
+4. Delete `vendor/chart.min.js`, `vendor/CHART_LICENSE.md` and the Chart.js line in `THIRD_PARTY_NOTICES.md`.
+5. Update the app's tests, `AGENTS.md` and docs that name Chart.js or look for a `canvas`.
+6. Search for `Chart.js`, `chart.min`, `window.Chart`, `getChart` and `data-chart-lib`. Nothing should be left.
 
 ## Rules that must change in step 1
 
@@ -179,7 +184,7 @@ Until an app moves, its Chart.js charts are still correct. The rules must say so
 ## Done when
 
 - No active repo ships Chart.js, apart from Budget while it is on hold.
-- Every chart in the moved apps comes from `charts.js`.
+- Every chart in the moved apps comes from `marincharts.js`.
 - Every moved chart shows the same numbers as before.
 - The audit runs in each app's checks.
 - This plan is deleted, and what people need to know is in `docs/components.md`.

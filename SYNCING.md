@@ -48,7 +48,7 @@ vendor/fonts/open-sans/OFL.txt
 
 Fonts remain local application assets even though the shell CSS references them. Do not replace them with runtime CDN or remote font requests.
 
-Keep product-specific libraries such as `vendor/chart.min.js` or its license file only when the application uses them. These are app-owned dependencies and are not part of the shared shell bundle.
+Keep product-specific libraries (a map library, a spreadsheet reader) and their license files only when the application uses them. These are app-owned dependencies and are not part of the shared shell bundle. Charts are not one of them: they come from the shell's `marincharts.js`. An app that still has `vendor/chart.min.js` keeps it only until it moves to the shared charts (`plans/NATIVE-CHARTS-PLAN.md`).
 
 ## Loading order
 

@@ -186,6 +186,13 @@ const PAIRS = [
   ["score ring: good", "var(--app-score-good)", "var(--app-surface)", GRAPHIC, true],
   ["score ring: needs improvement", "var(--app-score-needs-improvement)", "var(--app-surface)", GRAPHIC, true],
   ["score ring: poor", "var(--app-score-poor)", "var(--app-surface)", GRAPHIC, true],
+  // Charts (shared/marincharts.js): every series is 3:1 on a card and the soft page; the words in a chart are 7:1 (AAA).
+  ...[1, 2, 3, 4, 5, 6].flatMap((n) => [
+    [`chart series ${n} on card`, `var(--app-chart-${n})`, "var(--app-surface)", GRAPHIC],
+    [`chart series ${n} on soft page`, `var(--app-chart-${n})`, "var(--app-bg-soft)", GRAPHIC],
+  ]),
+  ["chart words on card", "var(--app-text)", "var(--app-surface)", AAA_TEXT],
+  ["chart axis words on card", "var(--app-muted)", "var(--app-surface)", AAA_TEXT],
 ];
 
 let failures = 0;
@@ -216,6 +223,21 @@ const ownTints = css.split("\n").filter((line) => /color-mix\(in srgb,\s*var\(--
 if (ownTints.length) {
   failures += ownTints.length;
   console.log(`\nA rule mixes its own accent tint; use var(--app-tint) or var(--app-tint-soft):\n${ownTints.map((l) => `  ${l.trim()}`).join("\n")}`);
+}
+
+// Chart series are County palette colors (marin-digital-standards/brand/color.md), or the dark-mode accent, in both themes.
+const PALETTE = ["--marin-black", "--marin-gold", "--marin-blue", "--marin-dark-gray", "--marin-light-gray", "--marin-green", "--marin-brown", "--marin-red"]
+  .map((name) => resolve(`var(${name})`, light).join());
+for (const [themeName, theme] of [["light", light], ["dark", dark]]) {
+  for (let n = 1; n <= 6; n += 1) {
+    if (!(`--app-chart-${n}` in theme)) continue;
+    const color = resolve(`var(--app-chart-${n})`, theme).join();
+    const allowed = themeName === "dark" ? [...PALETTE, resolve("var(--app-accent)", dark).join()] : PALETTE;
+    if (!allowed.includes(color)) {
+      failures++;
+      console.log(`FAIL  chart series ${n} (${themeName}) is not a County palette color: rgb(${color})`);
+    }
+  }
 }
 
 if (advisories) console.log(`\n${advisories} advisory pair(s) below their minimum (reported, not failing).`);

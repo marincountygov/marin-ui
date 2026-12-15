@@ -49,6 +49,7 @@ python3 "$ROOT_DIR/scripts/check-link-icons.py"
 if command -v node >/dev/null 2>&1; then
   node "$ROOT_DIR/scripts/check-contrast.js"
   node --test "$ROOT_DIR/tests/card.test.js" > /dev/null
+  node --test "$ROOT_DIR/tests/marincharts.test.js" > /dev/null
 fi
 bash "$ROOT_DIR/scripts/check-consumer.sh" "$ROOT_DIR"
 
@@ -61,6 +62,7 @@ if [[ "$RUN_BROWSER" == 1 ]]; then
   python3 "$ROOT_DIR/tests/browser_tabs.py"
   python3 "$ROOT_DIR/tests/browser_home.py"
   python3 "$ROOT_DIR/tests/browser_cards.py"
+  python3 "$ROOT_DIR/tests/browser_charts.py"
 else
   printf 'SKIP: Browser tests not requested; run with --browser to include them.\n'
 fi
