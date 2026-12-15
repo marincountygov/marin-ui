@@ -4,7 +4,7 @@ Reviewed 2026-12-10 against the local copy of every repo.
 
 Status 2026-12-15: step 1 is built and merged, and ships in App Shell 3.12.0 with Marin UI 2.5.0 (`marincharts.js`, 11.5 KB compressed, over the 10 KB target because of the result sentence, the Data table and the readout's position and change). Every app but Marin Budget is moving to 3.12.0. Step 2, the Mentions pilot, is next once those merge. The "before and after" measures and the hand tests with VoiceOver and NVDA are part of step 2.
 
-Step 2, 2026-12-15: the Mentions pilot is built and waiting to merge (marin-mentions `native-charts`), with Mentions taken off the Chart.js entry in `approved-dependencies.json` (marin-digital-standards `mentions-native-charts`, merged after Mentions). The measures pass (below). The hand tests with VoiceOver, NVDA and a phone are not done yet, so the decision to go on waits for them. The shell's own comment on `data-inline` still names `summary`; it is fixed in Marin UI's `marincharts.js` and goes out in the next shared release.
+Step 2, 2026-12-15: the Mentions pilot is built and waiting to merge (marin-mentions `native-charts`), with Mentions taken off the Chart.js entry in `approved-dependencies.json` (marin-digital-standards `mentions-native-charts`, merged after Mentions). The measures pass (below). The hand tests with VoiceOver, NVDA and a phone are not done yet, so the decision to go on waits for them. The old `summary` example is gone from Marin UI's `marincharts.js` and the shell's `marinos.js` (marin-app-shell `chart-space-note`), with a new `audit-actions.py` rule that every chart has Copy, Download and Fullscreen; both go out in the next shared release.
 
 ## Goal
 
@@ -176,16 +176,17 @@ Measured on one fixed copy of the test data, old (main) and new side by side, th
 | Keyboard: one tab stop a chart, thick outline, not hidden, Escape closes the readout | | Yes | Yes |
 | VoiceOver with Safari, NVDA, a phone | | Not done | Waiting |
 
-What changed in Mentions: the six canvases became empty elements that `marinChart` draws into; the app's own chart theme, sizing, summaries and color-scheme redraw were deleted; the page's Copy on Stats takes each chart's title, its made sentence and `picture()`; Chart.js, its license and notice were removed. Learned: an element `marinChart` draws into is empty until the code loads, so the app holds its space with a `min-height` on `:empty` (now in `docs/components.md` and the marinos-optimization skill). Pulse's `[data-chart]` cards should get the same in step 3.
+What changed in Mentions: the six canvases became empty elements that `marinChart` draws into; the app's own chart theme, sizing, summaries and color-scheme redraw were deleted; the page's Copy on Stats takes each chart's title, its made sentence and `picture()`; each chart's buttons moved under its heading and gained Fullscreen; Chart.js, its license and notice were removed. Learned: an element `marinChart` draws into is empty until the code loads, so the app holds its space with a `min-height` on `:empty` (now in `docs/components.md` and the marinos-optimization skill). Pulse's `[data-chart]` cards should get the same in step 3.
 
 ### In each app
 
 1. Save pictures and numbers from the old charts.
 2. Switch to the shared component, and delete the app's own drawing code.
 3. Remove `summary` from the app's chart data; the component writes the sentence from the numbers.
-4. Delete `vendor/chart.min.js`, `vendor/CHART_LICENSE.md` and the Chart.js line in `THIRD_PARTY_NOTICES.md`.
-5. Update the app's tests, `AGENTS.md` and docs that name Chart.js or look for a `canvas`.
-6. Search for `Chart.js`, `chart.min`, `window.Chart`, `getChart` and `data-chart-lib`. Nothing should be left.
+4. Give every chart the full chart buttons, as on `charts.html`: `<marin-actions context="chart">` right under the chart's heading, with no `actions` list and with `expand` on its card, so it has Copy, Download and Fullscreen. Replace any button of the app's own (Links' PNG Download). The shell's `audit-actions.py` lists a chart that leaves one out, from the next shared release; Census must fix its report charts when it takes that release.
+5. Delete `vendor/chart.min.js`, `vendor/CHART_LICENSE.md` and the Chart.js line in `THIRD_PARTY_NOTICES.md`.
+6. Update the app's tests, `AGENTS.md` and docs that name Chart.js or look for a `canvas`.
+7. Search for `Chart.js`, `chart.min`, `window.Chart`, `getChart` and `data-chart-lib`. Nothing should be left.
 
 ## Rules that must change in step 1
 
