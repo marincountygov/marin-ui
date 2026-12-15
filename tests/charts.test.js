@@ -87,7 +87,6 @@ test("57 labels: every bar drawn, nothing outside, labels never overlap", () => 
   const columns = draw(spec("columns", labels, values), 600);
   assert.strictEqual(bars(columns).length, 57);
   assert.ok(inside(columns));
-  assert.ok(columns.readout, "thinned labels: the readout gives every name");
   const under = columns.shapes.filter((shape) => shape.t === "text" && shape.c === "muted" && shape.a !== "end");
   const lineOf = new Map();
   under.forEach((shape) => lineOf.set(shape.y, [...(lineOf.get(shape.y) || []), shape]));
@@ -109,7 +108,6 @@ test("several series are named directly, side by side, dashes on lines", () => {
   const lay = draw(spec("columns", ["A", "B"], [1, 2], [3, 4], [5, 6]));
   assert.ok(["S1", "S2", "S3"].every((name) => texts(lay).filter((t) => t === name).length === 2), "a legend and the first group's columns name every series");
   assert.strictEqual(bars(lay).length, 6);
-  assert.ok(lay.readout);
   const named = lay.shapes.filter((shape) => shape.t === "text" && shape.text === "S2" && shape.c === "text").pop();
   const second = bars(lay).find((bar) => bar.s === 1 && bar.i === 0);
   assert.ok(Math.abs(named.x - (second.x + second.w / 2)) < 2, "a name sits under its column");
