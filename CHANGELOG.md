@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## Unreleased
+- Chart labels stay inside the chart when a reader widens letter and word spacing (WCAG 1.4.12): `marincharts.js` counts the page's spacing when it measures words, draws the chart again when the spacing changes, and gives bar names at least the width of their longest word, which cannot wrap. Why: in Marin Pulse, "Interdepartmental Charges" was cut off at the left edge with wider spacing.
+
 ## 2.5.0 — 2026-12-15
 - Charts are drawn by our own small file, `shared/marincharts.js`, as SVG, with no outside library. It draws lines, bars and columns, with margin of error marks and value labels, and the App Shell loads it when the first chart is shown. Why: Chart.js is 71 KB compressed, and the apps need only lines and bars.
 - Each chart has a sentence under its title that says the result, and a closed "Data table" under it that sorts by any column and opens for printing (`data-table="none"` leaves it out). Code writes the sentence from the numbers on every redraw; there is no `summary` option, so no sentence is written by hand or by AI. Why: a visible sentence and table help everyone read the numbers, not only screen reader users, and a written sentence goes stale when the data changes.
