@@ -91,6 +91,17 @@ test("57 labels: every bar drawn, nothing outside, labels never overlap", () => 
   const lineOf = new Map();
   under.forEach((shape) => lineOf.set(shape.y, [...(lineOf.get(shape.y) || []), shape]));
   lineOf.forEach((line) => line.sort((a, b) => a.x - b.x).forEach((shape, i) => i && assert.ok(shape.x - line[i - 1].x >= 8, "labels apart")));
+  // Measured by their words, not their anchors: the first and last are pulled inside the chart, and must not touch.
+  const apart = (lay, fs) => {
+    const span = (shape) => { const w = shape.text.length * fs * 0.58; const left = shape.a === "start" ? shape.x : shape.a === "end" ? shape.x - w : shape.x - w / 2; return [left, left + w]; };
+    const rows = new Map();
+    lay.shapes.filter((shape) => shape.t === "text" && shape.c === "muted" && shape.y > lay.height - fs * 4).forEach((shape) => rows.set(shape.y, [...(rows.get(shape.y) || []), span(shape)]));
+    return [...rows.values()].every((row) => row.sort((a, b) => a[0] - b[0]).every((one, i) => !i || one[0] >= row[i - 1][1]));
+  };
+  assert.ok(apart(columns, 14), "labels never overlap");
+  const budget = Array.from({ length: 57 }, (_, i) => `Budget unit ${i + 1}`);
+  const tight = layout(normalize(spec("columns", budget, budget.map((_, i) => i + 1))), { width: 190, fontSize: 28 });
+  assert.ok(apart(tight, 28) && inside(tight), "320 px at 200% text: still apart");
   const horizontal = draw(spec("bars", labels, values), 600);
   assert.strictEqual(bars(horizontal).length, 57);
   assert.ok(texts(horizontal).filter((t) => t.startsWith("Department")).length >= 57);
