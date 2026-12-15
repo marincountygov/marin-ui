@@ -655,10 +655,6 @@ panel.append(marinScoreGauge(96, { large: true })); // stacked, bigger
 
 Bands follow Lighthouse: good 90-100, needs improvement 50-89, poor 0-49. Color is never the only signal: the number and band word are always printed, and the ring is `aria-hidden` with "Accessibility score 96 out of 100: Good" in visually hidden text. Don't show a gauge for a failed scan or a missing score, and don't describe a score as WCAG conformance; it is automated testing only. `[data-accessibility-scores]` sections already use this for an app's own score.
 
-## Charts on Chart.js, until an app moves
-
-Draw new charts with `marinChart` or `[data-chart]` (see "Charts"). An app that still draws its own Chart.js charts keeps them correct until it moves: `role="img"` and an `aria-label` of the title and the real result, recomputed on every redraw; `Chart.defaults.color` and `borderColor` read from the page, and rebuilt when the color scheme changes; `.resize()` when a hidden chart is first shown; a visually hidden table of the same numbers, inside a `visually-hidden` `<div>`; and a PNG drawn on the card's background with the title above. Use the `--app-chart-1` to `--app-chart-6` colors, not the older list. Chart.js is not offered to new apps.
-
 ## Long lists: Show more
 
 A list that can run past about 100 items draws the first batch and a **Show more** button, never every item at once. A page of every item made 168,000 elements in Marin Mentions and 28,000 in Marin Jobs: the browser froze for seconds on a phone and PageSpeed could not score the page. Three apps had each written their own button, with different words.
@@ -696,7 +692,7 @@ A page that is still large after this draws its list in batches (see "Long lists
 
 ## Libraries load when they are used
 
-A library that only one feature needs (a spreadsheet reader, a sample-data generator, a map, a zip tool) is fetched when the feature is used: when an Excel file is chosen, when the Map tab opens, when a Synthetic action is picked. Fetch it with a script element, once, and say plainly if it did not load. Marin Magic did this and went from 89 to 100 on a phone, and Anonymizer from 98 to 100. A library that only one tab or view uses (Chart.js on a Stats view, a report builder) is fetched when that view first opens, and files that need each other load in order. On a slow connection, every file fetched with the page delays the data file. Marin Mentions moved Chart.js and its three report files out of the page, 95 KB in all: the first card painted at 1.0 seconds instead of 1.65 on a slow phone, and the full list arrived half a second sooner. A library the first screen needs is `defer`red; a script in the head with no `defer` blocks the page, and `vendor/marinos/audit-a11y.py` (App Shell 2.12.3 and later) notes it.
+A library that only one feature needs (a spreadsheet reader, a sample-data generator, a map, a zip tool) is fetched when the feature is used: when an Excel file is chosen, when the Map tab opens, when a Synthetic action is picked. Fetch it with a script element, once, and say plainly if it did not load. Marin Magic did this and went from 89 to 100 on a phone, and Anonymizer from 98 to 100. A library that only one tab or view uses (a report builder) is fetched when that view first opens, and files that need each other load in order. On a slow connection, every file fetched with the page delays the data file. Marin Mentions moved its chart library (since replaced by the shell's charts) and its three report files out of the page, 95 KB in all: the first card painted at 1.0 seconds instead of 1.65 on a slow phone, and the full list arrived half a second sooner. A library the first screen needs is `defer`red; a script in the head with no `defer` blocks the page, and `vendor/marinos/audit-a11y.py` (App Shell 2.12.3 and later) notes it.
 
 ## Record list
 
@@ -757,7 +753,7 @@ A key-number tile is a card: its number is the title (1.25rem, bold, the link) a
 
 **Every chart comes from the shared component, and no app draws its own.** `marincharts.js` draws it as SVG, with no outside library. It ships in the App Shell beside `marinos.js` (`vendor/marinos/marincharts.js`; the source is Marin UI's `shared/marincharts.js`), and the shell loads it when the first chart is shown, so a page with no chart never fetches it. Marin UI's `charts.html` shows every kind.
 
-A chart that still names `data-chart-lib` is drawn with the page's own copy of Chart.js, as before. That is still correct until its app moves (`marin-ui/plans/NATIVE-CHARTS-PLAN.md`). When it moves, remove `data-chart-lib`, the app's own drawing code, `vendor/chart.min.js`, `vendor/CHART_LICENSE.md` and the Chart.js line in `THIRD_PARTY_NOTICES.md` in the same change.
+**No app carries a chart library**, and Marin UI holds no copy of one. The shell no longer reads `data-chart-lib`: a chart that names it is drawn by `marincharts.js` and shows a warning to remove it. The shell's `audit-charts.py`, in each app's `scripts/check.sh`, fails when a chart library's file, license, package or notice comes back, or a page loads one (see "Charts" in `marin-app-shell/docs/components.md`). Marin Budget, on hold, keeps its older shell and its copy of Chart.js until it moves.
 
 ### In HTML: `[data-chart]`
 
@@ -787,8 +783,7 @@ A chart that still names `data-chart-lib` is drawn with the page's own copy of C
 | `data-hide-empty` | Hide a chart drawn from records when there is nothing to draw, instead of saying so. Use it for a teaser chart above a list that already says it is empty. |
 | `data-inline` | Instead of `data-src`: the id of a `<script type="application/json">` in the page that holds the amounts (below). Nothing is fetched but `marincharts.js`. |
 | `data-kind="columns"` or `"bars"` | With `data-inline`: vertical columns, or horizontal bars. Both start at zero. |
-| `data-kind="pie"`, `data-stacked` | Chart.js only, with `data-chart-lib`, until Marin Budget moves (step 6 of the plan). |
-| `data-chart-lib` | Going away. The address of `chart.min.js`: the chart is drawn with Chart.js instead. |
+| `data-kind="pie"`, `data-stacked` | Not drawn yet: the chart shows its empty words and a warning. They come with Marin Budget's move (step 6 of `plans/NATIVE-CHARTS-PLAN.md`). |
 
 **Amounts the page already holds** (a budget) are drawn from a block in the page, so the chart and the table beside it come from the same figures:
 

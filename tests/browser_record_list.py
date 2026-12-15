@@ -104,35 +104,11 @@ def main():
         require(groups[2][2] == "1 engagement — Mar 2, 2026", f"one record, one date: {groups[2][2]}")
         require(page.inner_text("#list-groups [data-record-list-status]") == "", "a group list shows no plain count")
 
-        # Numbers counted from the records, and charts drawn from them.
+        # Numbers counted from the records.
         page.goto(base + "#counted")
-        page.wait_for_function("window.__charts && window.__charts.length >= 6")
+        page.wait_for_selector("#counted-numbers .mm-stats-kpi")
         counted = page.eval_on_selector_all("#counted-numbers .mm-stats-kpi", "els => els.map(e => e.innerText.replace(/\\s+/g, ' ').trim())")
         require(counted == ["Engagements 2", "Planned 1", "Places 2"], f"counted numbers: {counted}")
-        charts = {c["id"]: c["config"] for c in page.evaluate("window.__charts")}
-        line = charts["chart-line"]
-        require(line["type"] == "line" and line["data"]["labels"] == ["Apr 2026", "May 2026"] and line["data"]["datasets"][0]["data"] == [1, 1], f"line by month: {line['data']}")
-        bar = charts["chart-bar"]
-        require(bar["type"] == "bar" and bar["options"]["indexAxis"] == "y" and bar["data"]["labels"][0] == "Community Development Agency" and bar["data"]["datasets"][0]["data"][0] == 2 and len(bar["data"]["labels"]) == 2, f"bar top 2: {bar['data']}")
-        daily = charts["chart-daily"]
-        require(daily["data"]["labels"] == ["Oct 1", "Oct 2", "Oct 3"] and daily["data"]["datasets"][0]["data"] == [2, 0, 5], f"summed by day, quiet days kept: {daily['data']}")
-        require(page.get_attribute("#chart-line canvas", "aria-label").startswith("Events over time. 2 total"), "chart has a text summary")
-        require("chart-small" not in charts, "no chart when the numbers are withheld")
-        # Charts of amounts the page holds: columns, stacked columns and bars, with dollar labels and a summary.
-        cols = charts["chart-columns"]
-        require(cols["type"] == "bar" and cols["options"]["indexAxis"] == "x" and len(cols["data"]["datasets"]) == 2 and cols["data"]["datasets"][1]["data"] == [17890809, 4911771], f"columns: {cols['data']}")
-        require(cols["options"]["plugins"]["legend"]["display"] is True and not cols["options"]["scales"]["y"]["stacked"] and cols["options"]["scales"]["y"]["beginAtZero"] is True, "legend for two series, zero baseline, not stacked")
-        stacked = charts["chart-stacked"]
-        require(stacked["options"]["scales"]["x"]["stacked"] and stacked["options"]["scales"]["y"]["stacked"], "stacked")
-        pie = charts["chart-pie"]
-        require(pie["type"] == "pie" and pie["data"]["labels"] == ["Planning", "Building", "Housing"] and pie["data"]["datasets"][0]["data"] == [6000000, 3000000, 1000000], f"pie slices, largest first, no empty slice: {pie['data']}")
-        require(page.get_attribute("#chart-pie canvas", "aria-label") == "Shares. Planning is the largest share, 60% of $10,000,000.", "pie text summary")
-        require(page.evaluate("(() => { const c = window.__charts.find((x) => x.id === 'chart-pie'); return c.config.options.plugins.tooltip.callbacks.label({ label: 'Housing', parsed: 1000000 }) + ' | ' + c.config.options.plugins.legend.labels.generateLabels({ data: c.config.data }).map((l) => l.text).join(' | '); })()") == "Housing: $1,000,000 (10%) | Planning, 60% | Building, 30% | Housing, 10%", "pie tooltip and legend shares")
-        bars = charts["chart-bars"]
-        require(bars["options"]["indexAxis"] == "y" and bars["options"]["plugins"]["legend"]["display"] is False, "horizontal, no legend for one series")
-        require(page.get_attribute("#chart-columns canvas", "aria-label") == "By type. Salaries and Benefits is the largest at $17,890,809.", "summary from the page")
-        require(page.get_attribute("#chart-bars canvas", "aria-label") == "By division. Largest: Planning at $9,000,000, of 2 shown.", "generated summary in dollars")
-        require(page.evaluate("(() => { const c = window.__charts.find((x) => x.id === 'chart-columns'); return c.config.options.scales.y.ticks.callback(17890809) + ' ' + c.config.options.scales.y.ticks.callback(250000) + ' ' + c.config.options.plugins.tooltip.callbacks.label({ dataset: { label: 'A' }, parsed: { y: -1500 } }); })()") == "$17.9M $250K A: −$1,500", "dollar axis and tooltip")
 
         # A list of counted items: numeric sort, words after a value, and the withheld message.
         page.goto(base + "#items")

@@ -60,22 +60,6 @@
       <div id="counted-numbers" data-key-numbers data-app-name="Reach" data-src="record-list.json" data-records="records"
            data-match="agencies" data-value="Community Development Agency"
            data-compute='[["count","Engagements"],["count","Planned","status","Planned"],["unique","Places","place.address.locality"]]'></div>
-      <div id="chart-line" data-chart data-app-name="Reach" data-src="record-list.json" data-records="records" data-chart-lib="chart-stub.js" data-match="agencies" data-value="Community Development Agency"
-           data-chart-title="Events over time" data-kind="line" data-date="date" data-bucket="month"></div>
-      <div id="chart-bar" data-chart data-app-name="Reach" data-src="record-list.json" data-records="records" data-chart-lib="chart-stub.js" data-match="agencies" data-value="Community Development Agency"
-           data-chart-title="By agency" data-kind="bar" data-group="agencies" data-top="2"></div>
-      <div id="chart-daily" data-chart data-app-name="Links" data-src="daily.json" data-records="data" data-chart-lib="chart-stub.js"
-           data-chart-title="Visits over time" data-kind="line" data-date="date" data-sum="redirects"></div>
-      <div id="chart-small" data-chart data-app-name="Links" data-src="key-numbers-hidden.json" data-records="data" data-chart-lib="chart-stub.js"
-           data-chart-title="Visits over time" data-kind="line" data-date="date" data-hidden-path="meta.suppressed"></div>
-      <!-- Amounts the page already holds: no fetch, only Chart.js. -->
-      <script type="application/json" id="spec-types">{"labels":["Salaries and Benefits","Services and Supplies"],"series":[{"name":"FY 2025-26","values":[16125624,4611103]},{"name":"FY 2026-27","values":[17890809,4911771]}],"format":"currency","summary":"Salaries and Benefits is the largest at $17,890,809."}</script>
-      <script type="application/json" id="spec-one">{"labels":["Planning","Building"],"series":[{"name":"FY 2026-27","values":[9000000,3000000]}],"format":"currency"}</script>
-      <div id="chart-columns" data-chart data-inline="spec-types" data-chart-lib="chart-stub.js" data-chart-title="By type" data-kind="columns"></div>
-      <div id="chart-stacked" data-chart data-inline="spec-types" data-chart-lib="chart-stub.js" data-chart-title="Stacked" data-kind="columns" data-stacked></div>
-      <div id="chart-pie" data-chart data-inline="spec-pie-data" data-chart-lib="chart-stub.js" data-chart-title="Shares" data-kind="pie"></div>
-      <script type="application/json" id="spec-pie-data">{"labels":["Planning","Building","Housing","None"],"series":[{"name":"FY 2026-27","values":[6000000,3000000,1000000,0]}],"format":"currency"}</script>
-      <div id="chart-bars" data-chart data-inline="spec-one" data-chart-lib="chart-stub.js" data-chart-title="By division" data-kind="bars"></div>
     </section>
 
     <section id="items" data-tab-section="items">
