@@ -755,7 +755,7 @@ A key-number tile is a card: its number is the title (1.25rem, bold, the link) a
 
 ## Charts
 
-**Every chart comes from the shared component, and no app draws its own.** `charts.js` draws it as SVG, with no outside library. It ships in the App Shell beside `marinos.js` (`vendor/marinos/charts.js`; the source is Marin UI's `shared/charts.js`), and the shell loads it when the first chart is shown, so a page with no chart never fetches it. Marin UI's `charts.html` shows every kind.
+**Every chart comes from the shared component, and no app draws its own.** `marincharts.js` draws it as SVG, with no outside library. It ships in the App Shell beside `marinos.js` (`vendor/marinos/marincharts.js`; the source is Marin UI's `shared/marincharts.js`), and the shell loads it when the first chart is shown, so a page with no chart never fetches it. Marin UI's `charts.html` shows every kind.
 
 A chart that still names `data-chart-lib` is drawn with the page's own copy of Chart.js, as before. That is still correct until its app moves (`marin-ui/plans/NATIVE-CHARTS-PLAN.md`). When it moves, remove `data-chart-lib`, the app's own drawing code, `vendor/chart.min.js`, `vendor/CHART_LICENSE.md` and the Chart.js line in `THIRD_PARTY_NOTICES.md` in the same change.
 
@@ -785,7 +785,7 @@ A chart that still names `data-chart-lib` is drawn with the page's own copy of C
 | `data-table="none"` | Leave out the Data table under the chart. Only when the same numbers are in a table right beside it. |
 | `data-empty-text` | Words for a chart with nothing to draw. |
 | `data-hide-empty` | Hide a chart drawn from records when there is nothing to draw, instead of saying so. Use it for a teaser chart above a list that already says it is empty. |
-| `data-inline` | Instead of `data-src`: the id of a `<script type="application/json">` in the page that holds the amounts (below). Nothing is fetched but `charts.js`. |
+| `data-inline` | Instead of `data-src`: the id of a `<script type="application/json">` in the page that holds the amounts (below). Nothing is fetched but `marincharts.js`. |
 | `data-kind="columns"` or `"bars"` | With `data-inline`: vertical columns, or horizontal bars. Both start at zero. |
 | `data-kind="pie"`, `data-stacked` | Chart.js only, with `data-chart-lib`, until Marin Budget moves (step 6 of the plan). |
 | `data-chart-lib` | Going away. The address of `chart.min.js`: the chart is drawn with Chart.js instead. |
@@ -837,7 +837,7 @@ A series may also have `margins` (a margin of error for each value, drawn as a l
 - **Safe.** Data reaches the page only as text (`textContent`, never `innerHTML`); the chart works under a policy of `script-src 'self'; style-src 'self'`.
 - **No animation**, no zoom or pan, and no other kinds (area, donut, scatter).
 
-Tested by Marin UI's `tests/charts.test.js` (the layout: zero, missing, negative, all the same, one value, very large, 57 labels, long names, several series, narrow, the made sentence, the readout's position and change, the unit) and the App Shell's `tests/browser_charts.py` (values, the sentence, the Data table's sort and print, keyboard, pointer, every Copy and Download format, 320 px at 200% text, dark mode, high contrast, redraw after hidden, a strict content security policy, axe-core).
+Tested by Marin UI's `tests/marincharts.test.js` (the layout: zero, missing, negative, all the same, one value, very large, 57 labels, long names, several series, narrow, the made sentence, the readout's position and change, the unit) and the App Shell's `tests/browser_charts.py` (values, the sentence, the Data table's sort and print, keyboard, pointer, every Copy and Download format, 320 px at 200% text, dark mode, high contrast, redraw after hidden, a strict content security policy, axe-core).
 
 ## Tabs
 

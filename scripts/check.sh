@@ -49,7 +49,7 @@ python3 "$ROOT_DIR/scripts/check-link-icons.py"
 if command -v node >/dev/null 2>&1; then
   node "$ROOT_DIR/scripts/check-contrast.js"
   node --test "$ROOT_DIR/tests/card.test.js" > /dev/null
-  node --test "$ROOT_DIR/tests/charts.test.js" > /dev/null
+  node --test "$ROOT_DIR/tests/marincharts.test.js" > /dev/null
 fi
 bash "$ROOT_DIR/scripts/check-consumer.sh" "$ROOT_DIR"
 

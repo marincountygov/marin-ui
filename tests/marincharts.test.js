@@ -1,7 +1,7 @@
-// Tests of the chart layout in shared/charts.js.  Run: node --test tests/charts.test.js
+// Tests of the chart layout in shared/marincharts.js.  Run: node --test tests/marincharts.test.js
 const test = require("node:test");
 const assert = require("node:assert");
-const { normalize, layout, ticks, wrap, rows, formatValue, summarize, describe } = require("../shared/charts.js");
+const { normalize, layout, ticks, wrap, rows, formatValue, summarize, describe } = require("../shared/marincharts.js");
 
 const spec = (kind, labels, ...series) => ({ kind, title: "T", labels, series: series.map((values, i) => ({ name: `S${i + 1}`, values })) });
 const draw = (s, width = 600) => layout(normalize(s), { width, fontSize: 14 });
