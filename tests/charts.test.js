@@ -1,7 +1,7 @@
 // Tests of the chart layout in shared/charts.js.  Run: node --test tests/charts.test.js
 const test = require("node:test");
 const assert = require("node:assert");
-const { normalize, layout, ticks, wrap, rows, formatValue } = require("../shared/charts.js");
+const { normalize, layout, ticks, wrap, rows, formatValue, summarize, describe } = require("../shared/charts.js");
 
 const spec = (kind, labels, ...series) => ({ kind, title: "T", labels, series: series.map((values, i) => ({ name: `S${i + 1}`, values })) });
 const draw = (s, width = 600) => layout(normalize(s), { width, fontSize: 14 });
@@ -153,7 +153,12 @@ test("more than the limit: the first ones, and says so", () => {
 test("the summary states the result", () => {
   assert.strictEqual(normalize(spec("bars", ["Marin IJ", "Light"], [120, 85])).summary, "Largest: Marin IJ at 120, of 2 shown.");
   assert.strictEqual(normalize(spec("line", ["Dec 1", "Dec 2"], [3, 9])).summary, "12 total, peaking at 9 on Dec 2.");
-  assert.strictEqual(normalize({ ...spec("bars", ["A"], [1]), summary: "Given." }).summary, "Given.");
+  assert.strictEqual(normalize({ ...spec("bars", ["A"], [1]), summary: "Written by hand." }).summary, "Largest: A at 1, of 1 shown.", "the sentence is always made from the numbers");
+  assert.strictEqual(normalize(spec("columns", ["A", "B"], [1, 2], [3, null])).summary, "S1 totals 3; S2 totals 3.");
+  const pct = spec("bars", ["San Rafael", "Novato"], [52.4, 61.2]);
+  pct.series[0].texts = ["52.4%", "61.2%"];
+  assert.strictEqual(summarize(normalize(pct)), "Largest: Novato at 61.2%, of 2 shown.", "a value's own words are used");
+  assert.strictEqual(normalize({ ...spec("bars", ["A"], [219132962]), format: "currency" }).summary, "Largest: A at $219,132,962, of 1 shown.", "whole amounts, not short ones");
 });
 
 test("rows hold the data as written, for CSV and JSON", () => {
@@ -175,4 +180,28 @@ test("narrow (320 px at 200% text): bars put names above, nothing outside", () =
   const tall = layout(normalize({ ...spec("columns", ["A", "B", "C"], [17890809, 4911771, -120000]), format: "currency" }), { width: 190, fontSize: 28 });
   const axis = tall.shapes.filter((shape) => shape.t === "text" && shape.a === "end" && shape.c === "muted").map((shape) => shape.y).sort((a, b) => a - b);
   axis.forEach((y, i) => i && assert.ok(y - axis[i - 1] >= 28 * 1.3, `axis numbers apart at 200% text: ${axis}`));
+});
+
+test("the readout says where it is and, on a line, the change from the label before", () => {
+  const line = normalize(spec("line", ["Nov 1", "Nov 2", "Nov 3", "Nov 4"], [10, 14, 14, null], [5, 3, null, 2]));
+  assert.deepStrictEqual(describe(line, 0), { label: "Nov 1", position: "1 of 4", lines: ["S1: 10", "S2: 5"] });
+  assert.deepStrictEqual(describe(line, 1).lines, ["S1: 14, up 4 from Nov 1", "S2: 3, down 2 from Nov 1"]);
+  assert.deepStrictEqual(describe(line, 2).lines, ["S1: 14, same as Nov 2", "S2: No data"]);
+  assert.deepStrictEqual(describe(line, 3).lines, ["S1: No data", "S2: 2"], "no change without both values");
+  const money = normalize({ ...spec("line", ["FY 1", "FY 2"], [1000000, 1250000.5]), format: "currency" });
+  assert.deepStrictEqual(describe(money, 1).lines, ["$1,250,001, up $250,001 from FY 1"]);
+  const columns = normalize(spec("columns", ["A", "B"], [1, 2]));
+  assert.deepStrictEqual(describe(columns, 1), { label: "B", position: "2 of 2", lines: ["2"] }, "columns: position, no change");
+});
+
+test("the unit is shown on the value axis", () => {
+  const unit = "Mentions per day";
+  for (const kind of ["line", "columns", "bars"]) {
+    const lay = draw({ ...spec(kind, ["A", "B"], [1, 2]), unit });
+    assert.ok(texts(lay).includes(unit), `${kind} shows its unit`);
+    assert.ok(inside(lay));
+  }
+  assert.ok(!texts(draw(spec("bars", ["A"], [1]))).includes(""), "no empty unit");
+  assert.strictEqual(normalize({ ...spec("bars", ["A"], [1]), table: false }).table, false);
+  assert.strictEqual(normalize(spec("bars", ["A"], [1])).table, true);
 });

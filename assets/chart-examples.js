@@ -7,6 +7,7 @@ const examples = {
     title: "Mentions over time",
     kind: "line",
     axis: "Day",
+    unit: "Mentions per day",
     labels: days,
     series: [{ name: "News", values: wave(14, 6, 0) }, { name: "Social", values: wave(9, 5, 2) }],
   },
@@ -21,9 +22,9 @@ const examples = {
     title: "Homes owned, with margins of error",
     kind: "bars",
     axis: "Place",
+    unit: "Percent of homes",
     labels: ["San Rafael", "Novato", "Mill Valley", "Sausalito"],
     series: [{ name: "Owners", values: [52.4, 61.2, 70.8, 44.1], margins: [2.1, 2.6, 3.4, 5.2], texts: ["52.4%", "61.2%", "70.8%", "44.1%"] }],
-    summary: "Mill Valley has the most homes owned, 70.8%.",
   },
   many: {
     title: "Budget units, 57 columns",
