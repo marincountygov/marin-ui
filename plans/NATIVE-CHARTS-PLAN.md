@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-10 against the local copy of every repo.
 
-Status 2026-12-15: step 1 is built, on branch `native-charts` in marin-ui (2.5.0), marin-app-shell, marin-docs, marin-skills and marin-digital-standards. `marincharts.js` is 11.5 KB compressed, over the 10 KB target, because it now also has the result sentence, the Data table and the readout's position and change. It goes out in the next shared release; step 2 (the Mentions pilot) waits for that. The "before and after" measures and the hand tests with VoiceOver and NVDA are part of step 2.
+Status 2026-12-15: step 1 is built and merged, and ships in App Shell 3.12.0 with Marin UI 2.5.0 (`marincharts.js`, 11.5 KB compressed, over the 10 KB target because of the result sentence, the Data table and the readout's position and change). Every app but Marin Budget is moving to 3.12.0. Step 2, the Mentions pilot, is next once those merge. The "before and after" measures and the hand tests with VoiceOver and NVDA are part of step 2.
 
 ## Goal
 
