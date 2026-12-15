@@ -113,6 +113,19 @@ test("long names wrap and are never cut off", () => {
   assert.strictEqual(texts(lay).filter((t) => name.includes(t)).join(" "), name);
   assert.ok(inside(lay));
   assert.deepStrictEqual(wrap("Supercalifragilistic word", 20, (t) => t.length * 8), ["Supercalifragilistic", "word"]);
+  assert.deepStrictEqual(wrap("Lagunitas-Forest Knolls", 80, (t) => t.length * 8), ["Lagunitas-", "Forest", "Knolls"], "a long word breaks after its hyphen");
+  assert.deepStrictEqual(wrap("Lagunitas-Forest", 200, (t) => t.length * 8), ["Lagunitas-Forest"], "a word that fits keeps its hyphen in place");
+});
+
+test("at 320 px with 200% text, the unit wraps and the axis numbers never touch", () => {
+  const unit = "People per household, ± 90% margin of error";
+  const lay = layout(normalize({ ...spec("bars", ["Lagunitas-Forest Knolls", "Novato"], [2.61, 2.58]), unit }), { width: 225, fontSize: 32 });
+  const measure = (t) => String(t).length * 32 * 0.58;
+  const words = lay.shapes.filter((shape) => shape.t === "text");
+  assert.ok(words.every((one) => one.a !== "middle" || (one.x - measure(one.text) / 2 >= -0.5 && one.x + measure(one.text) / 2 <= lay.width + 0.5)), "centered words stay inside");
+  assert.strictEqual(texts(lay).filter((t) => /[a-z]/.test(t) && unit.includes(t)).join(" "), unit, "every word of the unit is drawn");
+  const numbers = words.filter((shape) => /^\d+$/.test(shape.text) && shape.a === "middle");
+  numbers.slice(1).forEach((one, i) => assert.ok(one.x - measure(one.text) / 2 > numbers[i].x + measure(numbers[i].text) / 2, `${numbers[i].text} and ${one.text} do not touch`));
 });
 
 test("several series are named directly, side by side, dashes on lines", () => {

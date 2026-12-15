@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Chart labels stay inside the chart when a reader widens letter and word spacing (WCAG 1.4.12): `marincharts.js` counts the page's spacing when it measures words, draws the chart again when the spacing changes, and gives bar names at least the width of their longest word, which cannot wrap. Why: in Marin Pulse, "Interdepartmental Charges" was cut off at the left edge with wider spacing.
+- Chart words stay whole on a narrow screen with large text: a long name breaks after a hyphen ("Lagunitas-" "Forest Knolls"), the unit line under bars wraps, and the numbers under bars stay inside the chart and never touch. Why: in Marin Census, at 320 px with 200% text, the unit line ("People per household, ± 90% margin of error") and "Lagunitas-Forest Knolls" were cut off.
 
 ## 2.5.0 — 2026-12-15
 - Charts are drawn by our own small file, `shared/marincharts.js`, as SVG, with no outside library. It draws lines, bars and columns, with margin of error marks and value labels, and the App Shell loads it when the first chart is shown. Why: Chart.js is 71 KB compressed, and the apps need only lines and bars.
