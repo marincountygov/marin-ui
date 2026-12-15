@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Charts | Marin UI | Marin County</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23000'/%3E%3Cg fill='none' stroke='%23e5b53b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' transform='translate(9,9) scale(1.25)'%3E%3Crect width='7' height='7' x='3' y='3' rx='1'/%3E%3Crect width='7' height='7' x='14' y='3' rx='1'/%3E%3Crect width='7' height='7' x='14' y='14' rx='1'/%3E%3Crect width='7' height='7' x='3' y='14' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+    <meta
+      name="description"
+      content="See every kind of shared chart, with its buttons, in light and dark"
+    >
+    <link rel="stylesheet" href="vendor/marinos/marinos.css">
+    <link rel="stylesheet" href="assets/app.css">
+    <script src="vendor/marinos/marinos.js" defer></script>
+    <script src="assets/chart-examples.js" defer></script>
+  </head>
+  <body>
+    <marin-os-banner></marin-os-banner>
+
+    <marin-app-header
+      app-name="Marin UI"
+      app-description="Use shared styles and parts in MarinOS apps"
+    >
+      <template data-icon>
+        <svg viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+      </template>
+      <template data-navigation>
+        <a href="index.html#overview">Overview</a>
+        <a href="index.html#components">Components</a>
+        <a href="index.html#forms">Forms</a>
+        <a href="index.html#data">Data</a>
+        <a href="charts.html" aria-current="page">Charts</a>
+        <a href="index.html#about">About</a>
+      </template>
+    </marin-app-header>
+
+    <main id="main" class="container app-main">
+      <marin-actions context="page"></marin-actions>
+
+      <section id="lines" class="demo-section" aria-labelledby="lines-heading">
+        <h2 id="lines-heading">Lines</h2>
+        <div class="demo-grid">
+          <section class="app-card chart-block" id="line-two" aria-labelledby="line-two-heading">
+            <h3 id="line-two-heading">Mentions over time</h3>
+            <marin-actions context="chart" for="#line-two" expand="#line-two" file-name="mentions-over-time"></marin-actions>
+            <div data-example="line-two"></div>
+          </section>
+          <section class="app-card chart-block" id="line-gap" aria-labelledby="line-gap-heading">
+            <h3 id="line-gap-heading">Visits, with days missing</h3>
+            <marin-actions context="chart" for="#line-gap" expand="#line-gap" file-name="visits"></marin-actions>
+            <div data-example="line-gap"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="bars" class="demo-section" aria-labelledby="bars-heading">
+        <h2 id="bars-heading">Bars</h2>
+        <div class="demo-grid">
+          <div class="chart-block" id="ranked-block">
+            <marin-actions context="chart" for="#ranked-block" expand="#ranked-block" file-name="top-sources"></marin-actions>
+            <script type="application/json" id="ranked-data">{"format": "number", "labels": ["Marin Independent Journal", "Point Reyes Light", "Pacific Sun", "Patch", "San Francisco Chronicle"], "series": [{"name": "Mentions", "values": [120, 85, 41, 22, 7]}]}</script>
+            <div data-chart data-inline="ranked-data" data-chart-title="Top sources" data-kind="bars" data-axis="Source"></div>
+          </div>
+          <section class="app-card chart-block" id="margins" aria-labelledby="margins-heading">
+            <h3 id="margins-heading">Homes owned, with margins of error</h3>
+            <marin-actions context="chart" for="#margins" expand="#margins" file-name="homes-owned"></marin-actions>
+            <div data-example="margins"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="columns" class="demo-section" aria-labelledby="columns-heading">
+        <h2 id="columns-heading">Columns</h2>
+        <div class="chart-block" id="types-block">
+          <marin-actions context="chart" for="#types-block" expand="#types-block" file-name="expenditure-by-type"></marin-actions>
+          <script type="application/json" id="types-data">{"format": "currency", "labels": ["Salaries and Benefits", "Services and Supplies", "Transfers out"], "series": [{"name": "FY 2024-25", "values": [15210400, 4402190, -310000]}, {"name": "FY 2025-26", "values": [16125624, 4611103, -250000]}, {"name": "FY 2026-27", "values": [17890809, 4911771, -120000]}], "summary": "Salaries and Benefits is the largest, at $17,890,809 in FY 2026-27."}</script>
+          <div data-chart data-inline="types-data" data-chart-title="Expenditure by type" data-kind="columns" data-axis="Type"></div>
+        </div>
+        <section class="app-card chart-block" id="many" aria-labelledby="many-heading">
+          <h3 id="many-heading">Budget units, 57 columns</h3>
+          <marin-actions context="chart" for="#many" expand="#many" file-name="budget-units"></marin-actions>
+          <div data-example="many"></div>
+        </section>
+      </section>
+    </main>
+
+    <marin-app-footer app-name="Marin UI"></marin-app-footer>
+  </body>
+</html>

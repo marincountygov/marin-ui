@@ -1,5 +1,10 @@
 # MarinOS brand bundle changelog
 
+## 2.5.0 — 2026-12-15
+- Charts are drawn by our own small file, `shared/charts.js`, as SVG, with no outside library. It draws lines, bars and columns, with margin of error marks and value labels, and the App Shell loads it when the first chart is shown. Why: Chart.js is 71 KB compressed, and the apps need only lines and bars.
+- Each chart has a hidden table of its numbers, refilled on every redraw. Lines, and charts with several series or hidden values, have a readout that works with a mouse, a tap and the arrow keys; Escape closes it, and the chart is one tab stop.
+- Chart series colors are `--app-chart-1` to `--app-chart-6`, each 3:1 or more on a card in light and dark. Why: three of the old colors were under 3:1 in light mode (orange 2.25, light blue 2.31, light gray 2.85), and dark gray was 2.29 on dark cards. Series also differ by more than color: dashes on lines and stripes on every second series of bars.
+- A chart example page, `charts.html`, shows every kind, and `tests/charts.test.js` tests the layout.
 ## 2.4.2 — 2026-12-11
 - A long path or name in `code` wraps. Why: at 320 pixels wide with 200% text, a path in the App Shell's home page was wider than the screen, so the page scrolled sideways.
 - The color list on this repo's home page fits a narrow screen. Why: its columns were at least 11 rem, wider than a 320-pixel screen with 200% text.

@@ -2,7 +2,7 @@
 
 ## Architecture
 
-This is the shared MarinOS design system: CSS tokens and components (`shared/app-brand.css`) and generic behaviors (`shared/app-shell.js`). Apps do not copy it directly. The path is `marin-ui` -> `marin-app-shell` -> app (see `SYNCING.md`): the shell imports a reviewed `marin-ui` release into its own pinned `vendor/marin-ui/`, and apps install a shell release with the shell's installer. `BRAND_VERSION` is the release number of this repository. Which version the shell has pinned is in the shell's `MARIN_UI_VERSION`.
+This is the shared MarinOS design system: CSS tokens and components (`shared/app-brand.css`), generic behaviors (`shared/app-shell.js`), the card (`shared/card.js`) and the charts (`shared/charts.js`, tested by `tests/charts.test.js` and `tests/browser_charts.py` on `charts.html`). Apps do not copy it directly. The path is `marin-ui` -> `marin-app-shell` -> app (see `SYNCING.md`): the shell imports a reviewed `marin-ui` release into its own pinned `vendor/marin-ui/`, and apps install a shell release with the shell's installer. `BRAND_VERSION` is the release number of this repository. Which version the shell has pinned is in the shell's `MARIN_UI_VERSION`.
 
 ## Before making changes
 

@@ -186,6 +186,13 @@ const PAIRS = [
   ["score ring: good", "var(--app-score-good)", "var(--app-surface)", GRAPHIC, true],
   ["score ring: needs improvement", "var(--app-score-needs-improvement)", "var(--app-surface)", GRAPHIC, true],
   ["score ring: poor", "var(--app-score-poor)", "var(--app-surface)", GRAPHIC, true],
+  // Charts (shared/charts.js): every series is 3:1 on a card and the soft page; the words in a chart are 7:1 (AAA).
+  ...[1, 2, 3, 4, 5, 6].flatMap((n) => [
+    [`chart series ${n} on card`, `var(--app-chart-${n})`, "var(--app-surface)", GRAPHIC],
+    [`chart series ${n} on soft page`, `var(--app-chart-${n})`, "var(--app-bg-soft)", GRAPHIC],
+  ]),
+  ["chart words on card", "var(--app-text)", "var(--app-surface)", AAA_TEXT],
+  ["chart axis words on card", "var(--app-muted)", "var(--app-surface)", AAA_TEXT],
 ];
 
 let failures = 0;

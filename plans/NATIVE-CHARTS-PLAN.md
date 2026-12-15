@@ -1,10 +1,12 @@
-  # Native charts plan
+# Native charts plan
 
-Reviewed 2026-12-10 against the local copy of every repo. Nothing is built yet.
+Reviewed 2026-12-10 against the local copy of every repo.
+
+Status 2026-12-15: step 1 is built, on branch `native-charts` in marin-ui (2.5.0), marin-app-shell, marin-docs, marin-skills and marin-digital-standards. `charts.js` is just under 10 KB compressed, the target. It goes out in the next shared release; step 2 (the Mentions pilot) waits for that. The "before and after" measures and the hand tests with VoiceOver and NVDA are part of step 2.
 
 ## Goal
 
-Draw every MarinOS chart with our own small SVG code and stop shipping Chart.js. This is the first library to go in the wider work to carry less outside code (`marin-os/plans/DEPENDENCY-REDUCTION-PLAN.md`).
+Draw every MarinOS chart with our own small SVG code and stop shipping Chart.js. This is the first library to go in the wider work to carry less outside code (now `marin-budget/plans/DEPENDENCY-REDUCTION-PLAN.md`).
 
 ## The short version
 
