@@ -105,14 +105,30 @@ test("long names wrap and are never cut off", () => {
   assert.deepStrictEqual(wrap("Supercalifragilistic word", 20, (t) => t.length * 8), ["Supercalifragilistic", "word"]);
 });
 
-test("several series: a legend, side by side, dashes on lines", () => {
+test("several series are named directly, side by side, dashes on lines", () => {
   const lay = draw(spec("columns", ["A", "B"], [1, 2], [3, 4], [5, 6]));
-  assert.ok(["S1", "S2", "S3"].every((name) => texts(lay).includes(name)), "legend names every series");
+  assert.ok(["S1", "S2", "S3"].every((name) => texts(lay).filter((t) => t === name).length === 2), "a legend and the first group's columns name every series");
   assert.strictEqual(bars(lay).length, 6);
   assert.ok(lay.readout);
-  const line = draw(spec("line", ["A", "B"], [1, 2], [3, 4]));
-  const dashes = line.shapes.filter((shape) => shape.t === "path" && shape.d.length === 2 && shape.w).map((shape) => shape.dash);
+  const named = lay.shapes.filter((shape) => shape.t === "text" && shape.text === "S2" && shape.c === "text").pop();
+  const second = bars(lay).find((bar) => bar.s === 1 && bar.i === 0);
+  assert.ok(Math.abs(named.x - (second.x + second.w / 2)) < 2, "a name sits under its column");
+  const line = draw(spec("line", ["A", "B", "C"], [1, 2, 9], [3, 4, 2]));
+  const dashes = line.shapes.filter((shape) => shape.t === "path" && shape.w === 2.5).map((shape) => shape.dash);
   assert.strictEqual(new Set(dashes).size, 2, "each line has its own dash");
+  const ends = line.shapes.filter((shape) => shape.t === "text" && ["S1", "S2"].includes(shape.text));
+  assert.strictEqual(ends.length, 2, "each line is named once, at its end, with no legend");
+  assert.ok(ends[0].y < ends[1].y, "the higher line's name is higher");
+  assert.ok(inside(line));
+  const horizontal = draw(spec("bars", ["A", "B"], [1, 2], [3, 4]));
+  assert.ok(texts(horizontal).includes("S1: 1") && texts(horizontal).includes("S2: 3") && texts(horizontal).includes("4"), "the first row of bars names its series");
+  const narrow = layout(normalize({ ...spec("line", ["A", "B"], [1, 2], [3, 4]), series: [{ name: "A very long series name indeed", values: [1, 2] }, { name: "Another long series name", values: [3, 4] }] }), { width: 300, fontSize: 14 });
+  assert.ok(narrow.shapes.some((shape) => shape.t === "text" && shape.text.startsWith("A very")) && inside(narrow), "no room at the end: a legend instead");
+});
+
+test("no texture fills: every bar is one solid series color", () => {
+  const lay = draw(spec("columns", ["A", "B"], [1, 2], [3, 4]));
+  assert.ok(bars(lay).every((bar) => Object.keys(bar).every((key) => ["t", "x", "y", "w", "h", "s", "i"].includes(key))));
 });
 
 test("margins of error and value labels (Census)", () => {
@@ -156,4 +172,7 @@ test("narrow (320 px at 200% text): bars put names above, nothing outside", () =
   assert.ok(inside(lay));
   const line = layout(normalize(spec("line", Array.from({ length: 30 }, (_, i) => `Dec ${i + 1}`), Array.from({ length: 30 }, (_, i) => i))), { width: 280, fontSize: 28 });
   assert.ok(inside(line));
+  const tall = layout(normalize({ ...spec("columns", ["A", "B", "C"], [17890809, 4911771, -120000]), format: "currency" }), { width: 190, fontSize: 28 });
+  const axis = tall.shapes.filter((shape) => shape.t === "text" && shape.a === "end" && shape.c === "muted").map((shape) => shape.y).sort((a, b) => a - b);
+  axis.forEach((y, i) => i && assert.ok(y - axis[i - 1] >= 28 * 1.3, `axis numbers apart at 200% text: ${axis}`));
 });

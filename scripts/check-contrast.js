@@ -225,6 +225,21 @@ if (ownTints.length) {
   console.log(`\nA rule mixes its own accent tint; use var(--app-tint) or var(--app-tint-soft):\n${ownTints.map((l) => `  ${l.trim()}`).join("\n")}`);
 }
 
+// Chart series are County palette colors (marin-digital-standards/brand/color.md), or the dark-mode accent, in both themes.
+const PALETTE = ["--marin-black", "--marin-gold", "--marin-blue", "--marin-dark-gray", "--marin-light-gray", "--marin-green", "--marin-brown", "--marin-red"]
+  .map((name) => resolve(`var(${name})`, light).join());
+for (const [themeName, theme] of [["light", light], ["dark", dark]]) {
+  for (let n = 1; n <= 6; n += 1) {
+    if (!(`--app-chart-${n}` in theme)) continue;
+    const color = resolve(`var(--app-chart-${n})`, theme).join();
+    const allowed = themeName === "dark" ? [...PALETTE, resolve("var(--app-accent)", dark).join()] : PALETTE;
+    if (!allowed.includes(color)) {
+      failures++;
+      console.log(`FAIL  chart series ${n} (${themeName}) is not a County palette color: rgb(${color})`);
+    }
+  }
+}
+
 if (advisories) console.log(`\n${advisories} advisory pair(s) below their minimum (reported, not failing).`);
 console.log(failures ? `\n${failures} pair(s) below their minimum.` : "\nAll required pairs meet their minimum in both themes.");
 process.exit(failures ? 1 : 0);
