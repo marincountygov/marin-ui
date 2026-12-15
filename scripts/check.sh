@@ -41,6 +41,14 @@ python3 "$ROOT_DIR/vendor/marinos/audit-links.py" "$ROOT_DIR" --fail
 # Every action and sort button comes from <marin-actions>, <marin-sort> and marinSortTable (App Shell 2.23.0); it must list nothing.
 python3 "$ROOT_DIR/vendor/marinos/audit-actions.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/vendor/marinos/audit-descriptions.py" "$ROOT_DIR" --fail
+# No chart library: the shell draws every chart. The installed copy once the shell ships it, the shell next to this repo until then.
+if [[ -f "$ROOT_DIR/vendor/marinos/audit-charts.py" ]]; then
+  python3 "$ROOT_DIR/vendor/marinos/audit-charts.py" "$ROOT_DIR" --fail
+elif [[ -f "$ROOT_DIR/../marin-app-shell/scripts/audit-charts.py" ]]; then
+  python3 "$ROOT_DIR/../marin-app-shell/scripts/audit-charts.py" "$ROOT_DIR" --fail
+else
+  printf 'SKIP: marin-app-shell is not next to this repo; chart libraries were not checked.\n' >&2
+fi
 python3 "$ROOT_DIR/scripts/check-filters.py"
 python3 "$ROOT_DIR/scripts/check-home.py"
 python3 "$ROOT_DIR/scripts/check-cards.py"
