@@ -353,7 +353,7 @@ A search that looks through the text of documents (not only their names) shows, 
 - Only text that is already on a public page is in a text file, and only for documents that are listed.
 
 **Highlighting on arrival.**
-- When a result is pressed, the words go to `sessionStorage` under `marin-search-hit` (`{ path, terms, at }`); nothing is added to the address, so shared links stay clean and a result that leaves one app for another (the MarinOS home page to Marin Docs, which share an origin) still carries the words.
+- When a result is pressed, the words go to `sessionStorage` under `marin-search-hit` (`{ path, terms, at }`) when the page it opens is on the same domain; nothing is added to the address, so shared links stay clean. A result on another domain (MarinOS apps can live on any domain), which cannot read this one's storage, carries the words after `#` (`#marin-search=…`, after the section when there is one), and the shell takes them out of the address as soon as that page loads (App Shell 3.14.0).
 - The page that opens reads them once, if the path matches and they are under two minutes old, wraps each word that starts with a term in `mark.search-hit` inside the page's content (not the navigation, the actions or the pager), and scrolls to the first mark, or stays at the section the address names. Escape clears the marks; reloading shows none.
 - Style (in `app-brand.css`, so every app has it): `mark.search-hit` is a tint of the accent on the surface with the normal text color (the pair is checked for contrast in both themes), `.search-snippet` is a muted block line. Do not use the browser's default yellow `mark`.
 
