@@ -1,5 +1,11 @@
 # MarinOS brand bundle changelog
 
+## 2.5.2 — 2026-12-16
+- `shared/app-shell.js` no longer has its own MarinOS menu refresh, status badge, Accessibility score loader or local-server link rewriting. The App Shell does all four, and reads MarinOS addresses from the catalog (App Shell 3.14.0). Why: these copies wrote MarinOS addresses by hand, no app loads this file, and the score loader still read an old address.
+- Link context counts the page's own host, `marincounty.gov` and `localhost` as this site; the App Shell adds every MarinOS domain in the catalog.
+- The schemas' `$id` is their address on GitHub. Why: the old one named a MarinOS address where Marin UI is not published.
+- `docs/components.md`: a link to another app names it with `data-marin-site` (App Shell 3.15.0).
+
 ## 2.5.1 — 2026-12-15
 - A series name too wide for a chart's key wraps under itself, inside the chart. Why: at 320 px with 200% text, "FY 2024-25" ran past the chart's edge, so a copied picture would cut it.
 - A name under a column or line chart that reaches into the axis numbers starts below the lowest of them. Why: at 320 px with 200% text, "−$5M" touched "Salaries and Benefits".

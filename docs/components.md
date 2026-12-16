@@ -362,8 +362,10 @@ A search that looks through the text of documents (not only their names) shows, 
 A link that opens another MarinOS app on the same subject (an agency in Marin Budget, a monitor in Marin Mentions) is a bordered box like the feedback link, with the destination app's own icon (the `icon` of its `marin-os/catalog.json` entry) and the words "{subject} on {app name}": *Community Development Agency on Marin Budget*. It sits at the end of the tab or section that shows the app's data, never on a Dashboard (a Dashboard section links to its tab).
 
 ```html
-<p><a class="app-out-link" href="https://marincountygov.github.io/marin-budget/…"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg><span>Community Development Agency on Marin Budget</span></a></p>
+<p><a class="app-out-link" href="../marin-budget/…" data-marin-site="marin-budget"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg><span>Community Development Agency on Marin Budget</span></a></p>
 ```
+
+Name the app with `data-marin-site` and give a relative `href`; the App Shell points the link at the app's address in the MarinOS catalog (App Shell 3.15.0). Never type another app's web address.
 
 ## Cards
 
@@ -565,7 +567,7 @@ A link says what it does before anyone uses it: call, text, email, open a file (
 | Outside site | any other host | `external-link`, after | hidden "(external site)" |
 | New tab | `target="_blank"` | `external-link`, after | hidden "(opens in a new tab)" |
 
-- **This site** is the page's own host, `marincountygov.github.io` (every MarinOS app), `marincounty.gov` and its subdomains, and `localhost`. Links to them get no outside-site icon.
+- **This site** is the page's own host, every MarinOS site's domain in the catalog (the App Shell reads them from `marin-os/catalog.json`), `marincounty.gov` and its subdomains, and `localhost`. Links to them get no outside-site icon.
 - **Outside links open in the same tab.** The shell removes `target="_blank"` from them. Only feeds and maps keep a new tab, and they say so. A new tab gets `rel="noopener noreferrer"`; an outside link gets `rel="external"`.
 - **File type and size are visible link text,** so everyone sees them: "Adopted budget (PDF, 4.2 MB)". The type is left out when the link text already names it ("Download the CSV"). The size shows only when the data has it: put it on the link as `data-link-size`, in bytes (`4404019`) or as words (`4 MB`). Nothing measures files. A file link gets its MIME `type` when it has none.
 - **The icon is decoration:** `aria-hidden="true"`, `focusable="false"`, 1em, the link's own color (hover, dark mode, forced colors). It is kept on one line with the word beside it, and hidden in print. The exception is an email address too long for the line: it wraps, so a narrow screen never scrolls sideways.
@@ -701,7 +703,7 @@ A `[data-record-list]` element loads a JSON file and draws the records that matc
 ```html
 <section id="reach" data-tab-section="reach" hidden>
   <div data-record-list data-app-name="Reach" data-noun="engagements"
-       data-src="https://marincountygov.github.io/marin-reach/data/engagements.json" data-records="records"
+       data-src="https://reach.example.gov/data/engagements.json" data-records="records"
        data-match="agencies" data-value="Community Development Agency"
        data-title="eventName" data-meta="date,location" data-card-status="status" data-text="project" data-sort="date"></div>
 </section>

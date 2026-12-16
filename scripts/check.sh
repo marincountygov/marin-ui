@@ -43,6 +43,8 @@ python3 "$ROOT_DIR/vendor/marinos/audit-actions.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/vendor/marinos/audit-descriptions.py" "$ROOT_DIR" --fail
 # No chart library: the shell draws every chart (App Shell 3.13.0).
 python3 "$ROOT_DIR/vendor/marinos/audit-charts.py" "$ROOT_DIR" --fail
+# Every MarinOS address comes from the catalog (App Shell 3.14.0); this lists one written by hand and must list nothing.
+python3 "$ROOT_DIR/vendor/marinos/audit-hosts.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/scripts/check-filters.py"
 python3 "$ROOT_DIR/scripts/check-home.py"
 python3 "$ROOT_DIR/scripts/check-cards.py"
