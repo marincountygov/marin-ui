@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Marin App Shell",
-  "shellVersion": "3.15.0",
-  "marinUiVersion": "2.5.1",
+  "shellVersion": "3.17.0",
+  "marinUiVersion": "2.6.1",
   "installPath": "vendor/marinos",
   "fontPathContract": [
     "../fonts/Jost-wght.ttf",
@@ -377,7 +377,7 @@
   "files": {
     "README.md": {
       "bytes": 1606,
-      "sha256": "69602370e5c63ba62370d011f1a8146119dfce3f50437c09614138b70f59994c"
+      "sha256": "a9607e04741ed6345efb4fe36ba972a11dc4e9b1edf9df79f288306b27c6bd80"
     },
     "audit-a11y.py": {
       "bytes": 7416,
@@ -431,6 +431,10 @@
       "bytes": 9083,
       "sha256": "06b6f13b4a05027744e14fdf4c25000cd5cb14bfdeae8767836f7243a068b8cb"
     },
+    "audit-pwa.py": {
+      "bytes": 6320,
+      "sha256": "62b9265703496c52e8f0ca4b9aceb6d74d640b1fc2b263ab1c4e6ebae6ffe8b4"
+    },
     "audit-results.py": {
       "bytes": 3632,
       "sha256": "d1a312eb2c46d9d74426449c4a9a7f796f03286ca9449da8f0c05a74b19753a1"
@@ -449,7 +453,11 @@
     },
     "brand-source.json": {
       "bytes": 16980,
-      "sha256": "203ffe30be873145d954b943625c58053455008cbfea2565a9a85b93d924f3a6"
+      "sha256": "23fd99b0d205fbe530df28f13741241edf88a6917a6a7ade75a5e23bd734416a"
+    },
+    "browser-pwa.py": {
+      "bytes": 14486,
+      "sha256": "c3e0a82cebf22a081ea976a83c5f32665a54a61d105c6315eae7e5fe44c81b1b"
     },
     "build-home.py": {
       "bytes": 5201,
@@ -460,20 +468,20 @@
       "sha256": "dd12b63e19b395e5a42ec894e1d6581d2bd071f0f24826be44965ec80c8dd84a"
     },
     "card.schema.json": {
-      "bytes": 5532,
-      "sha256": "1ccc7ab62707a4b4bffb19a865a000f95d07b633d0ba316c823cc56c66d8a917"
+      "bytes": 5543,
+      "sha256": "f49bfa6a7efe92d93b02a57bac43208b018fa18369996e8fa73563c0b5d0c718"
     },
     "description.js": {
       "bytes": 2743,
       "sha256": "96bd03e63206cba8c3f045fe76a852831f7424574819070c4323d4ba71946e1d"
     },
     "filter-panel.schema.json": {
-      "bytes": 16075,
-      "sha256": "e0d536d03ec220ee7bf670aafc0d07204411fd587f8f9511afe7115430cf1b62"
+      "bytes": 16086,
+      "sha256": "8a4d47f283c2f44b8c5b589bdf5583055ac56ef17a8b51c09d8c72a8b3fcc67d"
     },
     "home.schema.json": {
-      "bytes": 2772,
-      "sha256": "bec67a72779c68ce3e8eac80f09beb06691d11f387d5f069fa0ca1e014baae8e"
+      "bytes": 2783,
+      "sha256": "9cf639b4abc5baa7b16f8352cc3d0ebcc7e55a25cd28dc3efb34c3fece547a5e"
     },
     "icons/lucide/LICENSE": {
       "bytes": 3208,
@@ -767,21 +775,37 @@
       "bytes": 4216,
       "sha256": "01cd5ffb3a528c219a86e49a814c6c53bd8a69b9a3c305dd237074ba1c811af7"
     },
+    "marin_errors.py": {
+      "bytes": 385,
+      "sha256": "5948f8e2b83ee8d4ff6341804687549c57653dd06aa9b1d7d43c504e01a028d6"
+    },
+    "marin_manifest.py": {
+      "bytes": 9728,
+      "sha256": "68401fa42568231172dee940b6d899c461d0a10ce105e86ce49b842186949e07"
+    },
+    "marin_pwa.py": {
+      "bytes": 21960,
+      "sha256": "341c05172cb66b904baa01ceb64ca514d1060ff183800f0d4bb1e1e881bfdf23"
+    },
     "marincharts.js": {
       "bytes": 39142,
       "sha256": "f8f0fe2b93d58373733ace02c2706054e691201e63946cbe91ada3bb990f575a"
     },
     "marinos.css": {
-      "bytes": 171350,
-      "sha256": "5a34314101ecec6aa3f2ba887f539ef5323074453c8b0b095264f6d525439dd9"
+      "bytes": 174911,
+      "sha256": "cfc0b60dee980af937943eea65911f794c7b3811859b6d2e5bafddf5039af58e"
     },
     "marinos.js": {
-      "bytes": 352608,
-      "sha256": "4fdc30b987fd7cf1387a0999f8ba2f55c30190d2ba40f784be9f3945a63aee78"
+      "bytes": 361099,
+      "sha256": "fa3c8f00ff80634cbad9f9a761ae7dfee8768011f20d3efadc4ac04b0edb6c75"
+    },
+    "pwa-worker.js": {
+      "bytes": 5452,
+      "sha256": "0bb745ab9a334006f4a47bd28f8a505bf9145d229f458f333bdabc3a9bb3ed4d"
     },
     "search-sources.schema.json": {
-      "bytes": 1748,
-      "sha256": "a4451c9aab7f8c6c9ea63d7eb56a2f39fe54f58f43f54bb16adb2ac18dd04f56"
+      "bytes": 1759,
+      "sha256": "3489f7b0aa9c6dff1a97c10a08f8b79f874d0ec66e080e11e5498aeff78c03aa"
     },
     "sites.json": {
       "bytes": 2577,
