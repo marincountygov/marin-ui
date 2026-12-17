@@ -925,11 +925,11 @@ The sections of the document being read are not in this navigation. They stay in
                 "items": [ { "label": "PMR 1: Purpose & Authority", "href": "pmr-1.html", "current": false } ] } ] }
 ```
 
-The build reads the order and the groups from the data it already uses (a guide's `groups`, the `hasPart` order of a manual, the department of a procedure) and writes the markup, so there is nothing to keep in step and no script on the page.
+The build reads the order and the groups from the data it already uses (a guide's `groups`, the `hasPart` order of a manual, the department of a procedure) and writes the markup, so there is nothing to keep in step. The navigation needs no script; the only script is the phone button below.
 
 **Markup.** `<aside class="doc-nav" aria-label="…">`. A group is a `<div>` with an `<h2>`, or, in a long set (the 29 regulations), a `<details>` with a `<summary>` that is open only for the group holding the current document. Do not remove the `details` behavior with script; it works without JavaScript.
 
-**Layout.** Three columns on a wide screen: navigation 14rem, content, "On this page" 15.5rem, with the navigation sticky and scrolling inside its column when it is taller than the screen. Under 850px the navigation sits above the content in a bordered box. A view that needs the full width (a flow chart) hides both side columns.
+**Layout.** Three columns on a wide screen: navigation 14rem, content, "On this page" 15.5rem, with the navigation sticky and scrolling inside its column when it is taller than the screen. Under 850px the navigation sits above the content in a bordered box. On a phone (720px and under) the box starts closed, like "On this page": a full-width button at its top (`.toc__toggle doc-nav__toggle`, `aria-expanded`, `aria-controls` on the groups) names the set and, under it, the document being read, and opens the rest (`data-doc-nav="open"` on the box). Wider, the button is hidden and the navigation is always open. A small script adds the button (`marin-docs/doc-nav-toggle.js`, loaded by the markup `doc-nav.js` writes); without JavaScript the navigation stays open. At 375px the closed box is 78px tall (442px open on a regulation). A view that needs the full width (a flow chart) hides both side columns.
 
 **Search inside the set.** Under the set title there is a search that looks only through that set: `<marin-search mode="nav" src="search.json" for="…">` (see "Search"). A set's list page has the same search above its cards, with `mode="set"`. The text is in one file for the set, built with the pages. Only listed documents are in the file: a document left off the lists is left off the search too.
 
