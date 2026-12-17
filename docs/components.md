@@ -600,6 +600,7 @@ A long page with several sections gets an "On this page" list: a `nav` of links 
 - **A list added after the page loads** (an app that builds its sections with JavaScript) calls `window.marinOnThisPage(nav)` once the sections and the list are in the page. It stops listening by itself when the list is removed.
 - **Only list sections that exist.** A section that is hidden or empty gets no link. Section headings in the list use the same words as the headings on the page.
 - Name the nav with `aria-label="On this page"` and use the same words for its visible heading.
+- **Closed on a phone.** Where the list sits above the content (850px and under for `.toc`, 720px and under for `.docs-toc`), it starts closed, so the page starts with its text. The App Shell keeps the heading's words in `.toc__label` and adds a `.toc__toggle` button beside them that opens and closes the list (`aria-expanded`, `aria-controls`, and `data-toc="open"` or `"closed"` on the box). Only one of the two shows at a time, so a screen reader hears the heading once. On a wide screen the list is always open and the button is hidden. Write only the heading and the list; the shell adds the button (App Shell 3.17.0 and later).
 
 ## Inspector panel
 
