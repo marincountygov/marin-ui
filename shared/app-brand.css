@@ -86,29 +86,39 @@
   --app-chart-5: var(--marin-red);
   --app-chart-6: var(--marin-dark-gray);
 
-  /* Wrapped slides (a team's year in numbers): six themes from the County palette, each a background, the color of every
-     word on it, and a mark color for a highlighted word, a pill and the shapes. Text is 4.5:1 or more in light and dark:
-     black with white 21:1 (mark gold 11.4:1); gold with black 11.4:1; the solid button blue with its text 4.6:1; the card
-     with body text (number and mark in the link blue, 7:1 or more); red with white 4.9:1; green with white 4.7:1.
-     scripts/check-contrast.js checks each. */
-  --app-wrapped-primary-bg: var(--marin-black);
+  /* Wrapped slides (a team's year in numbers): seven themes, each a background, the color of every word on it, and a
+     mark color for a highlighted word, a pill and the shapes. Wrapped slides only (marin-digital-standards/brand/color.md,
+     "Wrapped palette"). scripts/check-contrast.js checks each pair. */
+  /* The Wrapped palette: each County color made brighter on the same hue, with words in a deep navy from Marin Blue's
+     hue. Bright colors cannot carry white text, so they carry the navy: Sky 6.8:1, Sunshine 10.7:1, Coral 6.8:1,
+     Lime 11.2:1, Tangerine 7.4:1. The dark card is the navy itself, with white words (17.4:1) and Lime marks (11.2:1). */
+  --app-wrapped-ink: #0b1b2e;
+  --app-wrapped-sky: #45a8f7;
+  --app-wrapped-sunshine: #ffc21a;
+  --app-wrapped-coral: #ff7a5c;
+  --app-wrapped-lime: #c5dc09;
+  --app-wrapped-tangerine: #ff8a1f;
+  --app-wrapped-primary-bg: var(--app-wrapped-ink);
   --app-wrapped-primary-text: #ffffff;
-  --app-wrapped-primary-mark: var(--marin-gold);
-  --app-wrapped-secondary-bg: var(--marin-gold);
-  --app-wrapped-secondary-text: var(--marin-black);
-  --app-wrapped-secondary-mark: var(--marin-black);
-  --app-wrapped-accent-bg: var(--app-primary-bg);
-  --app-wrapped-accent-text: var(--app-on-primary);
-  --app-wrapped-accent-mark: var(--app-on-primary);
+  --app-wrapped-primary-mark: var(--app-wrapped-lime);
+  --app-wrapped-secondary-bg: var(--app-wrapped-sunshine);
+  --app-wrapped-secondary-text: var(--app-wrapped-ink);
+  --app-wrapped-secondary-mark: var(--app-wrapped-ink);
+  --app-wrapped-accent-bg: var(--app-wrapped-sky);
+  --app-wrapped-accent-text: var(--app-wrapped-ink);
+  --app-wrapped-accent-mark: var(--app-wrapped-ink);
   --app-wrapped-neutral-bg: var(--app-surface);
   --app-wrapped-neutral-text: var(--app-text);
   --app-wrapped-neutral-mark: var(--app-link);
-  --app-wrapped-warm-bg: var(--marin-red);
-  --app-wrapped-warm-text: #ffffff;
-  --app-wrapped-warm-mark: #ffffff;
-  --app-wrapped-earth-bg: var(--marin-green);
-  --app-wrapped-earth-text: #ffffff;
-  --app-wrapped-earth-mark: #ffffff;
+  --app-wrapped-warm-bg: var(--app-wrapped-tangerine);
+  --app-wrapped-warm-text: var(--app-wrapped-ink);
+  --app-wrapped-warm-mark: var(--app-wrapped-ink);
+  --app-wrapped-earth-bg: var(--app-wrapped-lime);
+  --app-wrapped-earth-text: var(--app-wrapped-ink);
+  --app-wrapped-earth-mark: var(--app-wrapped-ink);
+  --app-wrapped-coral-bg: var(--app-wrapped-coral);
+  --app-wrapped-coral-text: var(--app-wrapped-ink);
+  --app-wrapped-coral-mark: var(--app-wrapped-ink);
 
   --app-font-heading:
     "Jost",
@@ -3148,6 +3158,13 @@ a.tab-button {
   --wrapped-number: var(--app-wrapped-warm-text);
 }
 
+:is(.wrapped-slide, .wrapped-slide__tile)[data-wrapped-theme="coral"] {
+  --wrapped-bg: var(--app-wrapped-coral-bg);
+  --wrapped-text: var(--app-wrapped-coral-text);
+  --wrapped-mark: var(--app-wrapped-coral-mark);
+  --wrapped-number: var(--app-wrapped-coral-text);
+}
+
 :is(.wrapped-slide, .wrapped-slide__tile)[data-wrapped-theme="earth"] {
   --wrapped-bg: var(--app-wrapped-earth-bg);
   --wrapped-text: var(--app-wrapped-earth-text);
@@ -3483,7 +3500,7 @@ a.tab-button {
   bottom: clamp(0.5rem, 4cqi, 1.5rem);
   left: -10%;
   height: clamp(2rem, 11cqi, 4rem);
-  background: linear-gradient(var(--marin-red) 0 40%, transparent 40% 55%, var(--marin-blue) 55% 80%, transparent 80% 88%, var(--marin-gold) 88%);
+  background: linear-gradient(var(--app-wrapped-tangerine) 0 40%, transparent 40% 55%, var(--app-wrapped-sky) 55% 80%, transparent 80% 88%, var(--app-wrapped-lime) 88%);
   content: "";
   transform: rotate(-6deg);
 }
