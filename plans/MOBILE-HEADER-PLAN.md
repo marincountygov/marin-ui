@@ -29,15 +29,20 @@ On a phone, the header takes too much of the first screen. The icon is 52px (3.2
    - Page space (`.app-main` 1rem top, 2.5rem bottom), page title (`--app-h1-page` 1.5rem) and search spacing (`.app-search` 1rem, and the shell's kept place to match) as planned.
    - "On this page": not a `<details>`. The boxes are written by app generators (Marin Docs, Marin Brand) and the shell's steps, so the shell adds a `.toc__toggle` button to each box's heading instead, with no app changes. It starts closed at 850px and under for `.toc`, 720px and under for `.docs-toc`. Closed box at 375px: 308px to 86px.
    - Footer: left as it is. Its links already sit side by side in rows (About, Security, Accessibility, Tech, then Updates); two columns would make it taller.
-3. Next. Light UI review at 320px, 375px and 720px, light and dark, on each app's home and one inner page. List anything else found here before fixing it:
-   - The MarinOS banner above the header (height, wrap).
-   - Tabs and filter button row.
-   - Cards, results line, toolbar.
-   - Marin Docs' procedure pages: the wide space between the left navigation box, "On this page" and the content.
-   - Only light changes: spacing, sizes, hiding repeated text. No layout rewrites.
+3. Done (Marin UI 2.6.1, App Shell 3.17.0, Marin Docs). Reviewed 18 apps (Budget left out, on hold) at 320, 375 and 720px, light and dark, home and one inner page each, with App Shell 3.17.0 swapped in. Single-page tools (Anonymizer, CSV, Magic, Meeting Meter, QR, Zipper) have only a home page. Marin Emergency stops at its password page, which has no shell header.
+   - Fine everywhere: no sideways scroll, no axe-core errors (WCAG 2.2 AA tags) at 375px in either theme, header 81px.
+   - Fixed: document pages (`.page`: Marin Docs procedures and regulations, Marin Brand's brand pages) kept the old space on phones, 2.5rem above and 1.5rem at the sides, so their boxes sat inside the header's line. Now 1rem, the same as other pages.
+   - Fixed: the wide space between the Docs outline, "On this page" and the text (2.5rem in Marin Docs' `.doc-layout`, 3.5rem in the shared `.docs-layout`) is 1rem on phones.
+   - Together: at 375px the text of a Docs regulation now starts 72px higher, a Brand page's 64px higher.
+   - Not fixed, needs a choice: the MarinOS bar above the header is 59px tall: its 44px menu button plus 7px above and below. Taking out the space would push the button's focus ring off the top of the screen; a shorter bar needs a 32px button on phones, smaller than the 44px every other button uses.
+   - Not fixed, needs a choice: Marin Docs' outline (`.doc-nav`) is open on phones and 442px tall at 375px, above "On this page". It could start closed, like "On this page".
+   - Not fixed, needs a choice: Marin Mentions' five tabs beside the filter button wrap to two rows at 375px and three at 320px. Fitting them on one row needs a scrolling tab row or a shorter label, not a spacing change.
+   - Not fixed, needs a choice: results toolbars (Mentions, Jobs, Census, Learn, Software) wrap to two to four rows of buttons at 375px. Fewer rows needs fewer buttons on phones, a layout change.
+   - Left as is: at 320px a long app name and its status badge wrap to two lines (Anonymizer, Brand Center), header 102px. That is the designed fallback.
+   - Left as is: the closed boxes in Links and QR ("Tracking", "Which websites can I use?") open only from their text line (16px tall in a 32px box). They pass the 24px target rule by spacing.
 4. Optional: merge the screen-size cutoffs. The shared styles switch at 480, 576, 640, 720, 768 (48rem) and 850px. Fold them into two or three (for example 480, 720 and 850) so it is clear why the layout shifts. Check every app at each old cutoff before and after.
 5. Tests: done in the shell (`tests/browser_smoke.py`: phone header and "On this page"; `tests/browser_first_paint.py`: the search's kept place on a phone). Still to do with step 6: `marin-os/tests/browser_app_shell.py` checks that `.app-subtitle` is hidden at a phone width and shown on a wide screen. It runs against marin-os's own copy of the shell, so it goes in with marin-os's install of 3.17.0.
-6. Release: merge Marin UI 2.6.0, then App Shell 3.17.0 (tag after merge), then move apps onto it in the next shared release. Leave marin-budget out while it is on hold.
+6. Release: merge Marin UI 2.6.1, then App Shell 3.17.0 with it (tag after merge), then Marin Docs, then move apps onto it in the next shared release. Leave marin-budget out while it is on hold.
 
 ## Accessibility checks
 
