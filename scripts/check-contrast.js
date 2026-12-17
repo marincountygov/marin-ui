@@ -193,6 +193,11 @@ const PAIRS = [
   ]),
   ["chart words on card", "var(--app-text)", "var(--app-surface)", AAA_TEXT],
   ["chart axis words on card", "var(--app-muted)", "var(--app-surface)", AAA_TEXT],
+  // Wrapped slides: every word, number, icon and button edge on a card is the theme's one text color (the neutral
+  // card's number is the link blue). Text needs 4.5:1, so the small words pass as well as the big numbers.
+  ...["primary", "secondary", "accent", "neutral"].map((theme) =>
+    [`Wrapped slide text, ${theme} theme`, `var(--app-wrapped-${theme}-text)`, `var(--app-wrapped-${theme}-bg)`, TEXT]),
+  ["Wrapped slide number, neutral theme", "var(--app-wrapped-neutral-number)", "var(--app-wrapped-neutral-bg)", TEXT],
 ];
 
 let failures = 0;

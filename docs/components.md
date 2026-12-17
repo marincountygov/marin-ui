@@ -752,6 +752,51 @@ A key-number tile is a card: its number is the title (1.25rem, bold, the link) a
 
 `data-src` is required, with `data-fields` or `data-compute`. `data-fields` is `field:Label` pairs; a field is a dot path under `data-path` (default `data`). `data-compute` is a JSON list counted from the records (with `data-records`, `data-match` and `data-value` as in the record list): `["count","Label"]` counts the records, `["count","Label","field","value"]` counts those whose field equals the value, and `["unique","Label","field"]` counts the different values. `data-hidden-path` names a flag; when it is true the numbers are withheld and `data-hidden-text` is shown, for a service that hides small counts. Numbers get thousands separators, and values are set as text.
 
+## Wrapped slide
+
+A team's year in numbers, one idea per card: big numbers on bold colors (Marin Pulse, Wrapped). It breaks the card rules on purpose, so it is its own component, not an `.app-card`: the numbers are oversized and the card has a theme color. Pages are generated from a team's Wrapped file; nobody writes this markup by hand.
+
+```html
+<div class="wrapped-grid">
+  <section class="wrapped-slide" id="meetings" data-wrapped-theme="accent" aria-labelledby="meetings-title">
+    <h2 id="meetings-title">Calendars: full.</h2>
+    <div class="wrapped-slide__top">
+      <span class="wrapped-slide__icon"><svg aria-hidden="true" focusable="false">…calendar-days…</svg></span>
+      <p class="wrapped-slide__count">02 / 06</p>
+    </div>
+    <p class="wrapped-slide__metric"><span class="wrapped-slide__number">38</span> <span class="wrapped-slide__label">(scheduled) meetings with state/federal officials and their staff</span></p>
+    <button type="button" class="wrapped-slide__present" aria-label="Present from here: Calendars: full." title="Present from here" hidden><svg aria-hidden="true" focusable="false">…presentation…</svg></button>
+  </section>
+  <!-- one section per slide, in order -->
+</div>
+```
+
+- **The grid.** `.wrapped-grid` puts cards in as many columns as fit, each at least 18rem, and one column on a phone. Cards in a row are the same height; on a phone each is as tall as its content. Each card is a `section` with the slide id as its `id` and an `h2`, so `#meetings` jumps to it without JavaScript.
+- **Themes.** `data-wrapped-theme` is `primary`, `secondary`, `accent` or `neutral` (no attribute is `neutral`). Every word, number, icon and button edge on a card is the theme's one color, so there is no muted text on a color. Never a hex value in the data.
+
+| Theme | Light | Dark |
+|---|---|---|
+| `primary` | brand black, white text (21:1) | Marin Gold, black text (11:1); black would vanish on the dark page |
+| `secondary` | the accent tint, accent-on-tint text (7.6:1) | the same tokens (7.7:1) |
+| `accent` | the solid button blue, its text (4.6:1) | the same tokens (10.6:1) |
+| `neutral` | the card, body text, the number in the link blue (9.1:1) | the same tokens (8.9:1) |
+
+The tokens are `--app-wrapped-<theme>-bg` and `--app-wrapped-<theme>-text`, plus `--app-wrapped-neutral-number`. `scripts/check-contrast.js` checks each pair at 4.5:1 in both themes, so the small words pass as well as the big numbers.
+- **Parts.** In this order in the markup: the `h2` headline; `.wrapped-slide__top` (the icon and the count, drawn above the headline with CSS `order`, so a screen reader hears the headline first); then the content; then the Present button.
+- **Intro slide.** The year as a `.wrapped-slide__number`, the description as `.wrapped-slide__text`.
+- **Metric slide.** One `.wrapped-slide__metric` (a `p`) with `.wrapped-slide__number` and `.wrapped-slide__label`. The label reads well after the number.
+- **Comparison slide.** A `ul.wrapped-slide__metrics` of two `li.wrapped-slide__metric`, side by side when they fit.
+- **Summary slide.** `.wrapped-slide__text` lines and a `ul.wrapped-slide__list`, one `li` per highlighted slide with its number in `strong`.
+- **Count.** `.wrapped-slide__count` ("02 / 06") counts only metric and comparison slides. The slide show's own position ("Slide 3 of 8") is separate words, not this.
+- **Sizes follow the card, not the screen.** The card is a size container, so the number is `clamp(2.5rem, 20cqi, 10rem)`, the headline `clamp(1.25rem, 7cqi, 2.25rem)`, the label and text 1rem to 1.75rem. The same markup fills a grid column, a phone, or the whole screen in the slide show with no extra class. Long numbers ("$4.9 million") wrap between words and nothing runs past the card at 320 px, 200% text or wide text spacing.
+- **Icons.** One Lucide icon per slide from `vendor/icons/lucide/`, inline and `aria-hidden`: `landmark`, `mail`, `calendar-days`, `scroll-text`, `presentation`, `heart`, `circle-check`. Decoration is plain CSS; no images.
+- **Present from here.** `.wrapped-slide__present` is a 44 px icon button in the card's colors with a 1px edge, named "Present from here: <headline>" by `aria-label` and `title`. It is `hidden` in the markup and the slide show script shows it, so without JavaScript the grid is the whole page.
+- **Focus.** The ring is the card's own text color (4.5:1 or more on every theme), because the shared blue ring vanishes on a blue card. In forced colors cards and buttons keep a border and the ring is `Highlight`.
+- **Print.** Each card stays whole on a page and keeps its colors.
+- **The slide show** (one card at a time in a full-screen dialog, Previous and Next, `?slide=<id>`) is the App Shell's job, not Marin UI's.
+
+Tests: `tests/fixtures/wrapped.html` and `python3 tests/browser_wrapped.py` (grid, sizes, 44 px target, focus ring, 320 px, text spacing, 200% text, forced colors, axe in light and dark).
+
 ## Charts
 
 **Every chart comes from the shared component, and no app draws its own.** `marincharts.js` draws it as SVG, with no outside library. It ships in the App Shell beside `marinos.js` (`vendor/marinos/marincharts.js`; the source is Marin UI's `shared/marincharts.js`), and the shell loads it when the first chart is shown, so a page with no chart never fetches it. Marin UI's `charts.html` shows every kind.

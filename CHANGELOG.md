@@ -1,5 +1,10 @@
 # MarinOS brand bundle changelog
 
+## 2.8.0 — 2026-12-17
+- New "Wrapped slide" (`.wrapped-grid`, `.wrapped-slide`): a team's year in numbers, one idea per card, with oversized numbers and four themes (`primary`, `secondary`, `accent`, `neutral`). Sizes follow the card's width, so one card works in the grid, on a phone and in a full-screen slide show. Every word on a card is the theme's one color, at 4.5:1 or more in light and dark; in dark mode the black theme turns Marin Gold so it does not vanish on the dark page. The Present button's focus ring uses the card's own color, because the shared blue ring vanishes on a blue card. Documented in `docs/components.md`, tested by `tests/browser_wrapped.py` (axe, 320 px, 200% text, text spacing, forced colors). Why: step 1 of `marin-pulse/plans/WRAPPED-PLAN.md`; the shared card has one size and no theme colors, and this belongs in one place, not in Pulse's own CSS.
+- `scripts/check-contrast.js` checks the four Wrapped themes and the neutral theme's number in both themes.
+- Five Lucide icons in `vendor/icons/lucide/`: `landmark`, `calendar-days`, `scroll-text`, `heart` and `circle-check`. Why: the Legislative Affairs Wrapped slides use them.
+
 ## 2.7.0 — 2026-12-17
 - New `schemas/text.schema.json`: the word lists every word a person sees comes from (the App Shell's `src/text.json` and an app's `text.json`). Keys are grouped by where the words show (`page`, `tabs`, `form`, `action`, `status`, `error`, `empty`); an entry is words with named slots (`{app}`), or plural forms, with an optional note for writers. It checks the content rules it can: no period on a label, tab or button, never "view" in one, "Marin County" not "County of Marin", no emoji. A translation is a sibling file with the same keys and its own `lang` (`text.es.json`). Why: step 1 of `marin-app-shell/plans/TEXT-SCHEMA-PLAN.md`, so wording lives in one reviewed file per app and is ready for Spanish.
 - New `schemas/tabs.schema.json`: an app's tab lists in `tabs.json` (each list's name and its tabs in order, by text key). The App Shell's `build-text.py` draws them.

@@ -86,6 +86,20 @@
   --app-chart-5: var(--marin-red);
   --app-chart-6: var(--marin-dark-gray);
 
+  /* Wrapped slides (a team's year in numbers): four themes, each a background and the one color of every word and icon
+     on it. Light: brand black with white 21:1; the tint with accent-on-tint 7.59:1; the solid button blue with white
+     4.6:1; the card with body text, its big number in the link blue (7:1 or more). Dark mode swaps brand black, which
+     would vanish on the dark page, for Marin Gold with black text (about 11:1). scripts/check-contrast.js checks each. */
+  --app-wrapped-primary-bg: var(--app-brand);
+  --app-wrapped-primary-text: #ffffff;
+  --app-wrapped-secondary-bg: var(--app-tint);
+  --app-wrapped-secondary-text: var(--app-accent-on-tint);
+  --app-wrapped-accent-bg: var(--app-primary-bg);
+  --app-wrapped-accent-text: var(--app-on-primary);
+  --app-wrapped-neutral-bg: var(--app-surface);
+  --app-wrapped-neutral-text: var(--app-text);
+  --app-wrapped-neutral-number: var(--app-link);
+
   --app-font-heading:
     "Jost",
     Arial,
@@ -210,6 +224,8 @@
     --app-chart-4: var(--marin-green);
     --app-chart-5: var(--marin-red);
     --app-chart-6: var(--marin-light-gray);
+    --app-wrapped-primary-bg: var(--marin-gold);
+    --app-wrapped-primary-text: var(--marin-black);
     --app-table-row-hover: #263849;
 
     --pico-background-color: var(--app-bg-soft);
@@ -245,6 +261,8 @@
 
 [data-theme=dark] {
   --pico-muted-color: var(--app-muted);
+  --app-wrapped-primary-bg: var(--marin-gold);
+  --app-wrapped-primary-text: var(--marin-black);
   --app-primary-bg: #8fcaff;
   --app-primary-bg-hover: #b9dcff;
   --app-on-primary: #101418;
@@ -3070,5 +3088,218 @@ a.tab-button {
 
   .marin-chart__readout {
     border-color: CanvasText;
+  }
+}
+
+/* Wrapped slide: a team's year in numbers, one idea per card (Marin Pulse, Wrapped). It breaks the card rules on
+   purpose: oversized numbers and a theme color. See docs/components.md, "Wrapped slide". The sizes follow the card's
+   width (container units), so the same card fills a grid column, a phone, or the slide show. */
+.wrapped-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.wrapped-slide {
+  --wrapped-bg: var(--app-wrapped-neutral-bg);
+  --wrapped-text: var(--app-wrapped-neutral-text);
+  --wrapped-number: var(--app-wrapped-neutral-number);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--app-border);
+  border-radius: calc(var(--pico-border-radius) * 2);
+  background: var(--wrapped-bg);
+  color: var(--wrapped-text);
+  overflow-wrap: break-word;
+  break-inside: avoid;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.wrapped-slide[data-wrapped-theme="primary"] {
+  --wrapped-bg: var(--app-wrapped-primary-bg);
+  --wrapped-text: var(--app-wrapped-primary-text);
+  --wrapped-number: var(--app-wrapped-primary-text);
+}
+
+.wrapped-slide[data-wrapped-theme="secondary"] {
+  --wrapped-bg: var(--app-wrapped-secondary-bg);
+  --wrapped-text: var(--app-wrapped-secondary-text);
+  --wrapped-number: var(--app-wrapped-secondary-text);
+}
+
+.wrapped-slide[data-wrapped-theme="accent"] {
+  --wrapped-bg: var(--app-wrapped-accent-bg);
+  --wrapped-text: var(--app-wrapped-accent-text);
+  --wrapped-number: var(--app-wrapped-accent-text);
+}
+
+.wrapped-slide > * {
+  margin: 0;
+}
+
+/* Pico colors p, li and the like itself; every word on a slide is the theme's one color. */
+.wrapped-slide :where(p, li, ul, span, strong, small) {
+  color: inherit;
+}
+
+.wrapped-slide__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  order: -1;
+}
+
+.wrapped-slide__icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.wrapped-slide__icon svg {
+  width: clamp(2rem, 10cqi, 3.5rem);
+  height: clamp(2rem, 10cqi, 3.5rem);
+}
+
+.wrapped-slide__count {
+  margin: 0;
+  font-family: var(--app-font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wrapped-slide h2,
+.wrapped-slide__headline {
+  margin: 0;
+  color: inherit;
+  font-family: var(--app-font-heading);
+  font-size: clamp(1.25rem, 7cqi, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.wrapped-slide__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wrapped-slide__metrics > li {
+  flex: 1 1 12rem;
+  margin: 0;
+  list-style: none;
+}
+
+.wrapped-slide__metric {
+  margin: 0;
+}
+
+.wrapped-slide__number {
+  display: block;
+  color: var(--wrapped-number);
+  font-family: var(--app-font-heading);
+  font-size: clamp(2.5rem, 20cqi, 10rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.wrapped-slide__label {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: clamp(1rem, 4.5cqi, 1.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.wrapped-slide__text {
+  font-size: clamp(1rem, 4cqi, 1.5rem);
+  line-height: 1.4;
+}
+
+.wrapped-slide__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 4cqi, 1.5rem);
+  line-height: 1.3;
+}
+
+.wrapped-slide__list > li {
+  margin: 0;
+  list-style: none;
+}
+
+.wrapped-slide__list strong {
+  color: var(--wrapped-number);
+  font-family: var(--app-font-heading);
+}
+
+/* "Present from here": a 44 px icon button in the card's own colors. Hidden in the markup; the slide show script shows
+   it, so without JavaScript the grid is the whole page. */
+.wrapped-slide__present {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  margin: auto 0 0;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: var(--pico-border-radius);
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
+.wrapped-slide__present[hidden] {
+  display: none;
+}
+
+.wrapped-slide__present svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.wrapped-slide__present:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: inherit;
+}
+
+/* The ring is the card's text color, so it is 4.5:1 or more on every theme (the blue ring vanishes on a blue card). */
+.wrapped-slide :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .wrapped-slide {
+    border-color: CanvasText;
+  }
+
+  .wrapped-slide__present {
+    border-color: ButtonText;
+  }
+
+  .wrapped-slide :focus-visible {
+    outline-color: Highlight;
   }
 }
