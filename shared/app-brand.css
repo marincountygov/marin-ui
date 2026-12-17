@@ -3463,13 +3463,15 @@ a.tab-button {
   border: 1px solid var(--wrapped-mark);
   border-radius: var(--pico-border-radius);
   list-style: none;
+  /* A tile sizes its number by its own width, so "$4.9 million" fits a narrow tile without breaking a word. */
+  container-type: inline-size;
 }
 
 .wrapped-slide__tile strong {
   display: block;
   color: var(--wrapped-number);
   font-family: var(--app-font-heading);
-  font-size: clamp(1.375rem, 7cqi, 2.5rem);
+  font-size: clamp(1.125rem, 15cqi, 2.5rem);
   letter-spacing: -0.02em;
   line-height: 1;
 }
@@ -3484,7 +3486,7 @@ a.tab-button {
 }
 
 .wrapped-slide__tile--closing strong {
-  font-size: clamp(1.125rem, 5cqi, 1.75rem);
+  font-size: clamp(1rem, 11cqi, 1.75rem);
   letter-spacing: 0;
   line-height: 1.2;
 }

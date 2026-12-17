@@ -45,6 +45,14 @@ def no_overflow(page, label):
         return e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' || r.bottom > card.bottom + 0.5;
         }).map(e => (e.closest('.wrapped-slide').id + ' ' + (e.className || e.tagName)))""")
     require(not spill, f"No words are cut off ({label}): {spill}")
+    # A word broken across lines ("millio" / "n") in a summary tile's number.
+    broken = page.evaluate("""() => [...document.querySelectorAll('.wrapped-slide__tile strong')].filter(e => {
+        const range = document.createRange();
+        const text = e.firstChild; if (!text || text.nodeType !== 3) return false;
+        let at = 0; for (const word of e.textContent.split(' ')) { range.setStart(text, at); range.setEnd(text, at + word.length);
+          const tops = new Set([...range.getClientRects()].map(r => Math.round(r.top))); at += word.length + 1; if (tops.size > 1) return true; }
+        return false; }).map(e => e.textContent)""")
+    require(not broken, f"No word in a tile breaks in two ({label}): {broken}")
 
 
 def run(page, base, scheme):
