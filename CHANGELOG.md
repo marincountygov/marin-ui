@@ -1,5 +1,8 @@
 # MarinOS brand bundle changelog
 
+## Unreleased
+- `docs/components.md`, "Document set outline": on a phone the outline starts closed behind a button that names the set and the document being read (Marin Docs `doc-nav-toggle.js`). Why: on a regulation the open outline was 442px tall above the text; closed it is 78px.
+
 ## 2.6.1 — 2026-12-17
 - On a phone (720px and under) a document page (`.page`, used by Marin Docs and Marin Brand) has the same space as other pages: 1rem above and at the sides (was 2.5rem and 1.5rem), 2.5rem below (was 4.5rem). Its text now lines up with the header.
 - On a phone, "On this page" and the text under it (`.docs-layout`) sit 1rem apart (was 3.5rem).
