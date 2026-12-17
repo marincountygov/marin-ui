@@ -878,20 +878,12 @@ One panel shows at a time: the one the hash names, or contains an element the ha
 
 Text inputs, date inputs, selects, checkboxes and radio buttons take their border from `--app-control-border` (through Pico's `--pico-form-element-border-color`), which keeps the edge of a control at 3:1 or better in both themes (WCAG 1.4.11). Do not use `--app-border` for a control; it is the light divider for cards and tables. `node scripts/check-contrast.js` checks the pair.
 
-## Offline use
+## Home screen and offline
 
-Only for an app that has to work with no connection, such as one used in the field. Most apps do not need it. `marin-emergency` is the working example: read its `sw.js`, `assets/data.js` and `tests/browser_offline.py`, and copy them.
+The App Shell does this for every app: home-screen install, offline use and updates. An app turns it on with `pwa:` in `marin.yml` (`offline: none`, `shell` or `full`, picked in the spec) and installs the shell again. Never write a worker, manifest or icons of the app's own, and never copy another app's.
 
-- **A service worker (`sw.js`) at the app's root** saves the app's own files and data. Every page that can be opened first registers it, so one visit while connected is enough.
-- **Network first.** A connected device always gets the published files. The saved copy shows when there is no connection, the server returns an error, or nothing answers within 5 seconds. Whether a copy expires with age is the app's spec to decide.
-- **Wait for a weak connection once.** When a page itself had to come from the saved copy, give its other files from that copy right away, and let only its data try the network first. Remember the page by `resultingClientId`. Never do this for a navigation: a link or reload from a saved page tries the network like any other.
-- **Name caches with the app's id** (`marin-emergency-v1`) and delete only your own: MarinOS apps share one web address.
-- **Leave requests to other sites alone.**
-- **List every file the page needs** in the worker, and fail a test when the page asks for one that is not listed.
-- **Say that the page shows a saved copy,** with when the data was last updated, and say when nothing is saved. Put the message inside a live region that is already on the page (`<div role="status">`), so it is read aloud when it appears.
-- **Get newer data when the connection returns,** without moving the reader or losing filters.
-- **Say what is saved on the device** in the About section and `security.json`. A password screen does not protect the saved copy, so never save private data this way.
-- **A browser can delete saved copies itself,** Safari on a phone or tablet included. Test on the devices people will use.
+- How to turn it on, what install writes and how it is checked: "Install, offline and updates" in `marin-app-shell/docs/integration.md`.
+- The rules (the three modes, what is never saved, updates that never lose work): `marin-digital-standards/product-design/home-screen-and-offline.md`.
 
 ## Updates feed
 
