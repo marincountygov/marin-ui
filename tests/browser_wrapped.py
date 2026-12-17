@@ -38,6 +38,13 @@ def no_overflow(page, label):
         const card = e.closest('.wrapped-slide').getBoundingClientRect(); const r = e.getBoundingClientRect();
         return r.width && (r.left < card.left - 0.5 || r.right > card.right + 0.5); }).map(e => e.className || e.tagName)""")
     require(not clipped, f"Nothing runs past its card ({label}): {clipped}")
+    # Words wider than their box, or a card whose words run past its foot, would be cut off by the rounded clip.
+    spill = page.evaluate("""() => [...document.querySelectorAll('.wrapped-slide *')].filter(e => {
+        if (e.closest('.wrapped-slide__art')) return false;
+        const r = e.getBoundingClientRect(); const card = e.closest('.wrapped-slide').getBoundingClientRect();
+        return e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' || r.bottom > card.bottom + 0.5;
+        }).map(e => (e.closest('.wrapped-slide').id + ' ' + (e.className || e.tagName)))""")
+    require(not spill, f"No words are cut off ({label}): {spill}")
 
 
 def run(page, base, scheme):
@@ -47,21 +54,29 @@ def run(page, base, scheme):
     tops = page.eval_on_selector_all("#grid > .wrapped-slide", "els => els.map(e => e.getBoundingClientRect().toJSON())")
     first_row = [r for r in tops if abs(r["y"] - tops[0]["y"]) < 1]
     require(len(first_row) >= 3, f"Several columns on a wide screen: {len(first_row)}")
+    require(len(tops) == 8, f"Eight slides: {len(tops)}")
     require(len({round(r["height"]) for r in first_row}) == 1, f"Cards in a row are the same height: {[r['height'] for r in first_row]}")
     # The big number is far bigger than the words, and the theme sets the colors.
     number = page.eval_on_selector("#meetings .wrapped-slide__number", "e => parseFloat(getComputedStyle(e).fontSize)")
     label = page.eval_on_selector("#meetings .wrapped-slide__label", "e => parseFloat(getComputedStyle(e).fontSize)")
     require(number >= 40 and number >= 2.5 * label, f"The number is oversized: {number}px against {label}px")
     colors = page.eval_on_selector_all(".wrapped-slide", "els => els.map(e => getComputedStyle(e).backgroundColor)")
-    require(len(set(colors)) >= 3, f"The themes give different backgrounds: {colors}")
+    require(len(set(colors)) >= 6, f"The themes give different backgrounds: {colors}")
     # The count sits above the heading on screen, after it in the reading order.
     order = page.evaluate("""() => { const h = document.querySelector('#meetings h2').getBoundingClientRect().y;
         const c = document.querySelector('#meetings .wrapped-slide__count').getBoundingClientRect().y; return c < h; }""")
     require(order, "The count shows above the heading")
-    # The Present button: a 44 px target, hidden when the markup says so, ring in the card's own color.
+    # A short number is bigger than a long one, and the unit after a number is smaller again.
+    short = page.eval_on_selector("#comment-letters .wrapped-slide__number", "e => parseFloat(getComputedStyle(e).fontSize)")
+    unit = page.eval_on_selector("#earmarks .wrapped-slide__unit", "e => parseFloat(getComputedStyle(e).fontSize)")
+    require(unit < short / 2, f"The unit is smaller than the number: {unit} against {short}")
+    # The art is decoration, hidden from screen readers.
+    require(page.eval_on_selector_all(".wrapped-slide__art", "els => els.every(e => e.getAttribute('aria-hidden') === 'true')"), "The art is aria-hidden")
+    # The Present button: hidden in the markup; once the slide show shows it, a 44 px target with a ring in the card's own color.
+    require(page.is_hidden("#earmarks .wrapped-slide__present"), "Present from here is hidden until the slide show shows it")
+    page.eval_on_selector("#meetings .wrapped-slide__present", "e => e.hidden = false")
     box = page.eval_on_selector("#meetings .wrapped-slide__present", "e => e.getBoundingClientRect().toJSON()")
     require(box["width"] >= 44 and box["height"] >= 44, f"Present from here is 44 px or more: {box}")
-    require(page.is_hidden("#earmarks .wrapped-slide__present"), "A hidden Present button stays hidden")
     page.focus("#meetings .wrapped-slide__present")
     page.keyboard.press("Shift+Tab")
     page.keyboard.press("Tab")
