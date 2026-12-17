@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0.0","lists":[{"id":"zip-mode","label":"tabs.zipMode","tabs":[{"id":"create","text":"tabs.create","icon":"file-archive","selected":true},{"id":"extract","text":"tabs.extract"}]}]}

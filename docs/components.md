@@ -242,7 +242,7 @@ Every filter column looks the same, so people who learn one app know the next. A
 - Search waits for a pause in typing before it sends a change, so an app filters once, not on every key.
 - **Results:** put `<marin-results>` above the results, inside the same `.search-layout`, and call `setResults(count)` on the column after filtering, with the count only. The line shows the count and the choices that narrow it and says them once ("12 results, filtered by Themes: Data."); see "Results header". Reset is only in the filter column, beside its title: no Reset button, link or text in the results, the toolbar or a "no results" message.
 - Reset leaves focus on the Reset button and says "Filters reset. 12 results." as one message when the app calls `setResults` from its change handler, or "Filters reset." alone if it does not.
-- A file that will not load shows "Could not load the filters." with a Retry button, announced as an alert, instead of an empty column.
+- A file that will not load shows "Couldn't load the filters." with a Try again button, announced as an alert, instead of an empty column.
 - A date range whose To is before its From is not applied: both fields are marked `aria-invalid`, tied to a visible alert ("The To date must be on or after the From date."), and the results stay as they were until it is fixed.
 - No option is ever disabled, even with a count of 0, so it stays in the tab order and reachable by screen reader.
 - A field tabbed into view stops below the pinned title row, not under it (`scroll-padding-top` follows the title row's height).
@@ -333,7 +333,7 @@ A list is `{ base, kinds, sets, entries }`. An entry is `{ k, n, h }` (its kind,
 
 **The box.** Labelled "Search", with no placeholder and no help text. Down and Up move through the results and Escape clears the box. Pressing Enter never opens a result by itself: it opens the results page, or on a document set moves to the first result. A screen reader hears the count after a pause in typing.
 
-**What it says.** `0 results / matching “xyz”` when nothing matches: a home page keeps its cards, and the results page has a link to the home page. "Loading results…" while the lists load. "Search could not load." with a Try again button when none do, and "Some results could not load." when one does not. A failed load never reads "0 results".
+**What it says.** `0 results / matching “xyz”` when nothing matches: a home page keeps its cards, and the results page has a link to the home page. "Loading results…" while the lists load. "Couldn't load search." with a Try again button when none do, and "Some results couldn't load." when one does not. A failed load never reads "0 results".
 
 **Matching.** Every typed word must start a word of the name, the other names, the code or the text; case and accents do not matter. An exact name or code comes first, then a name that starts with what was typed, then other names, then text.
 
@@ -841,6 +841,30 @@ A series may also have `margins` (a margin of error for each value, drawn as a l
 
 Tested by Marin UI's `tests/marincharts.test.js` (the layout: zero, missing, negative, all the same, one value, very large, 57 labels, long names, several series, narrow, the made sentence, the readout's position and change, the unit) and the App Shell's `tests/browser_charts.py` (values, the sentence, the Data table's sort and print, keyboard, pointer, every Copy and Download format, 320 px at 200% text, dark mode, high contrast, redraw after hidden, a strict content security policy, axe-core).
 
+## Text: where the words come from
+
+Every word a person sees in an app comes from a word list, the app's data or a schema file the shell draws from (home, cards, filters, search, tabs). Page markup and scripts hold keys, not sentences. The rule and why it matters are in marin-digital-standards `product-design/schema-first.md`; how to write the words is `content-design/interface-writing.md`.
+
+- **Word lists** follow `schemas/text.schema.json`. The App Shell's own is `marin-app-shell/src/text.json`; an app's is `text.json` next to its page. Each entry is a key and its words: `"status.filtersReset": "Filters reset."`.
+- **Keys** start with where the words show: `page`, `tabs`, `form`, `action`, `status`, `error` or `empty`, then one or more lowerCamel parts (`action.copyLink`).
+- **Slots** are named in braces and filled when the words are used: `"Loading {app}…"`. `{app}` is always the app's name. A number in a slot is written the way the page's language writes numbers.
+- **Plurals** are forms of one entry, picked by `count`: `{ "one": "{count} result", "other": "{count} results" }`. A language that has more forms (Spanish has `many`) gives them in its own file.
+- **A note for writers** goes in the entry, never on the page: `{ "text": "Filters reset.", "note": "Said after Reset filters." }`.
+- **The schema checks** what it can: no period at the end of a `tabs`, `action` or `form.*.label` entry, never "view" in one, "Marin County" not "County of Marin", no emoji, no stray spaces. The shell's `build-text.py` adds sentence case and the key checks below.
+- **An app may change a shell entry** only where the shell marks it `overridable` (the noun in "No {things} found."). It cannot change other shell wording.
+- **Other languages** are sibling files with the same keys and a `lang` (`text.es.json`, `"lang": "es"`). `build-text.py --check` fails when a translation has a key the English list lacks or misses one, and lists keys whose English changed since the translation was made.
+
+In the page, a place for words names its key, and `build-text.py` writes the words in when the app builds, so they show with no script:
+
+```html
+<h2 data-text="upload.heading"></h2>
+<button type="button" data-text-aria-label="action.clear" data-text-title="action.clear" data-icon="x"></button>
+```
+
+In a script, `marinText("status.results", { count: 3 })` gives "3 results." and `marinText.parts(key, { link })` keeps an element in a slot. The App Shell's `audit-text.py` lists words typed into pages, scripts and build scripts; each app starts from a baseline that only goes down.
+
+**No-JavaScript and loading lines.** Every app has the same two: `page.noscript` ("Turn on JavaScript to use {app}.") and `page.loading` ("Loading {app}…"). An app whose people need more adds one line under each, `page.noscriptMore` and `page.loadingMore` (what the tool needs, or how long a large file takes). It adds to the standard line and never replaces it.
+
 ## Tabs
 
 A `.tab-list` row of `.tab-button` items switches the view of one page (List, Calendar, Map). The styles are here; the shell draws an icon on a tab that has `data-icon`.
@@ -856,6 +880,7 @@ A `.tab-list` row of `.tab-button` items switches the view of one page (List, Ca
 - **Its words are never bold.** Bold words are wider, so the tabs beside them would move each time another is chosen.
 - **In high contrast mode the chosen tab has an outline,** because the solid background is gone there. The focus ring is separate and sits outside it.
 - **An app writes none of this CSS.**
+- **A row of tabs that switches panels comes from `tabs.json`** (`schemas/tabs.schema.json`): each list's id, the key of its name, and its tabs in order, each with an id, the key of its name and an optional icon. The App Shell's `build-text.py` draws the list between `<!-- BEGIN generated tabs: list-id -->` and `<!-- END generated tabs -->`, with `#tab-{id}` buttons that control `#panel-{id}`. The app writes one panel per tab (`<div id="panel-create" role="tabpanel" aria-labelledby="tab-create">`); the shell shows the chosen one and sends `marin-tab`. A toggle beside the tabs (see "Tab sections") stays hand-written.
 
 Tested by `tests/browser_tabs.py`.
 
@@ -874,6 +899,10 @@ A `[data-subtabs]` group inside a tab section splits it into panels. It holds a 
 ```
 
 One panel shows at a time: the one the hash names, or contains an element the hash names, else the first. The nav marks the current link with `aria-current="page"`. A hash that names a panel opens its tab section without the shell scrolling to it. Record lists, key numbers and charts in a hidden panel load when it is first shown. Tested by `tests/browser_record_list.py`.
+
+## Forms
+
+A form's fields, labels, help lines, required marks, limits and choices will come from `form.json` (`schemas/form.schema.json`), and the App Shell will draw the fields with the right labels, hints, error lines and 24px targets. The schema is a draft until the renderer is built (step 3 of `marin-app-shell/plans/TEXT-SCHEMA-PLAN.md`); until then a form takes its words from `text.json` with `data-text`. A screen that is not a form (a grid, a canvas, a drop zone) keeps its markup and takes its words from `text.json`.
 
 ## Form control borders
 

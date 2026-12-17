@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0.0","lang":"en","text":{"page.loading":"Loading {app}…","tabs.create":"Create ZIP","action.copy":"Copy","form.name.label":"Name","form.name.help":"Use the name on the form.","status.results":{"one":"{count} result.","other":"{count} results.","note":"Said after the list changes."},"empty.things":{"text":"No {things} found.","overridable":true}}}

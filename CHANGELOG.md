@@ -1,6 +1,11 @@
 # MarinOS brand bundle changelog
 
-## Unreleased
+## 2.7.0 — 2026-12-17
+- New `schemas/text.schema.json`: the word lists every word a person sees comes from (the App Shell's `src/text.json` and an app's `text.json`). Keys are grouped by where the words show (`page`, `tabs`, `form`, `action`, `status`, `error`, `empty`); an entry is words with named slots (`{app}`), or plural forms, with an optional note for writers. It checks the content rules it can: no period on a label, tab or button, never "view" in one, "Marin County" not "County of Marin", no emoji. A translation is a sibling file with the same keys and its own `lang` (`text.es.json`). Why: step 1 of `marin-app-shell/plans/TEXT-SCHEMA-PLAN.md`, so wording lives in one reviewed file per app and is ready for Spanish.
+- New `schemas/tabs.schema.json`: an app's tab lists in `tabs.json` (each list's name and its tabs in order, by text key). The App Shell's `build-text.py` draws them.
+- New `schemas/form.schema.json`, a draft: fields, labels, help lines, limits and choices by text key. It is finished with the App Shell's form renderer in step 3 of the plan.
+- `scripts/check-text.py` checks the three schemas against `tests/fixtures/text`, `tabs` and `form`, and `scripts/check.sh` runs it.
+- `docs/components.md`: a "Text" section (keys, slots, plurals, translations, the one no-JavaScript and loading line with an optional line under each); "Tabs" points at `tabs.json`; a "Forms" section points at the draft schema.
 - `docs/components.md`, "Document set outline": on a phone the outline starts closed behind a button that names the set and the document being read (Marin Docs `doc-nav-toggle.js`). Why: on a regulation the open outline was 442px tall above the text; closed it is 78px.
 
 ## 2.6.1 — 2026-12-17

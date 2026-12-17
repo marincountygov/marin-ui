@@ -1,0 +1,1 @@
+{"schemaVersion":"0.1.0","forms":[{"id":"meeting","legend":"form.meeting.legend","submit":"action.start","fields":[{"id":"staff","type":"number","label":"form.staff.label","help":"form.staff.help","required":true,"min":0,"errors":{"required":"error.staffRequired"}}]}]}
