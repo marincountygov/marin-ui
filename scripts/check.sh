@@ -49,6 +49,8 @@ python3 "$ROOT_DIR/scripts/check-filters.py"
 python3 "$ROOT_DIR/scripts/check-home.py"
 python3 "$ROOT_DIR/scripts/check-cards.py"
 python3 "$ROOT_DIR/scripts/check-search.py"
+# Word lists, tab lists and forms (App Shell build-text.py reads them).
+python3 "$ROOT_DIR/scripts/check-text.py"
 python3 "$ROOT_DIR/scripts/check-link-icons.py"
 if command -v node >/dev/null 2>&1; then
   node "$ROOT_DIR/scripts/check-contrast.js"
