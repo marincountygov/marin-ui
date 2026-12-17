@@ -1,5 +1,10 @@
 # MarinOS brand bundle changelog
 
+## 2.6.0 — 2026-12-17
+- On a phone (720px and under) the app header is one short row: the icon is 32px instead of 52px, the description is left out, and the Menu button sits beside the app name instead of filling a row of its own. Why: the header took 168px of a 375px-wide phone's first screen; it now takes 81px (99px with a Menu button). The description is still in the page's meta description and the MarinOS catalog.
+- On a phone, a page has 1rem of space above its content (was 2rem) and 2.5rem below it (was 4.5rem), a page title is 1.5rem (was 1.75rem), and the search has 1rem under it (was 1.5rem). Why: less scrolling before the content starts.
+- "On this page" (`.toc`, `.docs-toc`) starts closed where it sits above the content, with a button in its heading that opens it (`.toc__toggle`, added by App Shell 3.17.0). Why: on a Marin Docs procedure the open list was 308px tall before the text began; closed it is 86px.
+
 ## 2.5.2 — 2026-12-16
 - `shared/app-shell.js` no longer has its own MarinOS menu refresh, status badge, Accessibility score loader or local-server link rewriting. The App Shell does all four, and reads MarinOS addresses from the catalog (App Shell 3.14.0). Why: these copies wrote MarinOS addresses by hand, no app loads this file, and the score loader still read an old address.
 - Link context counts the page's own host, `marincounty.gov` and `localhost` as this site; the App Shell adds every MarinOS domain in the catalog.
