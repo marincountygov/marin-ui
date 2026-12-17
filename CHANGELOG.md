@@ -1,5 +1,10 @@
 # MarinOS brand bundle changelog
 
+## 2.6.1 — 2026-12-17
+- On a phone (720px and under) a document page (`.page`, used by Marin Docs and Marin Brand) has the same space as other pages: 1rem above and at the sides (was 2.5rem and 1.5rem), 2.5rem below (was 4.5rem). Its text now lines up with the header.
+- On a phone, "On this page" and the text under it (`.docs-layout`) sit 1rem apart (was 3.5rem).
+- Why: step 3 of `plans/MOBILE-HEADER-PLAN.md`, a review of every app at 320, 375 and 720px.
+
 ## 2.6.0 — 2026-12-17
 - On a phone (720px and under) the app header is one short row: the icon is 32px instead of 52px, the description is left out, and the Menu button sits beside the app name instead of filling a row of its own. Why: the header took 168px of a 375px-wide phone's first screen; it now takes 81px (99px with a Menu button). The description is still in the page's meta description and the MarinOS catalog.
 - On a phone, a page has 1rem of space above its content (was 2rem) and 2.5rem below it (was 4.5rem), a page title is 1.5rem (was 1.75rem), and the search has 1rem under it (was 1.5rem). Why: less scrolling before the content starts.
