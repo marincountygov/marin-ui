@@ -38,6 +38,14 @@ app-field
 app-required
 app-error
 app-help-text
+app-field__head
+app-field__more
+app-field__more-panel
+app-choices
+app-choices__list
+app-choice
+app-check
+app-range__ends
 heading-anchor
 docs-toc
 doc-updated
@@ -960,7 +968,22 @@ One panel shows at a time: the one the hash names, or contains an element the ha
 
 ## Forms
 
-A form's fields, labels, help lines, required marks, limits and choices will come from `form.json` (`schemas/form.schema.json`), and the App Shell will draw the fields with the right labels, hints, error lines and 24px targets. The schema is a draft until the renderer is built (step 3 of `marin-app-shell/plans/TEXT-SCHEMA-PLAN.md`); until then a form takes its words from `text.json` with `data-text`. A screen that is not a form (a grid, a canvas, a drop zone) keeps its markup and takes its words from `text.json`.
+A form's fields come from `form.json` (`schemas/form.schema.json`), and the App Shell's `build-text.py` draws them, so every app's fields have the same labels, help lines, required marks, error lines and 24px targets, and their words come from the word lists.
+
+```json
+{ "schemaVersion": "1.0.0", "forms": [{ "id": "link", "fields": [
+  { "id": "destination-url", "type": "url", "label": "form.destination.label", "placeholder": "form.destination.placeholder",
+    "required": true, "error": true, "autocomplete": "url" },
+  { "id": "staff-level", "type": "range", "label": "form.staffLevel.label", "more": "form.staffLevel.more",
+    "min": 0, "max": 100, "value": 50, "ends": { "min": "form.staffLevel.low", "max": "form.staffLevel.high" } }] }] }
+```
+
+- **A group** (`forms[]`) is the fields drawn in one place: `<!-- BEGIN generated form: link -->` and `<!-- END generated form -->`. The page keeps its own `<form>` element, headings, cards and layout around it.
+- **A field** is `.app-field`: its label, the control (`id` is the control's id and name), a help line (`help`, `.app-help-text`, always shown and read with the field), more help behind an info button beside the label (`more`, `.app-field__more` with `aria-expanded`, and `.app-field__more-panel`), and an error line (`error: true`, `#{id}-error`, `.app-error`) that the app fills.
+- **Types:** `text`, `number`, `email`, `url`, `tel`, `date`, `time`, `range` (with `ends`, the words under each end, `.app-range__ends`), `file` (with `accept`), `select` and `radio` (with `choices`; a radio group is a `fieldset.app-choices` whose legend is the label, each choice a `.app-choice` box), `checkbox` (`.app-check`, the box and its words one target) and `textarea`.
+- **Limits:** `required` (the label shows the shell's "required" mark), `min`, `max`, `step` (a whole step gives a phone's number keys), `maxLength`, `autocomplete`, and a starting `value`.
+- **Words** are keys: a label is a `form.*.label` key (sentence case, no period), the rest `form.*` keys.
+- **Not here:** fields a script adds and removes (a row per person) take their words from `text.json`; a screen that is not a form (a grid, a canvas, a drop zone) keeps its markup and takes its words from `text.json`.
 
 ## Form control borders
 

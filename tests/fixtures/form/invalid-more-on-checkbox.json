@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0.0","forms":[{"id":"meeting","fields":[{"id":"agree","type":"checkbox","label":"form.agree.label","more":"form.agree.more"}]}]}

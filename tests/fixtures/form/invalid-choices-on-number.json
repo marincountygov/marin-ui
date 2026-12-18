@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0.0","forms":[{"id":"meeting","fields":[{"id":"staff","type":"number","label":"form.staff.label","choices":[{"value":"a","label":"form.a.label"},{"value":"b","label":"form.b.label"}]}]}]}
