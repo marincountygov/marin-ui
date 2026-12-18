@@ -906,7 +906,7 @@ Every word a person sees in an app comes from a word list, the app's data or a s
 - **Slots** are named in braces and filled when the words are used: `"Loading {app}…"`. `{app}` is always the app's name. A number in a slot is written the way the page's language writes numbers.
 - **Plurals** are forms of one entry, picked by `count`: `{ "one": "{count} result", "other": "{count} results" }`. A language that has more forms (Spanish has `many`) gives them in its own file.
 - **A note for writers** goes in the entry, never on the page: `{ "text": "Filters reset.", "note": "Said after Reset filters." }`.
-- **The schema checks** what it can: no period at the end of a `tabs`, `action` or `form.*.label` entry, never "view" in one, "Marin County" not "County of Marin", no emoji, no stray spaces. The shell's `build-text.py` adds sentence case and the key checks below.
+- **The schema checks** what it can: no period at the end of a `tabs`, `action` or `form.*.label` entry, never "view" in one, "Marin County" not "County of Marin", no emoji, no stray spaces, an ellipsis as one character ("Loading…", not "Loading...") and "canceled" with one l. The shell's `build-text.py` adds sentence case and the key checks below.
 - **An app may change a shell entry** only where the shell marks it `overridable` (the noun in "No {things} found."). It cannot change other shell wording.
 - **Other languages** are sibling files with the same keys and a `lang` (`text.es.json`, `"lang": "es"`). `build-text.py --check` fails when a translation has a key the English list lacks or misses one, and lists keys whose English changed since the translation was made.
 
@@ -916,6 +916,8 @@ In the page, a place for words names its key, and `build-text.py` writes the wor
 <h2 data-text="upload.heading"></h2>
 <button type="button" data-text-aria-label="action.clear" data-text-title="action.clear" data-icon="x"></button>
 ```
+
+A place for words holds words only. Code, a line break or a "required" mark sits in its own element beside a `<span data-text>`, and help text names a button by its words, without bold (Marin Zipper's About section is the example).
 
 In a script, `marinText("status.results", { count: 3 })` gives "3 results." and `marinText.parts(key, { link })` keeps an element in a slot. The App Shell's `audit-text.py` lists words typed into pages, scripts and build scripts; each app starts from a baseline that only goes down.
 
