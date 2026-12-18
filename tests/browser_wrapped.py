@@ -80,15 +80,16 @@ def run(page, base, scheme):
     require(unit < short / 2, f"The unit is smaller than the number: {unit} against {short}")
     # The art is decoration, hidden from screen readers.
     require(page.eval_on_selector_all(".wrapped-slide__art", "els => els.every(e => e.getAttribute('aria-hidden') === 'true')"), "The art is aria-hidden")
-    # The Present button: hidden in the markup; once the slide show shows it, a 44 px target with a ring in the card's own color.
-    require(page.is_hidden("#earmarks .wrapped-slide__present"), "Present from here is hidden until the slide show shows it")
-    page.eval_on_selector("#meetings .wrapped-slide__present", "e => e.hidden = false")
-    box = page.eval_on_selector("#meetings .wrapped-slide__present", "e => e.getBoundingClientRect().toJSON()")
-    require(box["width"] >= 44 and box["height"] >= 44, f"Present from here is 44 px or more: {box}")
-    page.focus("#meetings .wrapped-slide__present")
+    # The Fullscreen button: hidden in the markup; once the slide show shows it, it covers the card, with a ring in the card's own color.
+    require(page.is_hidden("#earmarks .wrapped-slide__open"), "The card's Fullscreen button is hidden until the slide show shows it")
+    page.eval_on_selector("#meetings .wrapped-slide__open", "e => e.hidden = false")
+    box = page.eval_on_selector("#meetings .wrapped-slide__open", "e => e.getBoundingClientRect().toJSON()")
+    card = page.eval_on_selector("#meetings", "e => e.getBoundingClientRect().toJSON()")
+    require(abs(box["width"] - card["width"]) < 3 and abs(box["height"] - card["height"]) < 3, f"The card's Fullscreen button covers the card: {box} {card}")
+    page.focus("#meetings .wrapped-slide__open")
     page.keyboard.press("Shift+Tab")
     page.keyboard.press("Tab")
-    ring = page.eval_on_selector("#meetings .wrapped-slide__present", "e => { const c = getComputedStyle(e); return [c.outlineStyle, c.outlineColor, c.color]; }")
+    ring = page.eval_on_selector("#meetings .wrapped-slide__open", "e => { const c = getComputedStyle(e); return [c.outlineStyle, c.outlineColor, c.color]; }")
     require(ring[0] == "solid" and ring[1] == ring[2], f"The focus ring is the card's text color: {ring}")
     # One column on a phone, as tall as its content, nothing cut off at 320 px (and so at 400% zoom), with wide text spacing too.
     page.set_viewport_size({"width": 320, "height": 800})
