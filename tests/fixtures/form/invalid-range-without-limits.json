@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0.0","forms":[{"id":"meeting","fields":[{"id":"level","type":"range","label":"form.level.label"}]}]}

@@ -1,1 +1,9 @@
-{"schemaVersion":"0.1.0","forms":[{"id":"meeting","legend":"form.meeting.legend","submit":"action.start","fields":[{"id":"staff","type":"number","label":"form.staff.label","help":"form.staff.help","required":true,"min":0,"errors":{"required":"error.staffRequired"}}]}]}
+{"schemaVersion":"1.0.0","forms":[
+ {"id":"mode","fields":[{"id":"meeting-mode","type":"radio","label":"form.mode.label","value":"duration","choices":[{"value":"duration","label":"form.mode.duration.label"},{"value":"live","label":"form.mode.live.label"}]}]},
+ {"id":"duration","fields":[
+  {"id":"hours","type":"number","label":"form.hours.label","min":0,"max":999,"step":1,"value":1},
+  {"id":"staff-level","type":"range","label":"form.staffLevel.label","more":"form.staffLevel.more","min":0,"max":100,"value":50,"ends":{"min":"form.staffLevel.low","max":"form.staffLevel.high"}}]},
+ {"id":"link","fields":[
+  {"id":"destination-url","type":"url","label":"form.destination.label","placeholder":"form.destination.placeholder","required":true,"error":true,"autocomplete":"url"},
+  {"id":"transparent","type":"checkbox","label":"form.transparent.label","help":"form.transparent.help"},
+  {"id":"center-image","type":"file","label":"form.image.label","help":"form.image.help","accept":"image/png,image/jpeg","error":true}]}]}
