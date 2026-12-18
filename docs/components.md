@@ -752,6 +752,62 @@ A key-number tile is a card: its number is the title (1.25rem, bold, the link) a
 
 `data-src` is required, with `data-fields` or `data-compute`. `data-fields` is `field:Label` pairs; a field is a dot path under `data-path` (default `data`). `data-compute` is a JSON list counted from the records (with `data-records`, `data-match` and `data-value` as in the record list): `["count","Label"]` counts the records, `["count","Label","field","value"]` counts those whose field equals the value, and `["unique","Label","field"]` counts the different values. `data-hidden-path` names a flag; when it is true the numbers are withheld and `data-hidden-text` is shown, for a service that hides small counts. Numbers get thousands separators, and values are set as text.
 
+## Wrapped slide
+
+A team's year in numbers, one idea per card: huge numbers, few words, strong color and big shapes (Marin Pulse, Wrapped). It breaks the card rules on purpose, so it is its own component, not an `.app-card`. Pages are generated from a team's Wrapped file; nobody writes this markup by hand.
+
+```html
+<div class="wrapped-grid">
+  <section class="wrapped-slide" id="earmarks" data-wrapped-type="metric" data-wrapped-theme="accent" aria-labelledby="earmarks-title">
+    <h2 id="earmarks-title">Bringing it home.</h2>
+    <div class="wrapped-slide__top">
+      <p class="wrapped-slide__eyebrow">Legislative Affairs Wrapped</p>
+      <p class="wrapped-slide__pill wrapped-slide__count">03 / 06</p>
+    </div>
+    <span class="wrapped-slide__art" aria-hidden="true"><svg aria-hidden="true" focusable="false">…landmark…</svg></span>
+    <p class="wrapped-slide__metric">
+      <span class="wrapped-slide__number" data-wrapped-size="long">$4.9 <span class="wrapped-slide__unit">million</span></span>
+      <span class="wrapped-slide__label">in state and federal earmarks</span>
+    </p>
+    <button type="button" class="wrapped-slide__open" data-slides-start aria-label="Fullscreen: Bringing it home." title="Fullscreen" hidden><svg aria-hidden="true" focusable="false">…maximize…</svg></button>
+  </section>
+  <!-- one section per slide, in order -->
+</div>
+```
+
+- **The grid.** `.wrapped-grid` puts cards in as many columns as fit, each at least 20rem, and one column on a phone. A card is at least 22rem tall, so it is close to square in the grid, and grows when its words need it. Cards in a row are the same height. Each card is a `section` with the slide id as its `id` and an `h2`, so `#earmarks` jumps to it without JavaScript.
+- **Themes.** `data-wrapped-theme` is `primary`, `secondary`, `accent`, `neutral`, `warm`, `earth` or `coral` (no attribute is `neutral`). Each has a background, a text color for every word, and a mark color for a highlighted word, the unit, the pills and the shapes. A summary tile takes a theme the same way. Never a hex value in the data.
+- **The Wrapped palette.** Wrapped slides use a brighter version of each County color, on the same hue, documented as a campaign palette in `marin-digital-standards/brand/color.md`. Bright colors cannot carry white text, so they carry a deep navy from Marin Blue's hue (`--app-wrapped-ink`, `#0b1b2e`). These colors are for Wrapped slides only; nothing else uses them.
+
+| Theme | Background | Words and mark |
+|---|---|---|
+| `primary` | Navy `#0b1b2e` | white (17.4:1), mark Lime (11.2:1) |
+| `secondary` | Sunshine `#ffc21a` (from Gold) | navy (10.7:1) |
+| `accent` | Sky `#45a8f7` (from Blue) | navy (6.8:1) |
+| `neutral` | the card | body text (16.5:1; 14.4:1 dark), mark the link blue (9.1:1; 8.9:1 dark) |
+| `warm` | Tangerine `#ff8a1f` (from Brown) | navy (7.4:1) |
+| `earth` | Lime `#c5dc09` (from Green) | navy (11.2:1) |
+| `coral` | Coral `#ff7a5c` (from Red) | navy (6.8:1) |
+
+The colors are the same in light and dark mode, and each is 7:1 or more against the dark page. The tokens are `--app-wrapped-<color>` and, per theme, `--app-wrapped-<theme>-bg`, `-text` and `-mark`. `scripts/check-contrast.js` checks text and mark on the background at 4.5:1 in both themes; a pill swaps the two, so it is the same pair.
+
+- **Parts, in markup order.** The `h2` headline first, so a screen reader hears it first. Then `.wrapped-slide__top` and `.wrapped-slide__art`, which CSS `order` draws above the headline. Then the content, then the button that opens it fullscreen. The headline and what follows sit at the foot of the card.
+- **Top row.** `.wrapped-slide__eyebrow` (small capitals: the team, or the team and "Wrapped") and a `.wrapped-slide__pill`: the year on the intro and summary, the count ("02 / 06") on the others. The count numbers only metric and comparison slides; the slide show's "Slide 3 of 8" is separate words.
+- **Art.** `.wrapped-slide__art` holds the slide's Lucide icon, large, in a shape of the mark color. Its shape changes from card to card (a circle with a halo, a tilted square with a dot, a thick ring), so a grid never repeats one look. It is `aria-hidden` and adds no meaning. The intro also gets three stripes (Tangerine, Sky, Lime) along its foot.
+- **Intro slide** (`data-wrapped-type="intro"`). A big two-line `h2` with one word in `.wrapped-slide__mark` ("Legislative Affairs <mark>Wrapped</mark>"), then the description as `.wrapped-slide__text`.
+- **Metric slide.** A `p.wrapped-slide__metric` with `.wrapped-slide__number` and `.wrapped-slide__label`. The label reads well after the number.
+- **Numbers size by length.** Up to three characters ("38", "40+") a number is the biggest, `clamp(3.5rem, 40cqi, 16rem)`. Four or more ("$4.9", "2026") get `data-wrapped-size="long"`, `clamp(3rem, 28cqi, 11rem)`. A word after the number ("million") goes in `.wrapped-slide__unit`, on its own line at a little under half the size, in the mark color. The generator decides both from the number's display text.
+- **Comparison slide.** A `ul.wrapped-slide__metrics` of two `li.wrapped-slide__metric`: two equal numbers side by side, each label under a rule. With `.wrapped-slide__metrics--lead` the first number is the slide and the second sits in a small round badge beside its words ("10 bills signed", then "3 … that we opposed weren't").
+- **Summary slide** (`data-wrapped-type="summary"`). A big `h2` with a marked word ("That's a <mark>wrap.</mark>"), then `ul.wrapped-slide__tiles`: one `li.wrapped-slide__tile` per highlighted slide, in that slide's theme, its number in `strong` and its words in `span`. A tile is a size container, so its number fits its own width and never breaks a word. The last tile, `.wrapped-slide__tile--closing`, holds the closing line and hashtag.
+- **Sizes follow the card, not the screen.** The card is a size container, so the same markup fills a grid column, a phone, or the whole screen in the slide show with no extra class. Nothing runs past the card at 320 px, 200% text or wide text spacing. The card clips its shapes with `overflow: clip`, never `hidden`.
+- **Icons.** From `vendor/icons/lucide/`, inline and `aria-hidden`: `landmark`, `mail`, `calendar-days`, `scroll-text`, `presentation`, `heart`, `circle-check`. Shapes are plain CSS; no images.
+- **The card opens fullscreen.** `.wrapped-slide__open` is one button that covers the whole card, so a click or tap anywhere on it opens the App Shell's slide show at that card (`data-slides-start`). It is named "Fullscreen: <headline>" by `aria-label` and `title`, shows the fullscreen icon in the card's corner, tints the card on hover, and draws its focus ring just inside the card's edge. It is `hidden` in the markup and the slide show shows it, so without JavaScript the grid is the whole page and its words can be selected. On a list of Wrapped (one card per team), the same class is an `<a>` named for the Wrapped, so the whole card links to its page.
+- **Focus.** The ring is the card's own text color (4.5:1 or more on every theme), because the shared blue ring vanishes on a blue card. In forced colors cards, tiles, pills and buttons keep a border, the stripes are left out, and the ring is `Highlight`.
+- **Print.** Each card stays whole on a page and keeps its colors.
+- **The slide show** (one card at a time in a full-screen dialog, Previous and Next, `?slide=<id>`) is the App Shell's job, not Marin UI's.
+
+Tests: `tests/fixtures/wrapped.html` (all eight Legislative Affairs slides) and `python3 tests/browser_wrapped.py` (grid, sizes, art hidden, 44 px target, focus ring, nothing cut off at 320 px, text spacing and 200% text, forced colors, axe in light and dark).
+
 ## Charts
 
 **Every chart comes from the shared component, and no app draws its own.** `marincharts.js` draws it as SVG, with no outside library. It ships in the App Shell beside `marinos.js` (`vendor/marinos/marincharts.js`; the source is Marin UI's `shared/marincharts.js`), and the shell loads it when the first chart is shown, so a page with no chart never fetches it. Marin UI's `charts.html` shows every kind.

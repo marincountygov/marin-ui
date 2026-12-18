@@ -193,6 +193,13 @@ const PAIRS = [
   ]),
   ["chart words on card", "var(--app-text)", "var(--app-surface)", AAA_TEXT],
   ["chart axis words on card", "var(--app-muted)", "var(--app-surface)", AAA_TEXT],
+  // Wrapped slides: every word on a card is the theme's text color; a highlighted word, the unit after a number and the
+  // neutral card's number are its mark color; a pill and a badge swap the two (the mark color behind the card color).
+  // Text needs 4.5:1, so the small words pass as well as the big numbers.
+  ...["primary", "secondary", "accent", "neutral", "warm", "earth", "coral"].flatMap((theme) => [
+    [`Wrapped slide text, ${theme} theme`, `var(--app-wrapped-${theme}-text)`, `var(--app-wrapped-${theme}-bg)`, TEXT],
+    [`Wrapped slide mark and pill, ${theme} theme`, `var(--app-wrapped-${theme}-mark)`, `var(--app-wrapped-${theme}-bg)`, TEXT],
+  ]),
 ];
 
 let failures = 0;

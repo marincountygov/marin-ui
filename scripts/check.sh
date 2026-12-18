@@ -69,6 +69,7 @@ if [[ "$RUN_BROWSER" == 1 ]]; then
   python3 "$ROOT_DIR/tests/browser_home.py"
   python3 "$ROOT_DIR/tests/browser_cards.py"
   python3 "$ROOT_DIR/tests/browser_charts.py"
+  python3 "$ROOT_DIR/tests/browser_wrapped.py"
 else
   printf 'SKIP: Browser tests not requested; run with --browser to include them.\n'
 fi
